@@ -1,5 +1,9 @@
 # PZEM004T Energy Monitor
 
+> **Note:** This page describes the old V1.0 board, see [#1840](https://github.com/xoseperez/espurna/issues/1840)
+> > *From https://innovatorsguru.com/pzem-004t-v3/*  
+> > PZEM-004T V3.0 or Version 3.0 is the upgraded version to replace the old PZEM004T V1.0. The old version has been sold out in most of the online store and no produce anymore. 
+
 ![PZEM004T](images/sensors/pzem004t.jpg)
 
 |Property|Value|

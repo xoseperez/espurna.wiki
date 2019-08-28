@@ -5,7 +5,7 @@
 |Property|Value|
 |---|---|
 |Manufacturer|Wemos|
-|Product page|[https://www.wemos.cc/product/relay-shield.html](https://www.wemos.cc/product/relay-shield.html)|
+|Product page|[https://wiki.wemos.cc/products:d1_mini_shields:relay_shield](https://wiki.wemos.cc/products:d1_mini_shields:relay_shield)|
 |Wiki page||
 |Build flag|`WEMOS_D1_MINI_RELAYSHIELD`|
 |Voltage|USB|

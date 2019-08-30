@@ -22,4 +22,4 @@ LINGAN SWA1, TONBUX/MXQ SP04 (SWA1)
 
 ## Issues
 
-*TODO*
+* After flashing it doesn't seem to restart automatically, just unplug it and plug it back in

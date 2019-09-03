@@ -23,12 +23,16 @@
 |Connection|Common anode|Common anode|Common anode|
 |Dimension (approx)|L46 x W19 x H8 mm|L46 x W19 x H8 mm|L46 x W19 x H8 mm|
 
-### Version 1.4 of LC02 and incorrect colours on output ###
+### Version 1.4 of LC02 and other clones with incorrect colours on output ###
 Now you may encounter newer version of AL-LC02 devices being sold that uses different output pins than older ones. Result is that if you flash "normal" LC02 espurna firmware you'll have mismatched RGBW output (green ok, blue light instead of red, white light instead of blue).
 Solution is to use espurna firmware arilux-al-lc02**v14** dedicated for those devices which has correct pins mapped.
 From outside only difference is input voltage printed on the label (9-28V on devices with 1.4 version and 9-12V on most of the older ones). Unfortunately only way to be 100% sure that you have 1.4 device is to check version number printed on the PCB inside the device.
 
 ![Image of LC02 v1.4 PCB](images/flashing/ledcontroller-flash.jpg)
+
+There are also newer(?) boards with "ZJ-WFMN-A V1.1" markings on them (see image below) that use the same pinout, so you can use same firmware version with those boards.
+
+![Image of ZJ-WFMN-A V1.1 board](https://user-images.githubusercontent.com/2500520/64209151-0ece4880-cea0-11e9-90a6-656b249b076f.jpg)
 
 ## Flashing
 

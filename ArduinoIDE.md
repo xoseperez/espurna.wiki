@@ -20,55 +20,11 @@ First step is to install support for ESP8266 based boards on the Arduino IDE thr
 
 **This step is not required but strongly recommended.**
 
-**This step is only necessary when using Arduino Core for ESP8266 2.3.0. New version 2.4.0 already comes with the 1M0 layout defined.** 
+Since version 1.13.6, ESPurna includes custom board configurations to help with IDE builds:
+- https://github.com/xoseperez/espurna/tree/dev/dist/arduino_ide/
+- https://github.com/xoseperez/espurna/tree/dev/dist/ld/
 
-To increase the available space for firmware on 1M boards it's a good idea to use a flash layout with no partition for SPIFFS, since ESPurna does not use it. Unfortunately there is no layout available for 1M boards without SPIFFS, so we will have to modify some files in out "portable" folder to achieve this.
-
-First edit the '**\<arduino folder\>/portable/packages/esp8266/hardware/esp8266/2.3.0/boards.txt**' file and locate the definitions for `generic.menu.FlashSize.1M64`. These few lines define a layout for 1Mbytes ESP8266 boards with 64KBytes SPIIFS. You will have to create a new group of lines below that one for our new layout:
-
-```
-generic.menu.FlashSize.1M0=1M (no SPIFFS)
-generic.menu.FlashSize.1M0.build.flash_size=1M
-generic.menu.FlashSize.1M0.build.flash_ld=eagle.flash.1m0.ld
-generic.menu.FlashSize.1M0.upload.maximum_size=1023984
-
-```
-
-Same thing for ESP8285 boards, locate the `esp8285.menu.FlashSize.1M64` group of lines and copy the following line below that one:
-
-```
-esp8285.menu.FlashSize.1M0=1M (no SPIFFS)
-esp8285.menu.FlashSize.1M0.build.flash_size=1M
-esp8285.menu.FlashSize.1M0.build.flash_ld=eagle.flash.1m0.ld
-esp8285.menu.FlashSize.1M0.upload.maximum_size=1023984
-
-```
-
-These new flash layout refer to a file ('**eagle.flash.1m0.ld**') that does not exist, so we will create that one too. It has to be in '**\<arduino folder\>/portable/packages/esp8266/hardware/esp8266/2.3.0/tools/sdk/ld/eagle.flash.1m0.ld**' with these contents:
-
-```
-/* Flash Split for 1M chips, no SPIFFS */
-/* sketch 999KB */
-/* eeprom 4KB */
-/* reserved 16KB */
-
-MEMORY
-{
-  dport0_0_seg :                        org = 0x3FF00000, len = 0x10
-  dram0_0_seg :                         org = 0x3FFE8000, len = 0x14000
-  iram1_0_seg :                         org = 0x40100000, len = 0x8000
-  irom0_0_seg :                         org = 0x40201010, len = 0xf9ff0
-}
-
-PROVIDE ( _SPIFFS_start = 0x402FB000 );
-PROVIDE ( _SPIFFS_end = 0x402FB000 );
-PROVIDE ( _SPIFFS_page = 0 );
-PROVIDE ( _SPIFFS_block = 0 );
-
-INCLUDE "../ld/eagle.app.v6.common.ld"
-```
-
-Done! Now if you restart your Arduino IDE and select either "ESP8266 Generic Module" or "ESP8285 Generic Module" you should see a "1M (no SPIFFS)" option under Flash Size. That's the one you should use.
+Depending on the Core version that you want to use, choose either `latest` or `2.3.0` directories.
 
 ## **Installing dependencies** ##
 
@@ -84,23 +40,22 @@ This is the list, in **bold** the text you have to search for:
 
 |Library|Repository|Notes|
 |-|-|-|
-|**ArduinoJson** by Benoit Blanchon|[GIT](https://github.com/bblanchon/ArduinoJson)|ESPurna is not yet compatible with ArduinoJson 6.X.X, use 5.13.2 instead|
+|**ArduinoJson** by Benoit Blanchon|[GIT](https://github.com/bblanchon/ArduinoJson)|ESPurna is not yet compatible with ArduinoJson 6.X.X, use 5.13.5 instead|
 |**Brzo I2C** by Pascal Kurtansky|[GIT](https://github.com/pasko-zh/brzo_i2c)|Required when I2C_USE_BRZO is 1|
 |**Embedis** by David Turnball and Tom Moxon|[GIT](https://github.com/thingSoC/embedis)||
 |**IRRemoteESP8266** by Sebastien Warin et al.|[GIT](https://github.com/markszabo/IRremoteESP8266)|Required when IR_SUPPORT is 1|
 |**OneWire** by Paul Stoffregen (et al.)|[GIT](https://github.com/PaulStoffregen/OneWire)|Required when DALLAS_SUPPORT is 1|
 |**PubSubClient** by Nick O'Leary|[GIT](https://github.com/knolleary/pubsubclient)|Required when MQTT_USE_ASYNC is 0. Read note below|
 
-**Note**: The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 400.
+**Note**: The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 512. If you intend to use JSON payload, increase value to 1024. For example:
 
 ```
 // MQTT_MAX_PACKET_SIZE : Maximum packet size
 #ifndef MQTT_MAX_PACKET_SIZE
-#define MQTT_MAX_PACKET_SIZE 400
+#define MQTT_MAX_PACKET_SIZE 512
 #endif
 
 ```
-
 
 ![Arduino IDE - Library options](images/arduino/arduino-library-manager.jpg)
 
@@ -157,12 +112,24 @@ First you will have to choose the right board and memory map. Here you have a li
 
 |Board type|Board names|Flash size|Flash mode|IwIP|
 |-|-|-|-|-|
-|ESP-12 based modules|Wemos D1 & D1 mini, NodeMCU, Electrodragon, OpenEnergyMonitor MQTT Relay Board,... |4M (3M SPIFFS)|DOUT|v1.4 Prebuilt|
-|Generic ESP8285 module|Sonoff 4CH, Sonoff 4CH Pro, Sonoff Touch, Sonoff B1, Sonoff T1, AI-Thinker Wifi Light|1M (no SPIFFS)*|DOUT|v1.4 Prebuilt|
-|Generic ESP8266 module|All the rest|1M (no SPIFFS)*|DOUT|v1.4 Prebuilt|
+|ESP-12 based modules|Wemos D1 & D1 mini, NodeMCU, Electrodragon, OpenEnergyMonitor MQTT Relay Board,... |4M (3M SPIFFS)|DOUT|LWIP v2|
+|Generic ESP8285 module|Sonoff 4CH, Sonoff 4CH Pro, Sonoff Touch, Sonoff B1, Sonoff T1, AI-Thinker Wifi Light|1M (no SPIFFS)*|DOUT|LWIP v2|
+|Generic ESP8266 module|All the rest|1M (no SPIFFS)*|DOUT|LWIPv2|
 
-* If you don't see the "1M (no SPIFFS)" option check the "Add a new flash layout" section above. If you still don't see it or you don't want to modify those files you can safely use the "1M (64F SPIFFS)" option for the moment.
- * There are some reports of unstability using Arduino Core 2.4.0 and the new "IwIP v2 Prebuilt (unstable)". If you are experiencing these kind of problems try compiling it changing the IwIP Variant to "V1.4 Prebuilt" as suggested above.
+* If you don't see the "1M (no SPIFFS)", you are using Core 2.3.0
+Please install custom boards.local.txt and ld script if that's the case.
+
+When using custom boards.local.txt and ld scripts:
+
+|Board type|Board names|Flash size|Flash mode|IwIP|
+|-|-|-|-|-|
+|Generic ESP8266 module|Any|DOUT|Any|
+
+There will be 4 additional flash sizes available:
+- 1M (1 EEPROM Sector, no SPIFFS)
+- 2M (4 EEPROM Sectors, 1M SPIFFS)
+- 4M (4 EEPROM Sectors, 1M SPIFFS)
+- 4M (4 EEPROM Sectors, 3M SPIFFS)
 
 ![Arduino IDE - Library options](images/arduino/arduino-board-options.jpg)
 

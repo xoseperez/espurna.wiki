@@ -45,17 +45,18 @@ This is the list, in **bold** the text you have to search for:
 |**Embedis** by David Turnball and Tom Moxon|[GIT](https://github.com/thingSoC/embedis)||
 |**IRRemoteESP8266** by Sebastien Warin et al.|[GIT](https://github.com/markszabo/IRremoteESP8266)|Required when IR_SUPPORT is 1|
 |**OneWire** by Paul Stoffregen (et al.)|[GIT](https://github.com/PaulStoffregen/OneWire)|Required when DALLAS_SUPPORT is 1|
-|**PubSubClient** by Nick O'Leary|[GIT](https://github.com/knolleary/pubsubclient)|Required when MQTT_USE_ASYNC is 0. Read note below|
+|**PubSubClient** by Nick O'Leary|[GIT](https://github.com/knolleary/pubsubclient)|Required when MQTT_LIBRARY is MQTT_LIBRARY_PUBSUBCLIENT <sub>see a note below</sub>|
+|**Arduino-MQTT** by Joël Gähwiler|[GIT](https://github.com/256dpi/arduino-mqtt)|Required when MQTT_LIBRARY is MQTT_LIBRARY_ARDUINOMQTT <sub>see a note below</sub>|
 
-**Note**: The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 512. If you intend to use JSON payload, increase value to 1024. For example:
+> **Note**: The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 512. If you intend to use JSON payload, increase value to 1024. For example:
 
 ```
 // MQTT_MAX_PACKET_SIZE : Maximum packet size
 #ifndef MQTT_MAX_PACKET_SIZE
 #define MQTT_MAX_PACKET_SIZE 512
 #endif
-
 ```
+> **Note**: The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you can specify it in "arduino.h" instead of modifying library source code.
 
 ![Arduino IDE - Library options](images/arduino/arduino-library-manager.jpg)
 
@@ -65,7 +66,7 @@ You will have to install manually the libraries that are not available from the 
 
 |Library|Repository|ZIP|Notes|
 |-|-|-|-|
-|**AsyncMqttClient** by Marvin Roger|[GIT](https://github.com/marvinroger/async-mqtt-client)|[ZIP](https://github.com/marvinroger/async-mqtt-client/archive/master.zip)|Required if MQTT_USE_ASYNC is 1 (default value)|
+|**AsyncMqttClient** by Marvin Roger|[GIT](https://github.com/marvinroger/async-mqtt-client)|[ZIP](https://github.com/marvinroger/async-mqtt-client/archive/master.zip)|Required if MQTT_LIBRARY is MQTT_LIBRARY_ASYNCMQTTCLIENT (default value)|
 |**DebounceEvent** by Xose Pérez|[GIT](https://github.com/xoseperez/debounceevent)|[ZIP](https://github.com/xoseperez/debounceevent/archive/master.zip)||
 |**EEPROM_Rotate** by Xose Pérez|[GIT](https://github.com/xoseperez/eeprom_rotate)|[ZIP](https://github.com/xoseperez/eeprom_rotate/archive/master.zip)||
 |**ESPSoftwareSerial**|[GIT](https://github.com/plerup/espsoftwareserial)|[ZIP](https://github.com/plerup/espsoftwareserial/archive/master.zip)|Required if either MHZ19_SUPPORT, PMSX003_SUPPORT or V9261F_SUPPORT are set to 1|

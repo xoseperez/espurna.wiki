@@ -23,7 +23,7 @@ Some thin tip soldering is required here. Check the picture above to solder 4 wi
 ![Magic Home 2.0 LED Controller - Flashing](images/flashing/ledcontroller-20-flash.jpg)
 Picture by user [Soif](https://bitbucket.org/soif/).
 
-Version 2.0 of the board is different. Solder the 4 wires on the module (GND to GND, RX to TX in your USB2UART and TX to RX and GPIO0 to GND), then power the board via the 12V connector.
+Version 2.0 of the board is different. Solder the 4 wires on the module (GND to GND, RX to TX in your USB2UART and TX to RX and GPIO0 to GND), then power the board via the 12V connector. See also [#475](https://github.com/xoseperez/espurna/issues/475) for similiar modules and check the wiki of the very similar looking [Arilux AL LCxx LED controllers](https://github.com/xoseperez/espurna/wiki/Hardware-Arilux-AL-LCxx) if your device isn't on here.
 
 ## Issues
 

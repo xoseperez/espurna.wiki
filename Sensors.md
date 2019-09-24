@@ -58,13 +58,13 @@ This will enable support for Analog sensors, connected on ADC pin.
 
 ## Generic digital sensor
 
-This will enable generic digital input sensor (switch or a pushbutton).
+This will enable generic digital input sensor (switch or a pushbutton). Up to 8 inputs are supported. Replace x in these options with 1-8 to configure multiple inputs.
 
 | Option | Note | 
 | --- | --- | 
-|  `DIGITAL_PIN={0-15}` | GPIO to use (default: `2`) |
-| `DIGITAL_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` (default) <br> - `INPUT` |
-| `DIGITAL_DEFAULT_STATE` | Default state on boot (default: `1` / on / high) | 
+|  `DIGITALx_PIN={0-15}` | GPIO to use (default: `2`) |
+| `DIGITALx_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` (default) <br> - `INPUT` |
+| `DIGITALx_DEFAULT_STATE` | Default state on boot (default: `1` / on / high) | 
 
 ---
 

@@ -109,7 +109,7 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [IKE ESPike](Hardware-IKE-ESPike) | `IKE_ESPIKE` | |
 | [Arniex Swifitch](Hardware-Arniex-Swifitch) | `ARNIEX_SWIFITCH` | |
 | [Luani HVIO (original in german)](https://luani.de/projekte/esp8266-hvio/) <br> [google translation (english)](https://translate.google.com/translate?sl=auto&tl=en&js=y&prev=_t&hl=en&ie=UTF-8&u=https%3A%2F%2Fluani.de%2Fprojekte%2Fesp8266-hvio%2F&edit-text=&act=url)| `LUANI_HVIO` | |
-| [Hörmann Torantrieb mit UAP 1 (original in german)](http://frank-schuetz.de/index.php/fhem/13-hoermann-torantrieb-mit-espeasy-in-fhem-einbinden) <br> [google translation (english)](https://translate.google.com/translate?hl=de&sl=auto&tl=en&u=http%3A%2F%2Ffrank-schuetz.de%2Findex.php%2Ffhem%2F13-hoermann-torantrieb-mit-espeasy-in-fhem-einbinden%23!%2Fccomment-comment%3D145) | `FS_UAP1 ` | |
+| [Hörmann Torantrieb mit UAP 1 (original in german)](http://frank-schuetz.de/index.php/fhem/13-hoermann-torantrieb-mit-espeasy-in-fhem-einbinden) <br> [google translation (english)](https://translate.google.com/translate?hl=de&sl=auto&tl=en&u=http%3A%2F%2Ffrank-schuetz.de%2Findex.php%2Ffhem%2F13-hoermann-torantrieb-mit-espeasy-in-fhem-einbinden%23!%2Fccomment-comment%3D145) | `FS_UAP1 ` | ESP8266 based smarthome solution for Hörmann door drive with UAP 1 |
 
 ## Generic boards
 

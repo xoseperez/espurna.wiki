@@ -42,6 +42,7 @@ build_flags = ${common.build_flags_1m} -DDHT_SUPPORT=1 -DDHT_PIN=14
 | **Light Sensors** | |
 | [BH1750 Digital light sensor](#bh1750-digital-light-sensor) | `BH1750_SUPPORT` |
 | **Other** | |
+| [Sonar sensor (HCSR04,RCW-0001)](#sonar-sensor) | `SONAR_SUPPORT` | 
 | [Counter sensor](#counter-sensor) | `EVENTS_SUPPORT` | 
 
 ---
@@ -262,3 +263,10 @@ Note: This will enable I2C.
 | `PZEM004T_MAX_DEVICES` | Maximum number of devices on the pseudo-bus (default: `3`) |
 
 See Wiki page for more details: [PZEM004t Energy Monitor](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)
+
+## Sonar sensor
+| Option | Note | 
+| --- | --- |
+| `SONAR_TRIGGER={0,15}`  | GPIO where the sonar trigger is connected (default: `7`) |
+| `SONAR_ECHO={0,15}`  | GPIO where the sonar echo is connected (default: `8`) |
+

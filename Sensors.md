@@ -183,7 +183,7 @@ Energy Monitor based on interval analog GPIO.
 Up to 8 inputs are supported. Replace x in these options with 1-8 to configure multiple inputs.
 | Option | Note | 
 | --- | --- |
-| `EVENTS_PIN={0,15}` | GPIO to monitor for pulses (default: `2`) |
+| `EVENTSx_PIN={0,15}` | GPIO to monitor for pulses (default: `2`) |
 | `EVENTSx_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` <br> - `INPUT` (default) |
 | `EVENTSx_INTERRUPT_MODE` | On which signal transition to react. One of: <br> - `RISING` (default) <br> - `FALLING` <br> - `CHANGE` |
 

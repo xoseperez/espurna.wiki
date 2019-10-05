@@ -181,6 +181,7 @@ Energy Monitor based on interval analog GPIO.
 ## Counter sensor
 
 Up to 8 inputs are supported. Replace x in these options with 1-8 to configure multiple inputs.
+
 | Option | Note | 
 | --- | --- |
 | `EVENTSx_PIN={0,15}` | GPIO to monitor for pulses (default: `2`) |

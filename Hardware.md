@@ -57,7 +57,8 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | Board | Build flag | Description |
 | --- | --- | --- |
 | [KMC 70011](Hardware-KMC-70011) | `70011` | Power plug w/ power metering |
-| [Schuko Wifi Plug](Hardware-Schuko-Wifi-Plug) | `WIFI_STECKER_SCHUKO` | Power plug |
+| [OBI / Euromate Wifi Plug](Hardware-Schuko-Wifi-Plug) | `EUROMATE_WIFI_STECKER_SCHUKO` | Power plug from OBI |
+| [OBI / Euromate Wifi Plug v2](Hardware-OBI---Euromate-Wifi-Plug) | `EUROMATE_WIFI_STECKER_SCHUKO_V2` | Power plug from OBI v2 |
 | [WiOn 50055](Hardware-WiOn-50055) | `WION_50055` | |
 | [Xenon SM PW 702U](Hardware-Xenon-SM-PW-702U) | `XENON_SM_PW702U` | |
 | [HEYGO HY02](Hardware-HEYGO-HY02) | `HEYGO_HY02` | |

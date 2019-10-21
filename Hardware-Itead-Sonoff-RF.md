@@ -36,4 +36,4 @@ My recommendation is to **temporary shortcut the bottom pad of the unpopulated R
 
 ## Issues
 
-It show the same issues as the [Sonoff Basic](Hardware-Iteadstudio-Sonoff-Basic).
+It show the same issues as the [Sonoff Basic](Hardware-Itead-Sonoff-Basic).

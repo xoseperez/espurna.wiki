@@ -1,0 +1,1 @@
+https://github.com/arendst/Sonoff-Tasmota/wiki/Sonoff-S31

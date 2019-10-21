@@ -22,5 +22,13 @@ This is due to a missing function in a core library (https://github.com/esp8266/
 * First check you supply enough voltage to ESP8266. Not all power supplies are the same.
 
 ## Unable to login to Web UI
-* use Chrome or Firefox browser.
+* Use Chrome or Firefox browser.
 * Safari and Edge may not work with the WebSockets Auth scheme Espurna uses by default
+* Safari has a known issue requesting authentication twice: https://github.com/xoseperez/espurna/pull/1843#issuecomment-523435455
+
+## Unstable WiFi when using OpenWrt & mwlwifi
+* Known issue with devices using mwlwifi (Linksys WRT32X, linksys 3200acm etc.):
+https://github.com/kaloz/mwlwifi/issues/278
+https://gitter.im/tinkerman-cat/espurna?at=5d961ada464b432fc1b2a4dd
+https://gitter.im/tinkerman-cat/espurna?at=5da87e7f65dd8569a0f30dd8
+* Turning off WMM mode resolves the issue, switching WiFi to 802.11G mode

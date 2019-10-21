@@ -23,7 +23,7 @@
 ## Related information
 
 Original S31 introduced in version 1.12.6: [https://github.com/xoseperez/espurna/commit/0e6f2d1ca39e28a8fbad6481fc7498c4a0c5814f](https://github.com/xoseperez/espurna/commit/0e6f2d1ca39e28a8fbad6481fc7498c4a0c5814f)  
-Lite Version since 1.13.6 [PR #1830](https://github.com/xoseperez/espurna/pull/1830)
+Lite Version added since 1.13.6 [PR #1830](https://github.com/xoseperez/espurna/pull/1830)
 
-Suggested reference by [**@eightys3v3n](https://github.com/eightys3v3n):  
+Suggested reference by [**@eightys3v3n**](https://github.com/eightys3v3n):  
 https://github.com/arendst/Sonoff-Tasmota/wiki/Sonoff-S31

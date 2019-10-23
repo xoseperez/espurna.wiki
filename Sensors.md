@@ -38,6 +38,7 @@ build_flags = ${common.build_flags_1m} -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [SI7021 environmental sensor](#si7021-environmental-sensor) | `SI7021_SUPPORT` | 
 | **Air Quality Sensors** | | 
 | [MHZ19 CO2 sensor](#mhz19-co2-sensor) | `MHZ19_SUPPORT` | 
+| [T6613 CO2 sensor](#t6613-co2-sensor) | `T6613_SUPPORT` | 
 | [Particle Monitor based on Plantower PMSX003](#particle-monitor-based-on-plantower-pmsx003) | `PMSX003_SUPPORT` | 
 | **Light Sensors** | |
 | [BH1750 Digital light sensor](#bh1750-digital-light-sensor) | `BH1750_SUPPORT` |
@@ -214,6 +215,15 @@ Notice: some people have reported issues when using HLW8012 with SSL (see #1248)
 | --- | --- |
 | `MHZ19_RX_PIN` | GPIO where RX is connected (default: `13`) |
 | `MHZ19_TX_PIN` | GPIO where TX is connected (default: `15`) |
+
+---
+
+## T6613 CO2 sensor
+
+| Option | Note | 
+| --- | --- |
+| `T6613_RX_PIN` | GPIO where RX is connected (default: `4`) |
+| `T6613_TX_PIN` | GPIO where TX is connected (default: `5`) |
 
 ---
 

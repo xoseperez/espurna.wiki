@@ -1,4 +1,5 @@
 # Muvit IO miobulb001
+![muvit-io-miobulb001](images/devices/muvit-io-miobulb001.jpg)
 
 |Property|Value|
 |---|---|
@@ -8,9 +9,23 @@
 |Build flag|`MIOBULB001`|
 |Voltage|3,3V|
 
-![muvit-io-miobulb001](images/devices/muvit-io-miobulb001.jpg)
+## Introduction
+
 ![muvit-io-miobulb001-board](images/devices/muvit-io-miobulb001-board.jpg)
+*TODO*
+
+## Flashing
+
 ![muvit-io-miobulb001-flash-connections](images/devices/muvit-io-miobulb001-flash-connections.jpg)
+*TODO*
+
+## Issues
+
+*TODO*
+
+
+
+
 
 
 

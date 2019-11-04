@@ -6,7 +6,7 @@
 |Product page|[miobulb001](https://www.amazon.es/Muvit-MIOBULB001-Inteligente-Compatible-asistentes/dp/B07KMWZ41R/ref=sr_1_1?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&keywords=MIOBULB001&qid=1572875195&s=computers&sr=8-1)|
 |Wiki page||
 |Build flag|`MIOBULB001`|
-|Voltage|3,3|
+|Voltage|3,3V|
 
 ![muvit-io-miobulb001](images/devices/muvit-io-miobulb001.jpg)
 ![muvit-io-miobulb001-board](images/devices/muvit-io-miobulb001-board.jpg)

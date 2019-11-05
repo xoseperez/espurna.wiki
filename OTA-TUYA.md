@@ -14,7 +14,13 @@ This method should be compatible with most devices on the market. However, since
 
 # Flashing ESPurna image
 
-Follow the procedure up until the **FLASH third-party firmware**[^3] step and replace `thirdparty.bin` in the URL with espurna-core .bin that is in the same directory.
+An ESPurna 1.13.5 binary is included (espurna-base.bin). The binary included does not have any specific hardware defined. Once flashed using Tuya-Convert you can update to the device-specific version via any of the means that ESPurna provides (OTA, web interface update, update via telnet or MQTT).
+
+Flashing the included ESPurna binary:
+
+ # curl http://10.42.42.42/flash3?url=http://10.42.42.1/files/espurna_base.bin
+
+Once flashed follow the standard first steps. The device will broadcast a ESPURNA-XXXXXX access point. You will have to connect to it using the default password: fibonacci. Once connected open the browser to 192.168.4.1 and follow the initial configuration instructions. Then go to the WIFI tab and configure your home WiFi connection (remember to save) or go to the ADMIN tab to upgrade the firmware to the device-specific image.
 
 # More information
 

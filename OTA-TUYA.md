@@ -18,7 +18,7 @@ An ESPurna 1.13.5 binary is included (espurna-base.bin). The binary included doe
 
 Flashing the included ESPurna binary:
 
- # curl http://10.42.42.42/flash3?url=http://10.42.42.1/files/espurna_base.bin
+    # curl http://10.42.42.42/flash3?url=http://10.42.42.1/files/espurna_base.bin
 
 Once flashed follow the standard first steps. The device will broadcast a ESPURNA-XXXXXX access point. You will have to connect to it using the default password: fibonacci. Once connected open the browser to 192.168.4.1 and follow the initial configuration instructions. Then go to the WIFI tab and configure your home WiFi connection (remember to save) or go to the ADMIN tab to upgrade the firmware to the device-specific image.
 

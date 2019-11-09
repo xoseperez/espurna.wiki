@@ -52,7 +52,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | NTP | `NTP_SUPPORT` | |
 | RF | `RF_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
 | Scheduler | `SCHEDULER_SUPPORT` | |
-| SPIFFS | `SPIFFS_SUPPORT` ||
+| SPIFFS | `SPIFFS_SUPPORT` |(**Note: not implemented!**)|
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |
 | Telnet | `TELNET_SUPPORT` | Enable [Telnet](https://en.wikipedia.org/wiki/Telnet) support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | | `TERMINAL_SUPPORT` | (default: `1` - on) |

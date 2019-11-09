@@ -172,7 +172,8 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-|| `SCHEDULER_MAX_SCHEDULES` ||
+|| `SCHEDULER_MAX_SCHEDULES` |Maximum amount of schedules that will be stored on the device|
+|| `SCHEDULER_RESTORE_LAST_SCHEDULE` |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
 
 ## SSDP 
 

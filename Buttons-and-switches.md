@@ -1,4 +1,4 @@
-This page is about general options you can compile-in into your ESPurna. The hardware defining settings can be found in header file ``hardware.h``
+This page is about general options you can compile-in into your ESPurna. Predefined board settings can be found in header file ``espurna/config/hardware.h`` and will take precedence over command line flags (`-DFLAG=VALUE`) and any additional configuration in ``espurna/config/custom.h`. It is recommended to define a custom unique board instead of modifying ``hardware.h`` directly, either by using ``custom.h`` or manually specifying command line flags. See [PlatformIO documentation](https://docs.platformio.org/en/latest/projectconf/section_env_build.html) for more information.
 
 # Buttons and switches 
 

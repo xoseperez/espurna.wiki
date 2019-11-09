@@ -185,7 +185,11 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-|| `TELNET_STA` ||
+|| `TELNET_STA` |Only accept connections when in softAP mode|
+|| `TELNET_MAX_CLIENTS` |Default: `1`, maximum connections to accept. Every other connection will be dropped.|
+|| `TELNET_SERVER` |`TELNET_SERVER_ASYNC` (default) or `TELNET_SERVER_WIFISERVER`|
+|| `TELNET_AUTHENTICATION` |Show a password prompt when connecting|
+|| `TELNET_REVERSE_SUPPORT` |Adds `telnet.reverse <host> <port>` terminal command to initiate raw TCP connection to the specified host. Before using this command you would need to setup the host to accept such connections, e.g. run `ncat -vlp <port>`|
 
 ## Thingspeak
 

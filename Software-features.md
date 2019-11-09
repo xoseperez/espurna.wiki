@@ -33,7 +33,7 @@ For each functional group, ESPurna uses two flags:
 
 Many of the feature groups have special options, as highlighted in tables below.
 
-Below is a list of all *_SUPPORT flags that ESPurna supports (sorted alphabetically):
+Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabetically):
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
@@ -104,12 +104,8 @@ Below is a list of all *_SUPPORT flags that ESPurna supports (sorted alphabetica
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
+|| `MQTT_LIBRARY` || `MQTT_LIBRARY_ASYNCMQTTCLIENT` (default), `MQTT_LIBRARY_ARDUINOMQTT` (at the moment of writing this, required for `SECURE_CLIENT`) or `MQTT_LIBRARY_PUBSUBCLIENT` ||
 || `MQTT_AUTOCONNECT` ||
-|| `MQTT_ENQUEUE_DATETIME` ||
-|| `MQTT_ENQUEUE_HOSTNAME` ||
-|| `MQTT_ENQUEUE_IP` ||
-|| `MQTT_ENQUEUE_MAC` ||
-|| `MQTT_ENQUEUE_MESSAGE_ID` ||
 | MQTT get root | `MQTT_GETTER` | Subtopic for getting a value from an object (default: `""`) |
 || `MQTT_KEEPALIVE` ||
 || `MQTT_PASS` ||
@@ -124,13 +120,22 @@ Below is a list of all *_SUPPORT flags that ESPurna supports (sorted alphabetica
 | MQTT set root | `MQTT_SETTER` | Subtopic for setting a value to an object (default: `"/set"`) |
 || `MQTT_SKIP_RETAINED` ||
 || `MQTT_SKIP_TIME` ||
-|| `MQTT_SSL_ENABLED` ||
-|| `MQTT_SSL_FINGERPRINT` ||
 || `MQTT_TOPIC` ||
 || `MQTT_USER` ||
-| TCP Library | `MQTT_USE_ASYNC` | Which TCP library to use. One of: <br> - `0` - PubSubClient (will break other things) <Br> - `1` - ESPAsyncTCP (default)  |
+|| **JSON data topic settings** ||
 || `MQTT_USE_JSON` ||
 || `MQTT_USE_JSON_DELAY` ||
+|| `MQTT_ENQUEUE_DATETIME` ||
+|| `MQTT_ENQUEUE_HOSTNAME` ||
+|| `MQTT_ENQUEUE_IP` ||
+|| `MQTT_ENQUEUE_MAC` ||
+|| `MQTT_ENQUEUE_MESSAGE_ID` ||
+|| **Secure client settings** ||
+|| `MQTT_SSL_ENABLED` ||
+|| `MQTT_SSL_FINGERPRINT` | SHA1 fingerprint of the server's certificate |
+|| `MQTT_SECURE_CLIENT_CHECK` || `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA` ||
+|| `MQTT_SECURE_CLIENT_MFLN` || Depends on server support. One of 0, 512, 1024, 2048 or 4096 ||
+|| `MQTT_SECURE_CLIENT_INCLUDE_CA` || Include Root CA from `espurna/static/mqtt_client_trusted_root_ca.h` defined as `const char _mqtt_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` ||
 
 ## NoFUSS
 

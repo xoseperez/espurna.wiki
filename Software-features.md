@@ -104,7 +104,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-|| `MQTT_LIBRARY` || `MQTT_LIBRARY_ASYNCMQTTCLIENT` (default), `MQTT_LIBRARY_ARDUINOMQTT` (at the moment of writing this, required for `SECURE_CLIENT`) or `MQTT_LIBRARY_PUBSUBCLIENT` ||
+|| `MQTT_LIBRARY` | `MQTT_LIBRARY_ASYNCMQTTCLIENT` (default), `MQTT_LIBRARY_ARDUINOMQTT` (at the moment of writing this, required for `SECURE_CLIENT`) or `MQTT_LIBRARY_PUBSUBCLIENT` |
 || `MQTT_AUTOCONNECT` ||
 | MQTT get root | `MQTT_GETTER` | Subtopic for getting a value from an object (default: `""`) |
 || `MQTT_KEEPALIVE` ||
@@ -133,9 +133,9 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 || **Secure client settings** ||
 || `MQTT_SSL_ENABLED` ||
 || `MQTT_SSL_FINGERPRINT` | SHA1 fingerprint of the server's certificate |
-|| `MQTT_SECURE_CLIENT_CHECK` || `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA` ||
-|| `MQTT_SECURE_CLIENT_MFLN` || Depends on server support. One of 0, 512, 1024, 2048 or 4096 ||
-|| `MQTT_SECURE_CLIENT_INCLUDE_CA` || Include Root CA from `espurna/static/mqtt_client_trusted_root_ca.h` defined as `const char _mqtt_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` ||
+|| `MQTT_SECURE_CLIENT_CHECK` | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA` |
+|| `MQTT_SECURE_CLIENT_MFLN` | Depends on server support. One of 0, 512, 1024, 2048 or 4096 |
+|| `MQTT_SECURE_CLIENT_INCLUDE_CA` | Include Root CA from `espurna/static/mqtt_client_trusted_root_ca.h` defined as `const char _mqtt_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` |
 
 ## NoFUSS
 

@@ -75,12 +75,13 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Feature | Build flag | Description |
 | --- | --- | --- |
 | Debug over serial | `DEBUG_SERIAL_SUPPORT` | Enable debug mode on serial interface (default: `1` - on) |
-| | `DEBUG_PORT` | (default: `Serial`) |
+| | `DEBUG_PORT` | (default: `Serial`), can also be set to `Serial1` to enable Output-only mode on `GPIO2` to free up `GPIO1` and `GPIO3` for other use. |
 | Serial port speed | `SERIAL_BAUDRATE` | (default: `115200`) |
 | Add timestamp to debug messages?| `DEBUG_ADD_TIMESTAMP` | (default: `1` - on) |
 | | `SERIAL_RX_BAUDRATE` | (default: `115200` |
 | Debug over UDP (Syslog)| `DEBUG_UDP_SUPPORT` | Enable debugging mode over UDP (default: `0` - off) |
 | Debug over Telnet | `DEBUG_TELNET_SUPPORT` | Use Telnet output for debugging (default: same as `TELNET_SUPPORT`) |
+| Debug in WebUI | `DEBUG_WEB_SUPPPORT` | Use ws connection for debugging (default: same as `WEB_SUPPORT`) |
 
 ## InfluxDB settings 
 

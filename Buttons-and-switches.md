@@ -1,10 +1,10 @@
-This page is about general options you can compile-in into your ESPurna. Predefined board settings can be found in header file ``espurna/config/hardware.h`` and will take precedence over command line flags (`-DFLAG=VALUE`) and any additional configuration in ``espurna/config/custom.h`. It is recommended to define a custom unique board instead of modifying ``hardware.h`` directly, either by using ``custom.h`` or manually specifying command line flags. See [PlatformIO documentation](https://docs.platformio.org/en/latest/projectconf/section_env_build.html) for more information.
+This page is about general options you can compile-in into your ESPurna. Predefined board settings can be found in header file ``espurna/config/hardware.h`` and will take precedence over command line flags (`-DFLAG=VALUE`) and any additional configuration in ``espurna/config/custom.h``. It is recommended to define a custom unique board instead of modifying ``hardware.h`` directly, either by using ``custom.h`` or manually specifying command line flags. See [PlatformIO documentation](https://docs.platformio.org/en/latest/projectconf/section_env_build.html) for more information and the comments on top of the ``custom.h``.
 
 # Buttons and switches 
 
 ## Headers configuration and run-time settings
 
-Various C preprocessor flags that are supposed to configure multiple entities are numbered starting from 1. However, internal logging, MQTT & HTTP API, Terminal commands, Settings, etc., reference each entity using zero-based numbering.
+Various C preprocessor flags that are used to configure multiple entities are numbered starting from 1. However, internal logging, MQTT & HTTP API, Terminal commands, Settings, etc., reference each entity using zero-based numbering.
 
 For example, when modifying boot mode for the first relay - in headers it is defined as `#define RELAY1_BOOT_MODE <flag>`, while the equivalent settings command is `set relayBoot0 <number>`  
 

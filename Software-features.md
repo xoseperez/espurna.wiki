@@ -38,7 +38,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Feature | Build flag | Description |
 | --- | --- | --- |
 | Amazon Alexa | `ALEXA_SUPPORT` | Enable [Alexa](https://en.wikipedia.org/wiki/Amazon_Alexa) discovery and support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
-| Broker | `BROKER_SUPPORT` | | 
+| Broker | `BROKER_SUPPORT` | |
 | Domoticz | `DOMOTICZ_SUPPORT` | Enable [Domoticz](http://domoticz.com)-specific layout of MQTT topics (default: same as `MQTT_SUPPORT`) |
 | Home Assistant | `HOMEASSISTANT_SUPPORT` | Enable [Home Assistant](https://home-assistant.io)-specific support (default: same as `MQTT_SUPPORT`) |
 | InfluxDB | `INFLUXDB_SUPPORT` | Enable [InfluxDB](https://en.wikipedia.org/wiki/InfluxDB) HTTP interface (default: `0` - off) <Br> Uses ESPAsyncTCP library (see below) |
@@ -48,12 +48,12 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | mDNS announcements | `MDNS_SERVER_SUPPORT` | Announce device via [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) (default: `1` - on) |
 | MQTT | `MQTT_SUPPORT` | Enable [MQTT](https://en.wikipedia.org/wiki/MQTT) client (default: `1` - on) |
 | NetBIOS | `NETBIOS_SUPPORT` | [NetBIOS](https://en.wikipedia.org/wiki/NetBIOS) (default: `0` - off) |
-| Nofuss | `NOFUSS_SUPPORT` | | 
+| Nofuss | `NOFUSS_SUPPORT` | |
 | NTP | `NTP_SUPPORT` | |
 | Raw RF | `RF_RAW_SUPPORT` | Raw [433Mhz RF](https://en.wikipedia.org/wiki/LPD433) (default: `0` - off) |
 | RF | `RF_SUPPORT` | [433Mhz RF](https://en.wikipedia.org/wiki/LPD433) (default: `0` - off) |
 | Scheduler | `SCHEDULER_SUPPORT` | |
-| SPIFFS | `SPIFFS_SUPPORT` || 
+| SPIFFS | `SPIFFS_SUPPORT` ||
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |
 | Telnet | `TELNET_SUPPORT` | Enable [Telnet](https://en.wikipedia.org/wiki/Telnet) support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | | `TERMINAL_SUPPORT` | (default: `1` - on) |
@@ -104,38 +104,38 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-|| `MQTT_LIBRARY` | `MQTT_LIBRARY_ASYNCMQTTCLIENT` (default), `MQTT_LIBRARY_ARDUINOMQTT` (at the moment of writing this, required for `SECURE_CLIENT`) or `MQTT_LIBRARY_PUBSUBCLIENT` |
-|| `MQTT_AUTOCONNECT` ||
-| MQTT get root | `MQTT_GETTER` | Subtopic for getting a value from an object (default: `""`) |
-|| `MQTT_KEEPALIVE` ||
-|| `MQTT_PASS` ||
-|| `MQTT_PORT` ||
-|| `MQTT_QOS` ||
-|| `MQTT_QUEUE_MAX_SIZE` ||
-|| `MQTT_RECONNECT_DELAY_MAX` ||
-|| `MQTT_RECONNECT_DELAY_MIN` ||
-|| `MQTT_RECONNECT_DELAY_STEP` ||
-|| `MQTT_RETAIN` ||
-|| `MQTT_SERVER` ||
-| MQTT set root | `MQTT_SETTER` | Subtopic for setting a value to an object (default: `"/set"`) |
-|| `MQTT_SKIP_RETAINED` ||
-|| `MQTT_SKIP_TIME` ||
-|| `MQTT_TOPIC` ||
-|| `MQTT_USER` ||
-|| **JSON data topic settings** ||
-|| `MQTT_USE_JSON` ||
-|| `MQTT_USE_JSON_DELAY` ||
-|| `MQTT_ENQUEUE_DATETIME` ||
-|| `MQTT_ENQUEUE_HOSTNAME` ||
-|| `MQTT_ENQUEUE_IP` ||
-|| `MQTT_ENQUEUE_MAC` ||
-|| `MQTT_ENQUEUE_MESSAGE_ID` ||
-|| **Secure client settings** ||
-|| `MQTT_SSL_ENABLED` ||
-|| `MQTT_SSL_FINGERPRINT` | SHA1 fingerprint of the server's certificate |
-|| `MQTT_SECURE_CLIENT_CHECK` | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA` |
-|| `MQTT_SECURE_CLIENT_MFLN` | Depends on server support. One of 0, 512, 1024, 2048 or 4096 |
-|| `MQTT_SECURE_CLIENT_INCLUDE_CA` | Include Root CA from `espurna/static/mqtt_client_trusted_root_ca.h` defined as `const char _mqtt_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` |
+| | `MQTT_LIBRARY` | `MQTT_LIBRARY_ASYNCMQTTCLIENT` (default), `MQTT_LIBRARY_ARDUINOMQTT` (at the moment of writing this, required for `SECURE_CLIENT`) or `MQTT_LIBRARY_PUBSUBCLIENT` |
+| | `MQTT_AUTOCONNECT` | |
+| | `MQTT_TOPIC` | |
+| | `MQTT_GETTER` | Subtopic for getting a value from an object (default: `""`) |
+| | `MQTT_SETTER` | Subtopic for setting a value to an object (default: `"/set"`) |
+| | `MQTT_KEEPALIVE` | |
+| | `MQTT_USER` | |
+| | `MQTT_PASS` | |
+| | `MQTT_PORT` | |
+| | `MQTT_QOS` | |
+| | `MQTT_RECONNECT_DELAY_MAX` | |
+| | `MQTT_RECONNECT_DELAY_MIN` | |
+| | `MQTT_RECONNECT_DELAY_STEP` | |
+| | `MQTT_RETAIN` | |
+| | `MQTT_SERVER` | |
+| | `MQTT_SKIP_RETAINED` | |
+| | `MQTT_SKIP_TIME` | |
+| **JSON data**     |                                 |                                                              |
+|                   | `MQTT_USE_JSON` | |
+| | `MQTT_USE_JSON_DELAY` | |
+| | `MQTT_QUEUE_MAX_SIZE` | |
+| | `MQTT_ENQUEUE_DATETIME` | |
+| | `MQTT_ENQUEUE_HOSTNAME` | |
+| | `MQTT_ENQUEUE_IP` | |
+| | `MQTT_ENQUEUE_MAC` | |
+| | `MQTT_ENQUEUE_MESSAGE_ID` | |
+| **Secure client** |  | |
+| | `MQTT_SSL_ENABLED` | |
+| | `MQTT_SSL_FINGERPRINT` | SHA1 fingerprint of the server's certificate |
+| | `MQTT_SECURE_CLIENT_CHECK` | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA` |
+| | `MQTT_SECURE_CLIENT_MFLN` | Depends on server support. One of 0, 512, 1024, 2048 or 4096 |
+| | `MQTT_SECURE_CLIENT_INCLUDE_CA` | Include Root CA from `espurna/static/mqtt_client_trusted_root_ca.h` defined as `const char _mqtt_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` |
 
 ## NoFUSS
 

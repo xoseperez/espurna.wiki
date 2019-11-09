@@ -50,8 +50,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | NetBIOS | `NETBIOS_SUPPORT` | [NetBIOS](https://en.wikipedia.org/wiki/NetBIOS) (default: `0` - off) |
 | Nofuss | `NOFUSS_SUPPORT` | |
 | NTP | `NTP_SUPPORT` | |
-| Raw RF | `RF_RAW_SUPPORT` | Raw [433Mhz RF](https://en.wikipedia.org/wiki/LPD433) (default: `0` - off) |
-| RF | `RF_SUPPORT` | [433Mhz RF](https://en.wikipedia.org/wiki/LPD433) (default: `0` - off) |
+| RF | `RF_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
 | Scheduler | `SCHEDULER_SUPPORT` | |
 | SPIFFS | `SPIFFS_SUPPORT` ||
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |
@@ -163,11 +162,12 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-| 433Mhz RF Transmitter GPIO | `RF_PIN` | GPIO where RF transmitter is connected (default: `14`) |
-|| `RF_RAW_SUPPORT` ||
-|| `RF_RECEIVE_DELAY` ||
-|| `RF_SEND_DELAY` ||
-|| `RF_SEND_TIMES` ||
+| RFB_DIRECT | `RFB_DIRECT` | [Direct mode of RFBRIDGE](https://github.com/xoseperez/espurna/wiki/RFBRIDGE#rf--rfbridge-direct) , using RCSwitch library (default: `0` - off) |
+| 433Mhz RF Transmitter GPIO | `RFB_TX_PIN` | GPIO where RF transmitter is connected (default: `GPIO_NONE`, unset) |
+|  | `RFB_RX_PIN` | GPIO where RF receiver is connected (default: `GPIO_NONE`, unset) |
+|| `RF_RECEIVE_DELAY` |(default: `500` ms)|
+|| `RF_SEND_DELAY` |(default: `500`ms)|
+|| `RF_SEND_TIMES` |(default: `4` for Itead-Sonoff-RFBridge, `1` for `RFB_DIRECT` mode)|
 
 ## Scheduler 
 

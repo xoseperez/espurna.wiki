@@ -36,12 +36,17 @@ To every button event an action can be assigned by setting the corresponding val
 To every event, one of the following actions can be assigned:
 ```
 BUTTON_MODE_NONE
-BUTTON_MODE_ON
-BUTTON_MODE_OFF
-BUTTON_MODE_TOGGLE
+BUTTON_MODE_TOGGLE (-> Toggle relay)
+BUTTON_MODE_ON (-> Turn relay ON)
+BUTTON_MODE_OFF (-> Turn relay OFF)
 BUTTON_MODE_AP (-> Access point mode)
-BUTTON_MODE_RESET
-BUTTON_MODE_FACTORY
+BUTTON_MODE_RESET (-> Reboot the device)
+BUTTON_MODE_PULSE (-> NOT IMPLEMENTED)
+BUTTON_MODE_FACTORY (-> Erase settings and reboot)
+BUTTON_MODE_WPS (-> Save new WiFi connection settings via WPS)
+BUTTON_MODE_SMART_CONFIG (-> Save new WiFi connection settings via SmartConfig)
+BUTTON_MODE_DIM_UP (-> Lights: increase brightness)
+BUTTON_MODE_DIM_DOWN (-> Lights: decrease brightness)
 ```
 
 > NOTE: For button mode `BUTTON_SWITCH`. only the click event is available currently, therefore configuration of other events make no sense.

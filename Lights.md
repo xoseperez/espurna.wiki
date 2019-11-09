@@ -9,6 +9,7 @@ This page describes various light settings supported by ESPurna.
 ESPurna supports up to 5 individual "channels" by defining `LIGHT_CHANNELS={0..5}`. With 1 or 2 channels, first one is considered Warm White. Second one is Cold White. If 3 or more channels are configured, first 3 will be configured as RGB and the last 2 will be Warm White and Cold White respectively.
 
 Usual configurations are:
+
 | **Number of channels**| **Color configuration** |
 |--- | --- |
 | **1** | W |
@@ -19,7 +20,7 @@ Usual configurations are:
 
 ## General options
 
-| Option | Note | 
+| **Option** | **Note** | 
 | --- | --- | 
 | `LIGHT_MIN_VALUE={0..255}` | |
 | `LIGHT_MAX_VALUE={0..255}` | |
@@ -51,7 +52,7 @@ To change the current provider, set the `LIGHT_PROVIDER` flag.
 
 This will enable support for basic dimmer, where each channel is controlled via PWM on specified GPIO pins. Current channel value (ranging from `0` to `255`) will be scaled to the appropriate PWM frequency (`MIN_PWM` and `MAX_PWM`).
 
-| Option | Note | 
+| **Option** | **Note** | 
 | --- | --- | 
 | `LIGHT_MIN_PWM={0..10000}` | |
 | `LIGHT_MAX_PWM={0..10000}` | |
@@ -63,7 +64,7 @@ This will enable support for basic dimmer, where each channel is controlled via 
 
 Enable support of MY9291 and MY9231. Options are taken from the [my92xx library](https://github.com/xoseperez/my92xx), please reference it's documentation.
 
-| Option | Note | 
+| **Option** | **Note** | 
 | --- | --- | 
 | `MY92XX_MODEL` | `MY92XX_MODEL_MY9231` or `MY92XX_MODEL_MY9291` |
 | `MY92XX_CHIPS=` | |

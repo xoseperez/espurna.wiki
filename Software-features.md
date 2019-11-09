@@ -70,6 +70,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | | `SYSTEM_CHECK_TIME` | (default: `60000` ms) Time after which system is deemed stable. |
 | | `SYSTEM_CHECK_MAX` | (default: `5` times) Amount of times that system check is allowed to fail before triggering "unstable" mode |
 | | `LIGHT_SAVE_ENABLED` | (default: `1` - on) |
+| | `ADMIN_PASS` | (default: `fibonacci`) <Br> Password for softAP, Telnet and Web Interface |
 
 ## Heartbeat
 
@@ -152,7 +153,7 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 | | `MQTT_SKIP_RETAINED` | |
 | | `MQTT_SKIP_TIME` | |
 | **JSON data**     |                                 |                                                              |
-|                   | `MQTT_USE_JSON` | |
+|                   | `MQTT_USE_JSON` | (default: `0`) <Br> Instead of using plain topics, send message inside of JSON object to a `<root>/data` topic. |
 | | `MQTT_USE_JSON_DELAY` | |
 | | `MQTT_QUEUE_MAX_SIZE` | |
 | | `MQTT_ENQUEUE_DATETIME` | |
@@ -161,7 +162,7 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 | | `MQTT_ENQUEUE_MAC` | |
 | | `MQTT_ENQUEUE_MESSAGE_ID` | |
 | **Secure client** |  | |
-| | `MQTT_SSL_ENABLED` | |
+| | `MQTT_SSL_ENABLED` | (default: `0`) |
 | | `MQTT_SSL_FINGERPRINT` | SHA1 fingerprint of the server's certificate |
 | | `MQTT_SECURE_CLIENT_CHECK` | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA` |
 | | `MQTT_SECURE_CLIENT_MFLN` | Depends on server support. One of 0, 512, 1024, 2048 or 4096 |
@@ -228,6 +229,19 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 | --- | --- | --- |
 || `THINGSPEAK_APIKEY` ||
 
+## OTA
+
+| Feature | Build flag                     | Description                                                  |
+| ------- | ------------------------------ | ------------------------------------------------------------ |
+|         | `OTA_ARDUINOOTA_SUPPORT`       | (default:`0`) <Br> Enable OTA announcements and UDP OTA server. Used by both ArduinoIDE and PlatformIO OTA mechanisms. Depends on `MDNS_SERVER_SUPPORT`. |
+|         | `OTA_MQTT_SUPPORT`             | (default: `0`) <Br> Enable `<root>/ota` topic that accepts any http / https url to  a proper firmware .bin file. Depends on the `OTA_CLIENT` |
+|         | `OTA_CLIENT`                   | (default: `OTA_CLIENT_ASYNCTCP`, other option is `OTA_CLIENT_HTTPUPDATE`) <Br> Add support for `ota <url>` Terminal command and provide support for the `OTA_MQTT_SUPPORT` |
+|         | `OTA_SECURE_CLIENT_CHECK`      | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA`. <Br> Depends on the `OTA_CLIENT` supporting `SECURE_CLIENT` configuration options. At the time of this writing, the only such client is `OTA_CLIENT_HTTUPDATE`. |
+|         | `OTA_SECURE_CLIENT_MFLN`       | Depends on server support. One of 0, 512, 1024, 2048 or 4096 |
+|         | `OTA_SECURE_CLIENT_INCLUDE_CA` | Include Root CA from `espurna/static/ota_client_trusted_root_ca.h` defined as `const char _ota_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` |
+
+
+
 ## Serial to MQTT 
 
 | Feature | Build flag | Description |
@@ -243,11 +257,11 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-|| `WEB_EMBEDDED` ||
-|| `WEB_FORCE_PASS_CHANGE` ||
-|| `WEB_PORT` ||
-|| `WEB_SSL_ENABLED` ||
-|| `WEB_USERNAME` ||
+|| `WEB_EMBEDDED` |(default: `1`) Include pre-built index.html with the web interface. The resulting firmware size increases by about 40 or 60KB|
+|| `WEB_FORCE_PASS_CHANGE` |(default: `1`) Force the user to change `ADMIN_PASS` to something else when accessing WebUI.|
+|| `WEB_PORT` |(default: `80`)|
+|| `WEB_SSL_ENABLED` |(default: `0`)|
+|| `WEB_USERNAME` |(default: `admin`) <Br> HTTP Digest Auth Username|
 
 
 # Button configuration

@@ -2,6 +2,14 @@ This page is about general options you can compile-in into your ESPurna. The har
 
 # Buttons and switches 
 
+## Headers configuration and run-time settings
+
+Various C preprocessor flags that are supposed to configure multiple entities are numbered starting from 1. However, internal logging, MQTT & HTTP API, Terminal commands, Settings, etc., reference each entity using zero-based numbering.
+
+For example, when modifying boot mode for the first relay - in headers it is defined as `#define RELAY1_BOOT_MODE <flag>`, while the equivalent settings command is `set relayBoot0 <number>`  
+
+## Buttons
+
 ESPurna supports up to 8 buttons connected to various GPIO pins. These buttons are defined using C preprocessor flag `BUTTONx_PIN` (x being a number from 1 to 8). Some buttons might be onboard, and you might have the option of connecting some additional, depending on the board you are using.
 
 Each button can operate in number of different modes, configured using `BUTTONx_MODE` flag:
@@ -61,7 +69,7 @@ By default button 2-8 are set to ``BUTTON_MODE_NONE``, while button 1 has the fo
 ```
 > NOTE: If you plan using button1, please make sure you override these settings. 
 
-# LEDs 
+## LEDs 
 
 ESPurna supports up to 8 connected LEDs to various GPIO pins. These LEDs are defined using C preprocessor flag `LEDx_PIN` (x being a number from 1 to 8). Some LEDs might be onboard, and you might have the option of connecting some additional, depending on the board you are using.
 
@@ -101,5 +109,3 @@ To do that, one should define `BUTTONx_RELAY` with a relay number that's "bound"
 So, for example `-DBUTTON1_PIN=10 -DRELAY2_PIN=11  -DBUTTON1_RELAY=2` will configure Button1 on GPIO10, Relay2 on GPIO11, and will connect Button1 to Relay2.
 
 To also reflect Relay2 state (as defined above) on a LED1 connected to GPIO02, one should configure: `-DLED1_PIN=2 -DLED1_RELAY=2` in addition to the above line. 
-
-

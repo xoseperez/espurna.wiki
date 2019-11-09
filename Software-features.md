@@ -57,6 +57,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Telnet | `TELNET_SUPPORT` | Enable [Telnet](https://en.wikipedia.org/wiki/Telnet) support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | | `TERMINAL_SUPPORT` | (default: `1` - on) |
 | Thingspeak | `THINGSPEAK_SUPPORT` | [ThingSpeak](https://en.wikipedia.org/wiki/ThingSpeak) (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
+| Thermostat | `THERMOSTAT_SUPPORT` | (default: `0` - off) <Br> Enable thermostat module with SSD1306 display support. Depends on at least one temperature [sensor](Sensors) enabled. |
 | Serial to MQTT support | `UART_MQTT_SUPPORT` | |
 | Web | `WEB_SUPPORT` | [Web](https://en.wikipedia.org/wiki/Web) (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 

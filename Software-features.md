@@ -68,8 +68,35 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | | `SYSTEM_CHECK_ENABLED` | (default: `1` - on) Enable internal stability checks. If system does not pass it's tests, disable all but essential modules on boot. |
 | | `SYSTEM_CHECK_TIME` | (default: `60000` ms) Time after which system is deemed stable. |
 | | `SYSTEM_CHECK_MAX` | (default: `5` times) Amount of times that system check is allowed to fail before triggering "unstable" mode |
-| | `HEARTBEAT_ENABLED` | (default: `1` - on) |
 | | `LIGHT_SAVE_ENABLED` | (default: `1` - on) |
+
+## Heartbeat
+
+| **Feature** | Build flag                     | Description                                                  |
+| ----------- | ------------------------------ | ------------------------------------------------------------ |
+|             | `HEARTBEAT_ENABLED`            | (default: `1` - on) Enable periodic status messages (delivered via `MQTT_SUPPORT` or `INFLUXDB_SUPPORT`) |
+|             | `HEARTBEAT_REPORT_STATUS`      | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_SSID`        | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_IP`          | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_MAC`         | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_RSSI`        | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_UPTIME`      | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_DATETIME`    | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_FREEHEAP`    | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_VCC`         | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_RELAY`       | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_LIGHT`       | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_HOSTNAME`    | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_DESCRIPTION` | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_APP`         | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_VERSION`     | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_BOARD`       | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_LOADAVG`     | (default: `1`)                                               |
+|             | `HEARTBEAT_REPORT_INTERVAL`    | (default: `0`)                                               |
+|             | `HEARTBEAT_REPORT_RANGE`       | (default: `0`) (depends on `THERMOSTAT_SUPPORT`)             |
+|             | `HEARTBEAT_REPORT_REMOTE_TEMP` | (default: `1`) (depends on `THERMOSTAT_SUPPORT`)             |
+
+At run-time, it is possible to configure each individual `REPORT` setting by setting `hbReport` bitmask. Every flag is mapped to a respective bit in a number, starting from `STATUS` that equals to `1 << 1`, `SSID` equals to `1 << 2` etc. When `hbReport` first bit is set `1`, every other bit is treated as set to `1`.
 
 ## Debugging
 

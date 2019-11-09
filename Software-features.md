@@ -65,7 +65,9 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Feature | Build flag | Description |
 | --- | --- | --- |
 | Auto-saving of settings | `SETTINGS_AUTOSAVE` | Automatically save any changed settings? (default: `1` - on) |
-| | `SYSTEM_CHECK_ENABLED` | (default: `1` - on) |
+| | `SYSTEM_CHECK_ENABLED` | (default: `1` - on) Enable internal stability checks. If system does not pass it's tests, disable all but essential modules on boot. |
+| | `SYSTEM_CHECK_TIME` | (default: `60000` ms) Time after which system is deemed stable. |
+| | `SYSTEM_CHECK_MAX` | (default: `5` times) Amount of times that system check is allowed to fail before triggering "unstable" mode |
 | | `HEARTBEAT_ENABLED` | (default: `1` - on) |
 | | `LIGHT_SAVE_ENABLED` | (default: `1` - on) |
 
@@ -80,7 +82,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | | `SERIAL_RX_BAUDRATE` | (default: `115200` |
 | Debug over UDP (Syslog)| `DEBUG_UDP_SUPPORT` | Enable debugging mode over UDP (default: `0` - off) |
 | Debug over Telnet | `DEBUG_TELNET_SUPPORT` | Use Telnet output for debugging (default: same as `TELNET_SUPPORT`) |
-| Debug in WebUI | `DEBUG_WEB_SUPPPORT` | Use ws connection for debugging (default: same as `WEB_SUPPORT`) |
+| Debug panel in WebUI | `DEBUG_WEB_SUPPPORT` | Use ws connection for debugging (default: same as `WEB_SUPPORT`) |
 
 ## InfluxDB settings 
 

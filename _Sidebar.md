@@ -39,7 +39,7 @@
 * [Domoticz](Domoticz)
 * [Home Assistant](HomeAssistant)
 * [InfluxDB](InfluxDB)
-* Thingspeak
+* [Thingspeak](Thingspeak)
 * Alexa
 * Google Home
 

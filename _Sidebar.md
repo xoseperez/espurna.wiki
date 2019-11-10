@@ -44,7 +44,7 @@
 * Google Home
 
 ### Network
-* WiFi
+* [WiFi](WiFi.md)
 * mDNS
 * SSDP
 * LLMNR

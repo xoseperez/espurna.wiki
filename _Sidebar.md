@@ -40,7 +40,7 @@
 * [Home Assistant](HomeAssistant)
 * [InfluxDB](InfluxDB)
 * [Thingspeak](Thingspeak)
-* Alexa
+* [Alexa](Alexa)
 * Google Home
 
 ### Network

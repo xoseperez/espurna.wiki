@@ -49,7 +49,7 @@
 * SSDP
 * LLMNR
 * NetBios
-* NTP
+* [NTP](NTP.md)
 
 ### Developers
 * Architecture

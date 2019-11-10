@@ -14,14 +14,15 @@ Similar effect can be achieved by editing `code/espurna/config/custom.h` and add
 - [Debugging support](#debugging-support)
 - [InfluxDB settings](#influxdb-settings)
 - [InfraRed - IR](#infrared---ir)
+- [mDNS](mDNS)
 - [MQTT settings](#mqtt-settings)
 - [NoFUSS](#nofuss)
-- [NTP](#ntp)
+- [NTP](NTP)
 - [RF](#rf) 
 - [Scheduler](#scheduler)
 - [SSDP](#ssdp)
 - [Telnet](#telnet)
-- [Thingspeak](#thingspeak)
+- [Thingspeak](Thingspeak)
 - [Serial to MQTT](#serial-to-mqtt)
 - [Web](#web)
 
@@ -175,20 +176,6 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 || `NOFUSS_INTERVAL` ||
 || `NOFUSS_SERVER` ||
 
-## NTP
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-|| `NTP_DAY_LIGHT` ||
-|| `NTP_DST_REGION` ||
-|| `NTP_SERVER` |(default: `pool.ntp.org`)|
-|| `NTP_START_DELAY` |(default: `1000` ms)|
-|| `NTP_SYNC_INTERVAL` |(defaut: `60` seconds) Initial NTP interval|
-|| `NTP_TIMEOUT` ||
-|| `NTP_TIME_OFFSET` ||
-|| `NTP_UPDATE_INTERVAL` |(default: `1800` seconds) NTP update interval after an initial sync|
-| Wait for NTP synchronization | `NTP_WAIT_FOR_SYNC` | Normally, ESPurna will wait for NTP to sync over wifi before enabling the scheduler. This is so it ensures that the schedules will never run outside their specified times, even if that means they don't run at all. If, instead, you want them to always run, even if the time is not correct, you can set this build flag to `0`, which will cause ESPurna to act as if the time is correct when it boots up. That way, schedules will run even if NTP has not synced (but obviously at potentially the wrong times). If the network becomes available at some point, NTP will sync and resume running at the correct times. |
-
 ## RF
 
 | Feature | Build flag | Description |
@@ -223,11 +210,7 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 || `TELNET_AUTHENTICATION` |Show a password prompt when connecting|
 || `TELNET_REVERSE_SUPPORT` |Adds `telnet.reverse <host> <port>` terminal command to initiate raw TCP connection to the specified host. Before using this command you would need to setup the host to accept such connections, e.g. run `ncat -vlp <port>`|
 
-## Thingspeak
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-|| `THINGSPEAK_APIKEY` ||
+## [Thingspeak](Thingspeak)
 
 ## OTA
 

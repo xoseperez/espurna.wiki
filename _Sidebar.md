@@ -45,7 +45,7 @@
 
 ### Network
 * [WiFi](WiFi.md)
-* mDNS
+* [mDNS](mDNS.md)
 * SSDP
 * LLMNR
 * NetBios

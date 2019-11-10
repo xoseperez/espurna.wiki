@@ -12,4 +12,6 @@ pip install -r requirements.txt
 ```
 ### Usage
 
-`python ota.py -h`
+`python ota.py -h`  
+`python ota.py` to search for ESPurna devices on the current network 
+

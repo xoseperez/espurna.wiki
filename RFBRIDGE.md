@@ -64,7 +64,7 @@ mosquitto_pub -t "rfbridge-direct/rfout/set" -m "C0040000180021312C"
 - `18`: Bit length (24 in decimal)
 - `0021312C`: The code to send (2175276 in decimal). This code is limited to 4 bytes.
 
-### Home Assistant
+## Home Assistant
 
 To configure RFBridge as a `sensor.espurna_123456_rfin` sensor entity:
 
@@ -96,7 +96,7 @@ Or, with `mqttUseJson => "1"`, state_topic should be `/data` and value_template 
   value_template: {{ value_json["rfin"] }}
 ```
 
-### Notes
+## Notes
 <sup name="note1">(1)</sup> Triggers a learn action. The index after the "learn" magnitude indicates the relay the code will be linked to. The payload of the message indicates the action (`0` for off, `1` for on).  
 
 <sup name="note2">(2)</sup> Raw codes requires a special firmware in the EFM8BB1. See [Portisch/RF-Bridge-EFM8BB1](https://github.com/Portisch/RF-Bridge-EFM8BB1/) and issue #386 for more information. Full list of commands: https://github.com/Portisch/RF-Bridge-EFM8BB1/wiki/Commands

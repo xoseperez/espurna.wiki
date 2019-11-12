@@ -64,6 +64,38 @@ mosquitto_pub -t "rfbridge-direct/rfout/set" -m "C0040000180021312C"
 - `18`: Bit length (24 in decimal)
 - `0021312C`: The code to send (2175276 in decimal). This code is limited to 4 bytes.
 
+### Home Assistant
+
+To configure RFBridge as a `sensor.espurna_123456_rfin` sensor entity:
+
+```yaml
+- platform: mqtt
+  name: "ESPURNA 123456 RFIN"
+  state_topic: "ESPURNA-123456/rfin"
+  availability_topic: "ESPURNA-123456/status"
+  payload_available: "1"
+  payload_not_available: "0"
+  force_update: true
+  expire_after: 1
+```
+
+Most of the time we are only interested in the last 3 bytes. It is possible to modify the incoming data right in the sensor configuration by using `value_template` attribute:
+https://www.home-assistant.io/components/template/
+https://jinja.palletsprojects.com/en/master/templates/
+
+```yaml
+  value_template: >
+       {% if not value %}
+           "No data"
+       {% endif %}
+       {{ value[-6:] }}
+```
+
+Or, with `mqttUseJson => "1"`, state_topic should be `/data` and value_template should be:
+```yaml
+  value_template: {{ value_json["rfin"] }}
+```
+
 ### Notes
 <sup name="note1">(1)</sup> Triggers a learn action. The index after the "learn" magnitude indicates the relay the code will be linked to. The payload of the message indicates the action (`0` for off, `1` for on).  
 

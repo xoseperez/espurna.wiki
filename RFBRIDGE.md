@@ -2,7 +2,7 @@
 
 RFBRIDGE module ([rfbridge.ino](https://github.com/xoseperez/espurna/blob/dev/code/espurna/rfbridge.ino)), originally created for the [Itead Sonoff RF Bridge](Hardware-Itead-Sonoff-RF-Bridge). 
 
-Since version **1.13.6**, [combined with RF module and now allows to use standalone ESP8266 board with an external RF receiver / transmitter](https://github.com/xoseperez/espurna/pull/1693)
+Since version **1.14.0**, [combined with RF module and now allows to use standalone ESP8266 board with an external RF receiver / transmitter](https://github.com/xoseperez/espurna/pull/1693)
 
 ## MQTT
 

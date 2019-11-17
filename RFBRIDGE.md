@@ -79,9 +79,7 @@ To configure RFBridge as a `sensor.espurna_123456_rfin` sensor entity:
   expire_after: 1
 ```
 
-Most of the time we are only interested in the last 3 bytes. It is possible to modify the incoming data right in the sensor configuration by using `value_template` attribute:
-https://www.home-assistant.io/components/template/
-https://jinja.palletsprojects.com/en/master/templates/
+Most of the time we are only interested in the last 3 bytes. It is possible to modify the incoming data right in the sensor configuration by using the `value_template` attribute <a href="note4"><sup>4</sup></a> <a href="note5"><sup>5</sup></a>
 
 ```yaml
   value_template: >
@@ -91,8 +89,9 @@ https://jinja.palletsprojects.com/en/master/templates/
        {{ value[-6:] }}
 ```
 
-Or, with `mqttUseJson => "1"`, state_topic should be `/data` and value_template should be:
+Or, with `mqttUseJson => "1"`:
 ```yaml
+  state_topic: "ESPURNA-123456/data"
   value_template: {{ value_json["rfin"] }}
 ```
 
@@ -102,3 +101,7 @@ Or, with `mqttUseJson => "1"`, state_topic should be `/data` and value_template 
 <sup name="note2">(2)</sup> Raw codes requires a special firmware in the EFM8BB1. See [Portisch/RF-Bridge-EFM8BB1](https://github.com/Portisch/RF-Bridge-EFM8BB1/) and issue #386 for more information. Full list of commands: https://github.com/Portisch/RF-Bridge-EFM8BB1/wiki/Commands
 
 <sup name="note3">(3)</sup> https://gitter.im/tinkerman-cat/espurna?at=5d39a15be16c666d8967d6c9
+
+<sup name="note4">(4)</sup> https://www.home-assistant.io/docs/configuration/templating/
+
+<sup name="note5">(5)</sup> https://jinja.palletsprojects.com/en/master/templates/

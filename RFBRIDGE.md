@@ -29,12 +29,17 @@ Command topic                | Example payload        | Notes
 
 ## Settings
 
-|Key|Description|Possible values|Default value|
-| --- | --- | --- | --- |
-|rfbOFF#|Code to turn OFF the n-th device|A string||
-|rfbON#|Code to turn ON the n-th device|A string||
-|rfbRX|(DIRECT) RX GPIO|0-15|-|
-|rfbTX|(DIRECT) TX GPIO|0-15|-|
+| Configuration key | Build flag | Description |
+| --- | --- | --- |
+| | `RF_DEBOUNCE` | (default: `500` ms) |
+| | `RF_LEARN_TIMEOUT` | (default: `60000` ms) |
+| | `RF_SEND_TIMES` | (default: `4` times)<Br>Note: defaults to `1` when using `RFB_DIRECT=1` |
+| | `RF_SEND_DELAY` | (default: `500` ms)<Br>Interval between sending messages |
+| | `RF_RECEIVE_DELAY` | (default: `500` ms)<Br>Interval between receiving messages |
+| `rfbOFF#` | | Code to turn OFF the n-th device |
+| `rfbON#` | | Code to turn ON the n-th device |
+| `rfbRX` | `RFB_RX_PIN` | (Only when `RFB_DIRECT=1`, default: `GPIO_NONE`)<Br> RX GPIO |
+| `rfbTX` | `RFB_TX_PIN` | (Only when `RFB_DIRECT=1`, default: `GPIO_NONE`)<Br> TX GPIO |
 
 ## RF / RFBRIDGE-DIRECT
 

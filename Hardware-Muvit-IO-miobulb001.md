@@ -11,12 +11,12 @@
 
 ## Introduction
 
-![muvit-io-miobulb001-board](images/devices/muvit-io-miobulb001-board.jpg)
+![muvit-io-miobulb001-board](https://raw.githubusercontent.com/xoseperez/espurna/dev/images/devices/muvit-io-miobulb001-board.jpg)
 *TODO*
 
 ## Flashing
 
-![muvit-io-miobulb001-flash-connections](images/devices/muvit-io-miobulb001-flash-connections.jpg)
+![muvit-io-miobulb001-flash-connections](https://raw.githubusercontent.com/xoseperez/espurna/dev/images/devices/muvit-io-miobulb001-flash-connections.jpg)
 *TODO*
 
 ## Issues

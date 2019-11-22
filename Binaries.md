@@ -6,7 +6,7 @@ You will need the latest version of the [esptool.py](https://github.com/espressi
 
 Examples below are for Linux and assume USB2UART adapter dev path is `/dev/ttyUSB0`. Normal user may not have access to the `/dev/ttyUSB#` by default. Make sure to follow [this guide](http://docs.platformio.org/en/latest/faq.html#platformio-udev-rules) if you are having trouble accessing it.
 
-Of course, you will also need a binary image of the ESPurna firmware. Pre-built binary images for the latest releases are available on the [releases](https://github.com/xoseperez/espurna/releases/) page. Grab the latest one for your device and save it locally.
+Of course, you will also need a binary image of the ESPurna firmware. Pre-built binary images based on the [`master`](https://github.com/xoseperez/espurna/tree/master) branch are available on the [releases](https://github.com/xoseperez/espurna/releases/) page. If you want to try out latest changes from [`dev`](https://github.com/xoseperez/espurna/tree/dev), please visit [**espurna-nightly-builder** releases page](https://github.com/mcspr/espurna-nightly-builder/releases). Pick the one for your device and save it locally.
 
 ## Set up your device
 __If you haven't already, consider backing up your stock firmware!__

@@ -1,5 +1,5 @@
 [Home](Home)  
-[Change log](https://github.com/xoseperez/espurna/blob/master/CHANGELOG.md)
+[Change log](https://github.com/xoseperez/espurna/blob/dev/CHANGELOG.md)
 
 ### Getting started
 * [Backup](Backup) the stock firmware
@@ -44,12 +44,12 @@
 * Google Home
 
 ### Network
-* [WiFi](WiFi.md)
-* [mDNS](mDNS.md)
+* [WiFi](WiFi)
+* [mDNS](mDNS)
 * SSDP
 * LLMNR
 * NetBios
-* [NTP](NTP.md)
+* [NTP](NTP)
 
 ### Developers
 * Architecture

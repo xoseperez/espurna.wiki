@@ -22,7 +22,7 @@ You can also manually switch to **SoftAP mode by double clicking the on-board bu
 
 ## Other settings
 
-Using WebUI **Admin** panel you can both backup and restore device settings. Settings are saved as .json file with "key": "value" pairs surrounded by the curly braces. You can use https://github.com/xoseperez/espurna/wiki/Terminal#settings and https://github.com/xoseperez/espurna/wiki/Software-features as a reference for possible configuration keys and their values.
+Using WebUI **Admin** panel you can both backup and restore device settings. Settings are saved as .json file with "key": "value" pairs surrounded by the curly braces. You can use [Terminal#settings](Terminal#settings) and [Software-features](Software-features) as a reference for possible configuration keys and their values.
 
 ## Direct HTTP settings API
 

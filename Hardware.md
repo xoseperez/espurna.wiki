@@ -77,6 +77,7 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [Bestek MRJ1011](Hardware-Bestek-MRJ1011) | `BESTEK_MRJ1011` | Power plug w/ 2 USB ports |
 | [Orvibo B25 EU/UK](Hardware-Orvibo-B25) | `ORVIBO_B25` | Power plug |
 | [Delock 11862](Hardware-Delock-11862) | `NEO_COOLCAM_NAS_WR01W ` | Power plug |
+| Hykker Smart Plug | `HYKKER_SMART_HOME_POWER_PLUG` | Power plug w/ power metering |
 
 ## Development Boards
 

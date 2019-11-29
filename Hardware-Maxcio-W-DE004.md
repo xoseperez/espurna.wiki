@@ -41,10 +41,11 @@ RX, TX and GPIO0 are marked here
 For flashing, connect up RX<->TX and TX<->RX as usual to your programmer, GND to GND and hold GPIO0 against ground, then power it up via the USB port. 
 Possibly there may be a way to connect 3.3V directly. I don't know, need to get myself a new multimeter one of these days and check it out. 
 
-##Pinout
+## Pinout
 
 Here is the pinout for the WiFi module
-![Maxcio W-DE004 WiFi Modul Pinout](https://drive.google.com/open?id=10JMCNXJalVGZsEF1rwNvxeDSLA0UjKz6)
+
+![Maxcio W-DE004 WiFi Modul Pinout](https://lh3.googleusercontent.com/3cms-Yv5XyKYre-2Vro5sSU3NhvkGKWj6qs62H_4rpXBnVE-ezAs9q40wFSLJfsxoflxHJMPBk63VJNIZAwxNmyF-ZF9y_0md8yiAaCuZ2LtblmAyhQSrmuiP-ovEQiHYD9XgXt9wuC9RLMeTQ0ljZlSdZSpahxwVI1v6YUrvFmbzY8aWVEc-N7ytlCuogVGxkSJtkCaXmjLuLyoptV5VYDvFzQj42B2sxnMaHX6t1gEFmRjV9wj8iSTU2jXFj1_uQv3VoKhPxxsDorShlKTvXsFS4SVSlLEH5e5E1t0uM5aWzMlORBuBlGDY8AldTKWGZpJaFDQJRFrUaMNV_Hf-i54aUj0ZQteUHbspTU2stWU9tJRdgXg_qT6ROjxMyA8BiXdK1wRjSNorIhA9Mvv7eox_j7Pp1djgRzJPDiU7-1Ek4CY5gHpduE71SKCDhjrZMmjnam17oCiELegWhY7aVBsY5RIs7Ppmyi33UDXu1-O2lGADfQxdmE2MbMOGlz1D2ApJXvuqCVtFMfsSlCHgD9_MpQKXbbdnoTRwxGB8OppgnTaVkzafEahM415wAtmipGBmvfHNhcsfj9zKkMY1ilkk8SYDsa0L_jttmGey8hpxuGIjMFbm6COZCk88kXqjX0ZEm6P_q8XO3QrdYplu_LqPL7fJ3erTl2WDR7GvPNhiwC2_xQxuyOD3SHefOYYV_8wTZh81IytQknXeJSjPxWCpueIXjDX-ae6mQYcgQHPsxLi=w670-h442-no)
 
 ## Issues
 

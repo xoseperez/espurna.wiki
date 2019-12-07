@@ -21,27 +21,7 @@ Working Temperature: -10 .. 55℃
 
 ## Flashing
 
-connect FTDI ----> device:
-
-*GND ----> GND
-*GND ----> I0 (GPIO0)
-*RX ------> TX
-*TX ------> RX
-*3v ----> 3v
-
-*connect FTDI to USB
-*Flash BIN with NodeMCU PYflasher
-*Disconnect FTDI from USB – keep only 3V/ground, reconnect FTDI
-*connect Wifi to new "Tasmota" AP
-*192.168.4.1
-
-GPIO05 ... CW, 
-GPIO15 ... WW, 
-GPIO13 ... B, 
-GPIO12 ... G, 
-GPIO14 ... R, 
-GPIO02 ... onboard green status LED
-
+*TODO*
 
 ## Issues
 

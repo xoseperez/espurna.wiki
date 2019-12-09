@@ -7,7 +7,7 @@
 |Manufacturer|Arilux|
 |Product page||
 |Wiki page||
-|Build flag|`ARILUX_AL_LC06`|
+|Build flag|[`ARILUX_AL_LC06`](https://github.com/xoseperez/espurna/blob/987e343fdb47cc13b3c15c3ec326a1d776243920/code/espurna/config/hardware.h#L1797-L1822)|
 
 ## Introduction
 

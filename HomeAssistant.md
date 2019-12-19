@@ -19,6 +19,8 @@ Once the ESPurna powered device is connected to your MQTT broker of choice, it's
 | `HOMEASSISTANT_SUPPORT` | Enable Home Assistant module | `MQTT_SUPPORT` |
 | `HOMEASSISTANT_ENABLED` | Send MQTT discovery message | `0` (off) |
 
+> **Notice:** Make sure that `LIGHT_USE_CSS` / `useCSS` are off when using Lights, Home Assistant only supports comma separated values
+
 ### Home Assistant
 
 First make sure your Home Assistant instance connects to the same broker you connected the ESPurna device. You can read the [Home Assistant MQTT](https://home-assistant.io/components/mqtt/) page for a full explanation of the process but you will basically have to add these lines to your configuration.yaml file:

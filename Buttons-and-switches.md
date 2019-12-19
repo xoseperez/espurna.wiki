@@ -59,7 +59,7 @@ BUTTON_MODE_DIM_DOWN (-> Lights: decrease brightness)
 
 > NOTE: For button mode `BUTTON_SWITCH`. only the click event is available currently, therefore configuration of other events make no sense.
 
-By default (new versions -> all butons are set BUTTONx_CLICK to BUTTON_MODE_TOGGLE) button 2-8 are set to ``BUTTON_MODE_NONE``, while button 1 has the following defaults:
+Button 1 has the following defaults:
 ```
 #define BUTTONx_PRESS           BUTTON_MODE_NONE
 #define BUTTONx_CLICK           BUTTON_MODE_TOGGLE    
@@ -68,6 +68,8 @@ By default (new versions -> all butons are set BUTTONx_CLICK to BUTTON_MODE_TOGG
 #define BUTTONx_LNGLNGCLICK     BUTTON_MODE_FACTORY
 ```
 > NOTE: If you plan using button1, please make sure you override these settings. 
+
+Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_MODE_TOGGLE``, while every other event is set to ``BUTTON_MODE_NONE``.
 
 ## LEDs 
 

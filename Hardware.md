@@ -95,9 +95,9 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | YJZK wall switch | `YJZK_SWITCH_1CH` <br> `YJZK_SWITCH_2CH` <br> `YJZK_SWITCH_3CH` <br> | 1-3 Gang Touch Wall Switch |
 | [Tonbux Mosquito Killer](Hardware-Tonbux-Mosquito-Killer) | `TONBUX_MOSQUITO_KILLER` | UV Lamp + Fan for suction |
 | [Jinvoo SM-AW713](Hardware-JINVOO-VALVE-SM-AW713) | `JINVOO_VALVE_SM_AW713` | Motorized valve |
-| Shelly 1 | `ALLTERCO-SHELLY1` | Relay Switch |
-| Shelly 2 | `ALLTERCO-SHELLY2` | Relay Switch |
-| Shelly 1PM | `ALLTERCO-SHELLY1PM` | Relay Switch with a power meter and overheating temperature sensor|
+| [Shelly 1](Hardware-Allterco-Shelly1) | `ALLTERCO-SHELLY1` | Relay Switch |
+| [Shelly 2](Hardware-Allterco-Shelly2) | `ALLTERCO-SHELLY2` | Relay Switch |
+| [Shelly 1PM](Hardware-Allterco-Shelly1PM) | `ALLTERCO-SHELLY1PM` | Relay Switch with a power meter and overheating temperature sensor|
 
 ## Custom Boards
 
@@ -116,6 +116,7 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [Arniex Swifitch](Hardware-Arniex-Swifitch) | `ARNIEX_SWIFITCH` | |
 | [Luani HVIO (original in german)](https://luani.de/projekte/esp8266-hvio/) <br> [google translation (english)](https://translate.google.com/translate?sl=auto&tl=en&js=y&prev=_t&hl=en&ie=UTF-8&u=https%3A%2F%2Fluani.de%2Fprojekte%2Fesp8266-hvio%2F&edit-text=&act=url)| `LUANI_HVIO` | |
 | [Hörmann Torantrieb mit UAP 1 (original in german)](http://frank-schuetz.de/index.php/fhem/13-hoermann-torantrieb-mit-espeasy-in-fhem-einbinden) <br> [google translation (english)](https://translate.google.com/translate?hl=de&sl=auto&tl=en&u=http%3A%2F%2Ffrank-schuetz.de%2Findex.php%2Ffhem%2F13-hoermann-torantrieb-mit-espeasy-in-fhem-einbinden%23!%2Fccomment-comment%3D145) | `FS_UAP1 ` | ESP8266 based smarthome solution for Hörmann door drive with UAP 1 |
+| [Linksprite Linknode R4](Hardware-Linksprite-Linknode-R4) | `LINKSPRITE_LINKNODE_R4` | Arduino-compatible WiFi relay controller |
 
 ## Generic boards
 

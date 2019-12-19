@@ -50,6 +50,8 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [InterMitTech QuinLED](Hardware-QuinLED) | `INTERMITTECH_QUINLED` | |
 | [Autohometion LYT8266](Hardware-Autohometion-LYT8266) | `AUTHOMETION_LYT8266` | |
 | [Generic AG-L4](Hardware-AG-L4) | `GENERIC_AG_L4` | |
+| [Generic GU10](Hardware-GU10) | `GENERIC_GU10` | |
+| [Generic E14](Hardware-E14) | `GENERIC_E14` | |
 | [iWoole Smart Table Lamp](Hardware-IWOOLE_LED_TABLE_LAMP) | `IWOOLE_LED_TABLE_LAMP` | RGBW Table Lamp|
 | [Lombex Lux Nova](Hardware-Lombex-Lux-Nova) | `LOMBEX_LUX_NOVA2_TUNABLE_WHITE` <br> `LOMBEX_LUX_NOVA2_WHITE_COLOR` | Smart bulb |
 | [Muvit IO miobulb001](Hardware-Muvit-IO-miobulb001) | `MUVIT_IO_MIOBULB001` | Smart bulb |
@@ -80,7 +82,7 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [Bestek MRJ1011](Hardware-Bestek-MRJ1011) | `BESTEK_MRJ1011` | Power plug w/ 2 USB ports |
 | [Orvibo B25 EU/UK](Hardware-Orvibo-B25) | `ORVIBO_B25` | Power plug |
 | [Delock 11862](Hardware-Delock-11862) | `NEO_COOLCAM_NAS_WR01W ` | Power plug |
-| Hykker Smart Plug | `HYKKER_SMART_HOME_POWER_PLUG` | Power plug w/ power metering |
+| [Hykker Smart Plug](Hardware-Hykker-Smart-Home-Power-Plug) | `HYKKER_SMART_HOME_POWER_PLUG` | Power plug w/ power metering |
 
 ## Development Boards
 

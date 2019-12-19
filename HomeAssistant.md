@@ -19,8 +19,6 @@ Once the ESPurna powered device is connected to your MQTT broker of choice, it's
 | `HOMEASSISTANT_SUPPORT` | Enable Home Assistant module | `MQTT_SUPPORT` |
 | `HOMEASSISTANT_ENABLED` | Send MQTT discovery message | `0` (off) |
 
-> **Notice:** Make sure that `LIGHT_USE_CSS` / `useCSS` are off when using Lights, Home Assistant only supports comma separated values
-
 ### Home Assistant
 
 First make sure your Home Assistant instance connects to the same broker you connected the ESPurna device. You can read the [Home Assistant MQTT](https://home-assistant.io/components/mqtt/) page for a full explanation of the process but you will basically have to add these lines to your configuration.yaml file:
@@ -63,7 +61,7 @@ mqtt:
 ### Troubleshooting
 
 Discovery topic has the following format:
-> {**haPrefix**}/{**switch** or **light**}/{**hostname**}_{**switch** or **light** index}/config
+> {**haPrefix**}/{**switch** or **light**}/{**hostname**}\_{**switch** or **light** index}/config
 
 For example:
 > homeassistant/switch/ESPURNA-820501_0/config
@@ -104,6 +102,8 @@ switch:
 As you can see we are setting the "platform" to "mqtt" to use the connection be have previously configured. We can use the same topic for command and status. The topic you have to use is the "MQTT Root Topic" you configure in the MQTT page in your ESPurna device web interface ("test/switch/D1MINI" in the example), plus "/relay/" plus the number of the relay (if your board has only one relay that would be number 0). Also note the payloads for both of them, these are required by ESPurna (1 for on, 0 for off).
 
 ### Configuration for lights
+
+> **Notice:** Make sure that `LIGHT_USE_CSS` / `useCSS` are off when using Lights, Home Assistant only supports comma separated values with RGB topic
 
 ESPurna supports color, brightness, temperature color and individual channels for light devices (dimmers, my9192-based light bulbs,...).
 

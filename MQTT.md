@@ -99,10 +99,17 @@ State topic            | Example payload | Notes
 
 Command topic              | Example payload | Notes
 -------------------------- | --------------- | ---------------------------
-`{root topic}/relay/0/set` | `2`             | see note 1 below
-`{root topic}/relay/0/set` | `toggle`        | see note 1 below
+`{root topic}/relay/0/set` | `2` or `toggle` | see note 1 and 2 below
 
-(1) Relay command payloads accept both numbers (`0` for off, `1` for on and `2` for toggle) or words (`on`, `off`, `toggle` or `query`; case insensitive). The `query` payload does not change the relay state but triggers a state topic message.
+Command topic              | Example payload | Notes
+-------------------------- | --------------- | ---------------------------
+`{root topic}/pulse/0/set` | `0.5`           | see note 3 below
+
+(1) Relay command payloads accept both numbers (`0` for off, `1` for on and `2` for toggle) or words (`on`, `off`, `toggle` or `query`; case insensitive). Accepted and sent payload strings are configured by the `relayPayloadOn`, `relayPayloadOff` and `relayPayloadToggle` settings and `RELAY_MQTT_ON`, `RELAY_MQTT_OFF`, `RELAY_MQTT_TOGGLE` string definitions. 
+
+(2) The special `query` payload does not change the relay state but triggers a state topic message.
+
+(3) Pulse command will toggle the relay status and will schedule another toggle after a specified time in seconds.
 
 ### Lights
 

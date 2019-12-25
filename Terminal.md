@@ -172,6 +172,8 @@ This is a list of current settings with description and default values. '#' mean
 |relayPulse#|Relay pulse mode|0 (no pulse), 1 (normally OFF), 2 (normally ON)|0 (no pulse)|
 |relayTime#|Relay pulse time in seconds|Number|1|
 |relaySync|Relay synchronization mode|0 (no sync), 1 (at most one relay ON), 2 (one and only relay ON), 3 (all the same)|0 (no sync)|
+|relayDelayOn#|Relay ON delay time in milliseconds|Number|`0`|
+|relayDelayOff#|Relay OFF delay time in milliseconds|Number|`0`|
 |**RFBRIDGE**||||
 |rfbOFF#|Code to turn OFF the n-th device|A string||
 |rfbON#|Code to turn ON the n-th device|A string||

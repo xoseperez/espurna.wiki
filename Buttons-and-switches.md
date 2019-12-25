@@ -103,6 +103,10 @@ Each relay can operate in one of the following modes:
 - `RELAY_TYPE_LATCHED`- Relay is controlled with two normally-low GPIOs, if `set` GPIO goes up the relay will turn on, if `reset` GPIO goes up the relay will turn off
 - `RELAY_TYPE_LATCHED_INVERSE`- Relay is controlled with two normally-high GPIOs, if `set` GPIO goes down the relay will turn on, if `reset` GPIO goes down the relay will turn off
 
+ON and OFF actions can be delayed for a specified time in milliseconds:
+- `RELAYx_DELAY_ON`
+- `RELAYx_DELAY_OFF`
+
 ## Binding buttons, relays and LEDs
 
 ESPurna has ability to change relay state based on the event coming from a button and set a LED status accordingly.

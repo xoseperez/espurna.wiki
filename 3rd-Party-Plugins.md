@@ -65,7 +65,7 @@ espurnaRegisterLoop(_someFunction);
 void extraSetup() {
     int somevar = getSetting("somevar").toInt();
     espurnaRegisterLoop([somevar]() {
-        DEBUG_MSG_P(PSTR("[FAIL] %d\n"), somevar);    
+        DEBUG_MSG_P(PSTR("[FAIL] %d\n"), somevar);
     });
 }
 ```
@@ -230,11 +230,11 @@ espurnaRegisterLoop([]() {
 
     if (ticks >= FIRST_TICK_TRIGGER) {
         doSomething();
-    } 
+    }
 
     if (ticks >= SECOND_TICK_TRIGGER) {
         doOtherWork();
-    } 
+    }
 });
 ```
 (**TODO:** adjust for jitter caused by loop execution time)
@@ -283,7 +283,7 @@ void extraSetup() {
     });
 }
 ```
-* Various C preprocessor flags that are used to configure multiple entities are numbered starting from 1. However, relays (and also internal logging, MQTT & HTTP API, Terminal commands, Settings, etc.), reference each entity using zero-based numbering. 
+* Various C preprocessor flags that are used to configure multiple entities are numbered starting from 1. However, relays (and also internal logging, MQTT & HTTP API, Terminal commands, Settings, etc.), reference each entity using zero-based numbering.
 
 ### Sensors
 

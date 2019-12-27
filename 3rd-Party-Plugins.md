@@ -8,7 +8,7 @@ Also, please take a look at existing `.ino` files in the ESPurna repository.
 * **code/espurna/plugin.ino** - The main plugin file.
 
 Optionally:
-* **code/espurna/config/custom.h** - This header file is the first one to be included in the program. This allows to override any default ESPurna flags definitions.
+* **code/espurna/config/custom.h** - This header file is the first one to be included in the program. This allows to override any default ESPurna flags definitions. See the comment at the top of the file for instructions on how to use it.
 
 ## Status
 In development phase, working (?), limited testing, new functionality is in progress.
@@ -19,7 +19,7 @@ Please report any issues with `PLUGIN:` in the subject.
 * A more generic hook system that will enable a tightly coupled plugins (that will get callbacks from different ESPurna internal hook points) is under development.
 
 ## Minimal configuration
-Like any other ESPurna module, plugin code starts in `setup()` and can be registered to be periodically called in and main `loop()`. Main entrypoint is `extraSetup()` and you must add `USE_EXTRA` flag to use it.
+Like any other ESPurna module, plugin code starts in `setup()` and can be registered to be periodically called in a the `loop()`. Main entrypoint is `extraSetup()` and you must place all the setup code there. When building the resulting firmware, you must add `USE_EXTRA` definition (either in `custom.h` as `#define USE_EXTRA` or by modifying command line flags of compiler).
 * When building with PlatformIO, you can use `src_build_flags = -DUSE_EXTRA` in [the `[env:...]` section](https://docs.platformio.org/en/latest/projectconf/section_env_build.html#src-build-flags). Or, when included in the [global `[env]` section](https://docs.platformio.org/en/latest/projectconf/section_env.html#common-env), build flag would apply to every environment.
 [`PLATFORMIO_BUILD_FLAGS` and `PLATFORMIO_SRC_BUILD_FLAGS` environment variables can also be used.](https://docs.platformio.org/en/latest/envvars.html#building)
 * Just like any other configuration option, adding `#define USE_EXTRA` in the `custom.h` and having `-DUSE_CUSTOM_H` in build flags would also enable the plugin code.
@@ -58,7 +58,7 @@ void _someFunction() {
 espurnaRegisterLoop(_someFunction);
 ```
 * `loop()` is called as soon as possible, so make sure to implement some kind of timing checks to avoid calling things too quickly.
-* `espurnaRegisterLoop*(` is not limited to one function per module and can add any amount.
+* `espurnaRegisterLoop()` can be called multiple times. The only limit for amount of added functions is available RAM.
 *  When using C++ lambda, it should not have any any captured variables:
 ```cpp
 // Will not compile!
@@ -71,22 +71,7 @@ void extraSetup() {
 ```
 But you can use global variables freely.
 
-### WiFi
-
-* Besides JustWifi event system, we can also check connectivity an any point by using `wifiConnected()`:
-```cpp
-bool _done = false;
-
-void extraSetup() {
-    espurnaRegisterLoop([]() {
-        if (_done) return;
-        if (!wifiConnected()) return;
-        DEBUG_MSG_P(PSTR("Job's done"));
-        _done = true;
-    });
-}
-
-```
+* To register a one-shot loop function at any point of the program, use Core's `schedule_function()` (declared in `<Schedule.h>`)
 
 ### Settings
 
@@ -146,7 +131,7 @@ void extraSetup() {
 
 ### Terminal
 
-* We support a very simple Terminal interface when `TERMINAL_SUPPORT == 1`. `Embedis` object contains `argc` and `argv` properties similar to a `main()` function of a C / C++ programm:
+* We support a very simple Terminal interface when `TERMINAL_SUPPORT == 1`. `Embedis` object contains `argc` and `argv` properties similar to a `main()` function of a C / C++ program:
 
 ```cpp
 #if TERMINAL_SUPPORT
@@ -254,9 +239,28 @@ espurnaRegisterLoop([]() {
 ```
 (**TODO:** adjust for jitter caused by loop execution time)
 
+### WiFi
+
+* As an alternative for JustWifi's event system, we can check connectivity at any point by using `wifiConnected()`:
+```cpp
+bool _done = false;
+
+void extraSetup() {
+    espurnaRegisterLoop([]() {
+        if (_done) return;
+        if (!wifiConnected()) return;
+        DEBUG_MSG_P(PSTR("Job's done"));
+        _done = true;
+    });
+}
+
+```
+
+* To change current WiFi mode, use `wifiStartSTA()` and `wifiStartAP()`.
+
 ### Relays
 
-* Relays are accessed by a numerical `id` that starts from `0`.
+* Every relay function accepts relay ID as the first argument. Relay IDs start from 0.
 ```cpp
 #include <PolledTimeout.h>
 #include "relay.h"
@@ -279,18 +283,23 @@ void extraSetup() {
     });
 }
 ```
+* Various C preprocessor flags that are used to configure multiple entities are numbered starting from 1. However, relays (and also internal logging, MQTT & HTTP API, Terminal commands, Settings, etc.), reference each entity using zero-based numbering. 
 
 ### Sensors
 
-* Broker module is used to access the most recent sensor reading or when the sensor module decides it is time to "report" the data (`snsRead` setting configures read interval in seconds, `snsReport` configures how much readings must happen):
+* Requires `BROKER_SUPPORT == 1`
+
+* Sensor readings are not supposed to be queried and sensor module will call the user function instead when data is available.
 ```cpp
 #include "broker.h"
 
 void extraSetup() {
     #if BROKER_SUPPORT
+        // called every `snsRead` / `SENSOR_READ_INTERVAL` - default is every 6 seconds
         SensorReportBroker::Register([](const String& topic, unsigned char id, double, const char* value) {
             DEBUG_MSG_P(PSTR("- report from %s%u => %s"), topic.c_str(), id, value);
         });
+        // called every `snsReport` / `SENSOR_REPORT_EVERY` - default is every 10 readings / every 60 seconds
         SensorReadBroker::Register([](const String& topic, unsigned char id, double, const char* value) {
             DEBUG_MSG_P(PSTR("- new reading from %s%u => %s"), topic.c_str(), id, value);
         });
@@ -299,7 +308,7 @@ void extraSetup() {
 ```
 * `topic` contains the magnitude name. Check which magnitude topics are reported by the device through MQTT or see `magnitudes` output in the Terminal.
 
-* At the time of writing this, each magnitude topic is stored as globally accessible `PROGMEM` variables. See `code/espurna/config/progmem.h`:
+* At the time of writing this, each magnitude topic is stored as globally accessible `PROGMEM` variable:
 https://github.com/xoseperez/espurna/blob/37763f1ad42b77008c0a13aa460db87ceb81345c/code/espurna/config/progmem.h#L305-L336
 
 * For example, to turn off the Relay0 when temperature value is less than 25.0C:
@@ -322,7 +331,7 @@ void extraSetup() {
 
 ### MQTT
 
-* When `MQTT_SUPPORT == 1`, we can use MQTT as a simple data transport to both receive and send any data.
+* Requres `MQTT_SUPPORT == 1` and a properly configured MQTT broker.
 
 * To handle incoming MQTT messages, first we need to subscribe to MQTT events by using `mqttRegister()` function. For example, to receive data from `<root>/my_topic/set` and send some data to the `<root>/my_topic` when device connects to the broker:
 ```cpp
@@ -372,7 +381,7 @@ mqttRegister([](unsigned int type, const char* topic, char* payload) {
 
 ### DOMOTICZ
 
-* Currently, we only support sending domoticz data based on internal idx <-> module-id mappings. When using `domoticzSend()` on must have a previously configured settings key-value pair that is used to determine the `idx` value:
+* **TODO:** Currently, we only support sending domoticz data based on internal idx <-> module-id mappings. When using `domoticzSend()` on must have a previously configured settings key-value pair that is used to determine the `idx` value:
 ```cpp
 const char DOMOTICZ_IDX_KEY[] = "myDczIdx";
 
@@ -484,10 +493,12 @@ void extraSetup() {
 ## Troubleshooting:
 * Make sure to allow plugin to be disabled (see [Settings](#Settings) example).
 * Do not abuse loop function, ensure plugin code at least somewhat throttled.
-* In case of crashes, you can decode the stack trace to find the culprint by using [EspArduinoExceptionDecoder tool](https://github.com/mcspr/EspArduinoExceptionDecoder).
+* In case of crashes, you can decode the stack trace to find the culprit by using [EspArduinoExceptionDecoder tool](https://github.com/mcspr/EspArduinoExceptionDecoder).
 
 (folder structures may depend on your framework and development environment, if you get compile/link error regarding existence of these files, please refer to your specific build settings documentation)
 
 ---
 
 Please feel free to give any feedback / comments / suggestions!
+https://github.com/xoseperez/espurna/issues
+https://gitter.im/tinkerman-cat/espurna

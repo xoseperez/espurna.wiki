@@ -500,5 +500,5 @@ void extraSetup() {
 ---
 
 Please feel free to give any feedback / comments / suggestions!
-https://github.com/xoseperez/espurna/issues
-https://gitter.im/tinkerman-cat/espurna
+* https://github.com/xoseperez/espurna/issues
+* https://gitter.im/tinkerman-cat/espurna

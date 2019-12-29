@@ -29,7 +29,7 @@ Like any other ESPurna module, plugin code starts in `setup()` and can be regist
 ### setup() and loop()
 
 * Main entrypoint is `extraSetup()`. It is called at an early boot, when device is not yet connected to WiFi. For example, to detect the WiFi connection:
-```
+```cpp
 void extraSetup() {
     wifiRegister([](justwifi_messages_t message, char * parameter) {
         if (MESSAGE_CONNECTED == message) {
@@ -381,6 +381,8 @@ mqttRegister([](unsigned int type, const char* topic, char* payload) {
 
 ### DOMOTICZ
 
+* Requres `MQTT_SUPPORT == 1`, `DOMOTICZ_SUPPORT == 1` and a properly configured MQTT broker.
+
 * **TODO:** Currently, we only support sending domoticz data based on internal idx <-> module-id mappings. When using `domoticzSend()` on must have a previously configured settings key-value pair that is used to determine the `idx` value:
 ```cpp
 const char DOMOTICZ_IDX_KEY[] = "myDczIdx";
@@ -405,6 +407,8 @@ void _myDomoticzSend(unsigned int idx, unsigned int nvalue, const char* svalue) 
 
 ### INFLUXDB
 
+* Requres `INFLUXDB_SUPPORT == 1`
+
 * Similarly to Domoticz, we use a simple `topic` + `payload` function to send the data:
 ```cpp
 bool idbSend(const char * topic, const char * payload); // will send the topic as-is
@@ -418,6 +422,8 @@ void _sendIdbData() {
 
 ### THINGSPEAK
 
+* Requres `THINGSPEAK_SUPPORT == 1`
+
 * **TODO:** there is no public API for Thingspeak at this time
 
 ```cpp
@@ -430,6 +436,8 @@ void _sendTspkData() {
 ```
 
 ### WEBUI
+
+* Requres `WEB_SUPPORT == 1`
 
 * **TODO:** there is no public API for HTML page creation
 
@@ -456,11 +464,11 @@ void extraSetup() {
 ```cpp
 void _someWebSocketAction(uint32_t client_id, const char* action, JsonObject& data) {
     if (strcmp(action, "my_action") != 0) return;
-    if (data.containsKey("value")) {
-        const value = data["value"].as<int>();
-        if (value == 1) {
+    if (data.containsKey("value") && data.is<int>("value")) {
+        const int value = data["value"];
+        if (value) {
             DEBUG_MSG_P(PSTR("[PLUGIN] triggering something for %s => %d\n"), action, value);
-            relayStatus(0, true);
+            relayStatus(0, value);
         }
     }
 }
@@ -473,6 +481,8 @@ void extraSetup() {
 ```
 
 ### HTTP API
+
+* Requres `WEB_SUPPORT == 1`, `API_SUPPORT == 1`, and a non-empty API key.
 
 * To process `GET` and `PUT` HTTP API requests at `/api/endpoint`:
 

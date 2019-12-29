@@ -12,7 +12,7 @@ Optionally:
 
 ## Status
 In development phase, working (?), limited testing, new functionality is in progress.
-Please report any issues with `PLUGIN:` in the subject.
+Please report any issues with `[Plugins]` in the subject.
 
 ## Limitations
 * Due to current frontend structure we cannot easily add HTML/JS/CSS files and we must modify the existing index.html and custom.css. But, you can include a .js file if it is placed in the `code/html/` directory and [WebUI is rebuilt](WebInterface).

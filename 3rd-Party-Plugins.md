@@ -75,7 +75,7 @@ But you can use global variables freely.
 
 ### Settings
 
-* ESPurna maintains persistent key-value storage that can be used to save or retrieve string data:
+* ESPurna maintains persistent key-value storage that can be used to save and retrieve string data:
 ```cpp
 
 #ifndef MY_PLUGIN_ENABLED
@@ -103,7 +103,7 @@ void extraSetup() {
 
 First parameter to `get` or `set` function is the key and second one is default value.
 
-* To simplify access to indexed keys we also accept index as a second parameter and default as 3rd (Note: might be a subject to change in future versions. Consider using manual concatenatio of key and numeric value to use the base functions):
+* To simplify access to indexed keys we also accept index as a second parameter and default as 3rd (Note: might be a subject to change in future versions. Consider using manual concatenation of key and numeric value to use the base functions):
 ```cpp
 setSetting("myIndexedKey0", "hello");
 const String value_1 = getSetting("myIndexedKey", 0, "");
@@ -210,7 +210,9 @@ void extraSetup() {
 }
 
 ```
-* When using `millis() - last_action >= action_timeout` approach, expect that the time between `loop()` executions can sometimes take a relatively long time (e.g., when WiFi is connecting / disconnecting / scanning). For example, to avoid running two functions at the same time when such skip occurs:
+* When using `millis() - last_action >= action_timeout` approach, expect that the time between `loop()` executions can sometimes take a relatively long time (e.g., when WiFi is connecting / disconnecting / scanning, some other loop callback takes a long time to complete. At this time we do not impose time limits for any loop functions).
+
+* For example, to avoid running two functions at the same time when such skip occurs:
 ```cpp
 constexpr const int TICK_MS = 100;
 
@@ -237,9 +239,12 @@ espurnaRegisterLoop([]() {
     }
 });
 ```
-(**TODO:** adjust for jitter caused by loop execution time)
+> **TODO:** adjust for jitter caused by loop execution time
+
 
 ### WiFi
+
+* WiFi is managed through [JustWifi](https://github.com/xoseperez/justwifi) library that is working though yet another loop callback
 
 * As an alternative for JustWifi's event system, we can check connectivity at any point by using `wifiConnected()`:
 ```cpp
@@ -289,7 +294,7 @@ void extraSetup() {
 
 * Requires `BROKER_SUPPORT == 1`
 
-* Sensor readings are not supposed to be queried and sensor module will call the user function instead when data is available.
+* Sensor readings are not supposed to be queried directly. Instead, sensor module will call the user function instead when data is available.
 ```cpp
 #include "broker.h"
 
@@ -327,7 +332,8 @@ void extraSetup() {
     });
 }
 ```
-(Note: This specific action is already supported by the [RPN-Rules module](RPN-Rules))
+> Note: This specific action is already supported by the [RPN-Rules module](RPN-Rules)
+
 
 ### MQTT
 
@@ -402,8 +408,10 @@ void _myDomoticzSend(unsigned int idx, unsigned int nvalue, const char* svalue) 
     mqttSendRaw(getSetting("dczTopicIn", DOMOTICZ_IN_TOPIC).c_str(), payload);
 }
 ```
-(Note: `dczTopicIn` / `DOMOTICZ_IN_TOPIC` are `domoticz/in` by default)
-(Note: `mqttSend(topic, payload)` prefixes the topic parameter with the configured `<root>`)
+> Note: `dczTopicIn` / `DOMOTICZ_IN_TOPIC` are `domoticz/in` by default
+
+
+> Note: `mqttSend(topic, payload)` prefixes the topic parameter with the configured `<root>`
 
 ### INFLUXDB
 
@@ -505,7 +513,8 @@ void extraSetup() {
 * Do not abuse loop function, ensure plugin code at least somewhat throttled.
 * In case of crashes, you can decode the stack trace to find the culprit by using [EspArduinoExceptionDecoder tool](https://github.com/mcspr/EspArduinoExceptionDecoder).
 
-(folder structures may depend on your framework and development environment, if you get compile/link error regarding existence of these files, please refer to your specific build settings documentation)
+> **Notice:** folder structures may depend on your framework and development environment, if you get compile/link error regarding existence of these files, please refer to your specific build settings documentation)
+
 
 ---
 

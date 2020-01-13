@@ -43,6 +43,7 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | --- | --- | --- |
 | [AI-Thinker AI Light / Noduino OpenLight](Hardware-AI-Thinker-AI-Light) | `AITHINKER_AI_LIGHT` | E27 LED Lamp |
 | [Magic Home LED Controller](Hardware-Magic-Home-LED-Controller) | `MAGICHOME_LED_CONTROLLER` <br> `MAGICHOME_LED_CONTROLLER_23` <br> `MAGICHOME_LED_CONTROLLER_20` <br> `MAGICHOME_ZJ_WFMN_A_11` <br> `MAGICHOME_ZJ_WFMN_B_11` <br> `MAGICHOME_ZJ_WFMN_C_11` | |
+| [Magic Home Light bulbs](Hardware-Magic-Home-Light-bulbs) | `MAGICHOME_ZJ_LB_RGBWW_L` <br> etc. |
 | [Huacanxing H801/H802](Hardware-Huacanxing-H80x) | `HUACANXING_H801` <br> `HUACANXING_H802` | |
 | [Arilux AL-LC01<br>Arilux AL-LC02<br>Arilux AL-LC11](Hardware-Arilux-AL-LCxx) | `ARILUX_AL_LC01` <br> `ARILUX_AL_LC02` <br> `ARILUX_AL_LC11` | |
 | [Arilux AL-LC06](Hardware-Arilux-AL-LC06) | `ARILUX_AL_LC06` | |

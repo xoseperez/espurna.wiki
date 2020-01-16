@@ -32,3 +32,9 @@ https://github.com/kaloz/mwlwifi/issues/278
 https://gitter.im/tinkerman-cat/espurna?at=5d961ada464b432fc1b2a4dd  
 https://gitter.im/tinkerman-cat/espurna?at=5da87e7f65dd8569a0f30dd8
 * Turning off WMM mode resolves the issue, switching WiFi to 802.11G mode
+
+## Custom build unstable when using specific router models
+* Known issue with some older router models:
+https://github.com/xoseperez/espurna/issues/2104#issuecomment-574249525
+* Adding `-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK221` to PlatformIO `build_flags = ...` will may solve the issue
+* Arduino IDE provides a menu option for SDK version selection

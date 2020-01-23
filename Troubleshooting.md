@@ -38,3 +38,8 @@ https://gitter.im/tinkerman-cat/espurna?at=5da87e7f65dd8569a0f30dd8
 https://github.com/xoseperez/espurna/issues/2104#issuecomment-574249525
 * Adding `-DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK221` to PlatformIO `build_flags = ...` will may solve the issue
 * Arduino IDE provides a menu option for SDK version selection
+
+## Release build telnet / websocket on softAP closes after connecting to configured network
+* After `wifi.reset` command or `Reconnect` button is pressed, TCP connection will be aborted from the client side but neither web server or telnet server will register that event. Any new telnet client will be rejected. Web server will create a second session, possibly causing a crash due to the extensive RAM usage.
+* Known issue with Core 2.3.0. Device will eventually reset the connection, but only after ~10 minutes.
+* Custom build using latest Core should not have the issue present.

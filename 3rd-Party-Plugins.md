@@ -58,7 +58,7 @@ void _someFunction() {
 espurnaRegisterLoop(_someFunction);
 ```
 * `loop()` is called as soon as possible, so make sure to implement some kind of timing checks to avoid calling things too quickly.
-* `espurnaRegisterLoop()` can be called multiple times. Make sure to not register the same function more than once! Underlying container does not check for duplicated functions and will happily add them again.
+* `espurnaRegisterLoop()` should not be called multiple times with the same function. Underlying container does not check for duplicated entries and will happily add them again (and very slowly leak memory, if loop function is registered after some event)
 *  When using C++ lambda, it should not have any any captured variables:
 ```cpp
 // Will not compile!

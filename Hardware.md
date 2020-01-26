@@ -31,7 +31,8 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [ITEAD S20](Hardware-Itead-S20) | `ITEAD_S20` | Outlet |
 | [ITEAD S26](Hardware-Itead-S26) | `ITEAD_S20` | Outlet (same image as S20) |
 | [ITEAD S55](Hardware-Itead-S55) | `ITEAD_S20` | Wall outlet (same image as S20) |
-| [ITEAD S31](Hardware-Itead-Sonoff-S31) | `ITEAD_SONOFF_S31` | Outlet |
+| [ITEAD S31](Hardware-Itead-Sonoff-S31) | `ITEAD_SONOFF_S31` | Outlet w/ power metering |
+| [ITEAD S31 Lite](Hardware-Itead-Sonoff-S31-Lite) | `ITEAD_SONOFF_S31_LITE` | Outlet |
 | [ITEAD 1CH Inching](Hardware-Itead-1CH) | `ITEAD_1CH_INCHING` | [Inching/Self-Locking Switch](https://www.quora.com/What-is-an-inching-switch) |
 | [ITEAD Motor Clockwise/Anticlockwise](Hardware-Itead-Motor) | `ITEAD_MOTOR` | Controls 7-32V DC or 125-250V AC motor|
 | [ITEAD Sonoff SV](Hardware-Itead-Sonoff-SV) | `ITEAD_SONOFF_SV` |  5-24V low voltage Switch |

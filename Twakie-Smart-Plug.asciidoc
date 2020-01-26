@@ -7,7 +7,7 @@ I tried to flash them using SONota method but failed, I have now managed to flas
 
 They only thing I have noticed is that firmware reports the energy monitoring chip as CSE7766 but the actual chip is CSE7759B. However, reading seems to be accurate as I compared with the flashed and non-flashed plug on the same circuit.
 
-
+image::https://user-images.githubusercontent.com/35870635/73137602-d9deb000-4051-11ea-83b5-88a7af09a095.jpg[Image1]
 
 
 

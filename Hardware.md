@@ -86,7 +86,7 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [Orvibo B25 EU/UK](Hardware-Orvibo-B25) | `ORVIBO_B25` | Power plug |
 | [Delock 11862](Hardware-Delock-11862) | `NEO_COOLCAM_NAS_WR01W ` | Power plug |
 | [Hykker Smart Plug](Hardware-Hykker-Smart-Home-Power-Plug) | `HYKKER_SMART_HOME_POWER_PLUG` | Power plug w/ power metering |
-| [Twakie Smart Plug](Hardware-Twakie Smart Plug) | `ITEAD_SONOFF_S31` | Power plug w/ power metering and USB |
+| [Twakie Smart Plug](Hardware-Twakie-Smart-Plug) | `ITEAD_SONOFF_S31` | Power plug w/ power metering and USB |
 
 ## Development Boards
 

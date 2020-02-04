@@ -83,18 +83,39 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 
 The RPN Rules module is based on the [RPNLib library](https://github.com/xoseperez/rpnlib), so all operators defined there are also available here. I'm going to explain here only the custom ESPurna operators:
 
+#### Time / Date
+
+|Token|Description|Notes|
+|---|---|---|
+|now|Pushes the current epoch time into the stack|**Warning:** Core 2.3.0 this returns the time in local time zone offset, >= 2.3.0 this returns UTC timestamp|
+|utc|Pushes the current epoch time into the stack|**Warning:** Core >= 2.3.0 this is an alias for `now`|
+|hour|Gets a timestamp from the stack and returns the hour||
+|minute|Gets a timestamp from the stack and returns the minute||
+|dow|Gets a timestamp from the stack and returns the day of week|Sunday is 1, Monday is 2, etc.|
+|day|Gets a timestamp from the stack and returns the day of month ||
+|month|Gets a timestamp from the stack and returns the month|January is 1, February is 2, etc.|
+
+> **Notice**: Depending on Arduino Core version, semantics of `now` and `utc` change. With older Core versions, `now` returns local timestamp and `utc` returns UTC. With newer Core versions, underlying time library changes made it so `now` and `utc` now return the same timestamp. To reference UTC time instead of the one in local timezone, please append `utc_` prefix to any of the conversion functions.
+e.g., instead of `minute` it becomes `utc_minute`
+
+#### Relays
+
 |Token|Description|
 |---|---|
-|now|Pushes the current local epoch time into the stack|
-|utc|Pushes the current UTC epoch time into the stack|
-|hour|Gets a timestamp from the stack and returns the hour|
-|minute|Gets a timestamp from the stack and returns the minute|
-|dow|Gets a timestamp from the stack and returns the day of week|
-|debug|Dumps the current stack to the serial debug|
 |relay|Gets a value and a relay number from the stack and changes that relay to the given status, status can be 0, 1 or 2 (toggle)|
+
+#### Lights
+
+|Token|Description|
+|---|---|
 |black|Turns off all channels (only lights)|
 |update|Updates channels|
 |channel|Gets a value and a channel number from the stack and changes that chanel to the given value (from 0 to 255). Does not update the light, you must call "update" at the end.|
+
+#### Debugging
+|Token|Description|
+|---|---|
+|debug|Dumps the current stack to the serial debug|
 
 ### Variables
 

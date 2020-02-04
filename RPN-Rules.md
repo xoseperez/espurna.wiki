@@ -181,20 +181,22 @@ Keep in mind that if the result changed the relay status, the relay change will 
 
 ### Emulate the schedule
 
-The schedule is different to the previous examples since it will only perform an action at a given time, not every time there is a time or status update like the RPN Rules module. But we can easily emulate this behaviour here:
+The schedule is different to the previous examples since it will only perform an action at a given time, not every time there is a time or status update like the RPN Rules module. But we can easily emulate this behaviour by using `$tick1m` variable that is set every minute:
 
 ```
-now minute 0 ne end now hour 8 ne end 1 0 relay
+$tick1m minute 0 ne end $tick1m hour 8 ne end 1 0 relay
 ```
-The `end` operator takes and argument from the stack and ends the execution if the argument resolves to true. Hence:
+The $tick1m variable contains the timestamp. The `end` operator takes and argument from the stack and ends the execution if the argument resolves to true. Hence:
 
 |sub-expression|description|output|
 |---|---|---|
-|now minute 0 ne end|Will end the execution if the current minute is not 0|(empty)|
-|now hour 8 ne end|Will end the execution if the current hour is not 8|(empty)|
+|$tick1m minute 0 ne end|Will end the execution if the current minute is not 0|(empty)|
+|$tick1m hour 8 ne end|Will end the execution if the current hour is not 8|(empty)|
 |1 0 relay|Turn relay 0 to ON, this will only happen at 8:00!|
 
 There is a small glitch here. If you turn the relay OFF while it's still 8:00 the rule will run and turn it ON again. But if it's not 8:00 the rule will not change the relay status.
+
+It is also possible to schedule execution to happen every hour by checking for `$tick1h` variable.
 
 ### Light color following power consumption
 

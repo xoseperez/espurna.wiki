@@ -14,8 +14,8 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 
 | Board | Build flag | Description |
 | --- | --- | --- |
-| [ITEAD Sonoff Basic](Hardware-Itead-Sonoff-Basic) | `ITEAD_SONOFF_BASIC` | Switch |
-| [ITEAD Sonoff RF](Hardware-Itead-Sonoff-RF) | `ITEAD_SONOFF_RF` | Switch with RF Receiver |
+| [ITEAD Sonoff Basic](Hardware-Itead-Sonoff-Basic) | `ITEAD_SONOFF_BASIC` | Switch. R2 and R3 are also supported. |
+| [ITEAD Sonoff RF](Hardware-Itead-Sonoff-RF) | `ITEAD_SONOFF_RF` | Switch with RF Receiver. Same board as Sonoff Basic, additional MCU module presses the button when RF signal is received. R2 and R3 are also supported. |
 | [ITEAD Sonoff Dual](Hardware-Itead-Sonoff-Dual) | `ITEAD_SONOFF_DUAL` <br> `ITEAD_SONOFF_DUAL_R2`  | 2 Switches |
 | [ITEAD Sonoff POW](Hardware-Itead-Sonoff-POW) | `ITEAD_SONOFF_POW` | Switch with Power Consumption Measurement |
 | [ITEAD Sonoff POW R2](Hardware-Itead-Sonoff-POW-R2) | `ITEAD_SONOFF_POW_R2` | Switch with Power Consumption Measurement |

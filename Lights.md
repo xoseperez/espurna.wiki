@@ -36,6 +36,30 @@ Usual configurations are:
 | `LIGHT_TRANSITION_TIME=500` | (ms) |
 | `LIGHT_STEP=...` | How much to scale channel value with each "step" of the transition |
 
+## Terminal
+
+| Command | description |
+| --- | --- |
+|**LIGHT**||
+|**brightness** &lt;value&gt;|Sets RGB brightness (only for lights)|
+|**channel** &lt;id&gt; &lt;value&gt;|Sets value for channel #id (only for lights)|
+|**color** &lt;value&gt;|Sets RGB color (only for lights)|
+|**kelvin**|Sets the temperature color in Kelvin (only for lights)|
+|**mired**|Sets the temperature color in Mired (only for lights)|
+
+## Settings
+
+|Key|Description|Possible values|Default value|
+| --- | --- | --- | --- |
+|brightness|Brightness value|0 to 255|255|
+|ch#|Value for the n-th channel|0 to 255|0|
+|useColor|Use first 3 channels for RGB|0 (no) or 1 (yes)|1 (yes)|
+|useGamma|Use gamma correction for color channels|0 (no) or 1 (yes)|0 (no)|
+|useWhite|Use white channel if all 3 RGB have the same value|0 (no) or 1 (yes)|0 (no)|
+|useCSS|Use CSS (#FF0000) or comma separated values (255,0,0) for color reporting|0 (CSV) or 1 (CSS)|1 (CSS)|
+|useRGB|Use first three channels as color channels (only if light has at least 3 ch)|0 (no) or 1 (yes)|1 (yes)|
+|useTransitions|Use color transitions|0 (no) or 1 (yes)|1 (yes)|
+
 ---
 
 ## Providers
@@ -57,6 +81,11 @@ This will enable support for basic dimmer, where each channel is controlled via 
 | `LIGHT_MIN_PWM={0..10000}` | |
 | `LIGHT_MAX_PWM={0..10000}` | |
 | `LIGHT_LIMIT_PWM=LIGHT_MAX_PWM` | |
+
+|**Key**|Description|Possible values|Default value|
+| --- | --- | --- | --- |
+|ltDimmerGPIO#|GPIO pin for channel #|0-5,12-15|`LIGHT_CH1_PIN` for channel 0, `LIGHT_CH2_PIN` for channel 1 etc.|
+|ltDimmerInv#|Invert values when setting PWM|0 (no) or 1 (yes)|0 (no)|
 
 ---
 

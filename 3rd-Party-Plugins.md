@@ -17,7 +17,7 @@ Please report any issues with `[Plugins]` in the subject.
 ## Limitations
 * Due to current frontend structure we cannot easily add HTML/JS/CSS files and we must modify the existing index.html and custom.css. But, you can include a .js file if it is placed in the `code/html/` directory and [WebUI is rebuilt](WebInterface).
 * A more generic hook system that will enable a tightly coupled plugins (that will get callbacks from different ESPurna internal hook points) is under development.
-* Not all callback functions have the same execution context. For example, default configuration with async-mqtt-client will cause the callback to be called in SYS context, not the usual CONT. If such callback tries to call either `yield()` or `delay(...)`, it will cause a crash.
+* Not all callback functions have the same execution context. For example, default configuration with async-mqtt-client will cause the callback to be called in SYS context, not the usual CONT. If such callback tries 'sleep' by using either `yield()` or `delay(...)`, it will cause a crash.
 
 ## Minimal configuration
 Like any other ESPurna module, plugin code starts in `setup()` and can be registered to be periodically called in a the `loop()`. Main entrypoint is `extraSetup()` and you must place all the setup code there. When building the resulting firmware, you must add `USE_EXTRA` definition (either in `custom.h` as `#define USE_EXTRA` or by modifying command line flags of compiler).

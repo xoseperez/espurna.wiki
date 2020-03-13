@@ -73,7 +73,8 @@ Button 1 has the following defaults:
 #define BUTTONx_LNGLNGCLICK     BUTTON_ACTION_FACTORY
 ```
 > NOTE: If you plan using button1, please make sure you override these settings.
-> NOTE: You can always test out configuration by setting `btnPress0`, `btnClick0` etc. from runtime with the correct numeric representation of an action.
+
+> NOTE: You can always test out configuration by setting `btnClick0` (CLICK), `btnDclk0` (DBLCLICK), `btnLLclk0` (LNGLNGCLICK) etc. from runtime with the correct numeric representation of an action.
 
 Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_MODE_TOGGLE``, while every other event is set to ``BUTTON_MODE_NONE``.
 

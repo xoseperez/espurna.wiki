@@ -13,6 +13,15 @@ int buttonFromRelay(unsigned int relay_id) {
     [...]
 }
 ```
+* **Constants** (Enumerations, `const`, `constexpr const`) *should be* UpperCamelCased:
+```cpp
+constexpr const size_t ValuesMax = 5;
+enum class Colors {
+    Red,
+    Green,
+    Blue
+};
+```
 * **Variables** *should be* underscored_lower_case (I know, I don't always follow this rule myself - in many cases they are also lowerCamelCased):
 ```Cpp
 // Preferred:

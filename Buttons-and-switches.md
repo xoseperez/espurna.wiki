@@ -78,6 +78,8 @@ Button 1 has the following defaults:
 
 > NOTE: You can always test out configuration by setting `btnClick0` (CLICK), `btnDclk0` (DBLCLICK), `btnLLclk0` (LNGLNGCLICK) etc. from runtime with the correct numeric representation of an action.
 
+> NOTE: Since version 1.14.2 `BUTTON_ACTION_` is used instead of `BUTTON_MODE_`
+
 Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_MODE_TOGGLE``, while every other event is set to ``BUTTON_MODE_NONE``.
 
 ## LEDs 

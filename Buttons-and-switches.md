@@ -16,6 +16,8 @@ Each button can operate in number of different modes, configured using `BUTTONx_
 - `BUTTON_PUSHBUTTON` - connected button is of push-button type, possible events are: `pressed`, `released`, `double clicked`, `long clicked` and `long-long clicked`).
 - `BUTTON_SWITCH` - connected button is actually a flip-switch, only reports the `click` event on both transitions.
 
+> NOTE: Since version 1.14.2 `BUTTON[1-8]_CONFIG` is used instead of `BUTTON[1-8]_MODE`
+
 In addition, each button can have additional options that are logically `ORed` with type of button:
 - `BUTTON_DEFAULT_HIGH` - what should be default state of a button.
 - `BUTTON_SET_PULLUP` - should internal pull-up be enabled for a given GPIO (note that not all GPIOs support pullup)

@@ -47,24 +47,25 @@ To every button event an action can be assigned by setting the corresponding val
 #define BUTTONx_LNGCLICK
 #define BUTTONx_LNGLNGCLICK
 ```
-To every event, one of the following actions can be assigned:
-```
-BUTTON_ACTION_NONE
-BUTTON_ACTION_TOGGLE (-> Toggle relay)
-BUTTON_ACTION_ON (-> Turn relay ON)
-BUTTON_ACTION_OFF (-> Turn relay OFF)
-BUTTON_ACTION_AP (-> Access point mode)
-BUTTON_ACTION_RESET (-> Reboot the device)
-BUTTON_ACTION_PULSE (-> NOT IMPLEMENTED)
-BUTTON_ACTION_FACTORY (-> Erase settings and reboot)
-BUTTON_ACTION_WPS (-> Save new WiFi connection settings via WPS)
-BUTTON_ACTION_SMART_CONFIG (-> Save new WiFi connection settings via SmartConfig)
-BUTTON_ACTION_DIM_UP (-> Lights: increase brightness)
-BUTTON_ACTION_DIM_DOWN (-> Lights: decrease brightness)
-BUTTON_ACTION_DISPLAY_ON (-> Thermostat: toggle display)
-```
+> NOTE: When button is configured as `BUTTON_SWITCH`, only the click event is available.
 
-> NOTE: For button mode `BUTTON_SWITCH`. only the click event is available currently, therefore configuration of other events will not make any difference.
+To every event, one of the following actions can be assigned:
+
+|Flag|Description|
+|-|-|
+|BUTTON_ACTION_NONE||
+|BUTTON_ACTION_TOGGLE|Toggle relay|
+|BUTTON_ACTION_ON | Turn relay ON|
+|BUTTON_ACTION_OFF | Turn relay OFF
+|BUTTON_ACTION_AP | Access point mode|
+|BUTTON_ACTION_RESET | Reboot the device|
+|<s>BUTTON_ACTION_PULSE</s>| NOT IMPLEMENTED|
+|BUTTON_ACTION_FACTORY | Erase settings and reboot|
+|BUTTON_ACTION_WPS | Save new WiFi connection settings via WPS|
+|BUTTON_ACTION_SMART_CONFIG | Save new WiFi connection settings via SmartConfig|
+|BUTTON_ACTION_DIM_UP | Lights: increase brightness|
+|BUTTON_ACTION_DIM_DOWN | Lights: decrease brightness|
+|BUTTON_ACTION_DISPLAY_ON | Thermostat: toggle display|
 
 Button 1 has the following defaults:
 ```

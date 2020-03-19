@@ -80,7 +80,7 @@ Button 1 has the following defaults:
 
 > NOTE: Since version 1.14.2 `BUTTON_ACTION_` is used instead of `BUTTON_MODE_`
 
-Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_MODE_TOGGLE``, while every other event is set to ``BUTTON_MODE_NONE``.
+Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while every other event is set to ``BUTTON_ACTION_NONE``.
 
 ## LEDs 
 

@@ -6,6 +6,8 @@ All you have to do is decompress it (unzip it or unbzip it) where you want, open
 
 ## **Setting up the IDE** ##
 
+Minimum required version is 1.8.10
+
 ### Install the Arduino Core for ESP8266 ###
 
 First step is to install support for ESP8266 based boards on the Arduino IDE through the Board Manager. These instruction are copied and adapted from the Arduino Core for ESP8266 documentation here: [https://github.com/esp8266/Arduino/](https://github.com/esp8266/Arduino/).

@@ -111,12 +111,12 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [Fornorm ZLD 34 (EU)]() | `FORNORM_ZLD_34EU` | Power outlet |
 | [ISELECTOR SM PW702]() | `ISELECTOR_SM_PW702` | Power plug |
 | [Kogan Smarter Home]() | `KOGAN_SMARTER_HOME_PLUG_W_POW` | Power plug w/ power metering |
-| [Litesun LA WF3() | `LITESUN_LA_WF3` | Power plug |
+| [Litesun LA WF3]() | `LITESUN_LA_WF3` | Power plug |
 | [Oukitel Power Plug]() | `OUKITEL_P1` | |
 | [PSH Plug]() | `PSH_WIFI_PLUG` <br> `PSH_WIFI_SENSOR` | Power plug |
 | [Smartlife Mini Smart Socket]() | `SMARTLIFE_MINI_SMART_SOCKET` | Power plug w/ power metering |
-| TFlag NX SMX00 | `TFLAG_NX_SMX00` | Power plug w/ power metering |
-| Vanzavanzu Smart WiFi Plug | `VANZAVANZU_SMART_WIFI_PLUG_MINI` | Power plug w/ power metering |
+| [TFlag NX SMX00]() | `TFLAG_NX_SMX00` | Power plug w/ power metering |
+| [Vanzavanzu Smart WiFi Plug]() | `VANZAVANZU_SMART_WIFI_PLUG_MINI` | Power plug w/ power metering |
 
 ## Development Boards
 

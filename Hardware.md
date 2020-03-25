@@ -90,8 +90,8 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 | [Teckin SP21](Hardware-Teckin-SP21) | `TECKIN_S21` | Power plug |
 | [Teckin SP22 (v1.4)](Hardware-Teckin-SP22_V14) | `TECKIN_SP22_V14` | Power plug w/ power metering |
 | [Teckin SP23 (v1.3)](Hardware-Teckin-SP23_V13) | `TECKIN_SP23_V13` | Power plug w/ power metering |
-| [Gosund WS1](Hardware-Teckin-WS1) | `GOSUND_WS1` | Power plug |
-| [Gosund WP3](Hardware-Teckin-WP3) | `GOSUND_WP3` | Power plug |
+| [Gosund WS1](Hardware-Gosund-WS1) | `GOSUND_WS1` | Power plug |
+| [Gosund WP3](Hardware-Gosund-WP3) | `GOSUND_WP3` | Power plug |
 | [Zhilde ZLD-44EU-W](Hardware-Zhilde-ZLD-44EU-W) | `ZHILDE_EU44_W` | 4 AC Outlets + 4 USB power supply ports |
 | [LINGAN SWA1](Hardware-LINGAN-SWA1) | `LINGAN_SWA1` | Power plug |
 | [TONBUX/MXQ SP04](Hardware-LINGAN-SWA1) | `LINGAN_SWA1` | Power plug |

@@ -277,8 +277,8 @@ Here is the list of supported hardware. For more information please refer to the
 |**Xenon SM-PW702U**|**Orvibo B25**|**Oukitel P1**|
 |![Tonbux XS-SSA06](images/devices/tonbux-xs-ssa06.jpg)|![Litesun LA-WF3](images/devices/litesun-la-wf3.jpg)|![Maxcio W DE-004](images/devices/maxcio-w-de004.jpg)|
 |**Tonbux XS-SSA06**|**Litesun LA-WF3**|**Maxcio W DE-004**|
-|![Hama WiFi Steckdose](images/devices/hama-wifi-steckdose.jpg)|![GBLife RGBW Socket](images/devices/gblife-rgbw-socket.jpg)||
-|**Hama WiFi Steckdose**|**GBLife RGBW Socket**||
+|![Hama WiFi Steckdose](images/devices/hama-wifi-steckdose.jpg)|![GBLife RGBW Socket](images/devices/gblife-rgbw-socket.jpg)|![Gosund WP3](https://cdn.shopify.com/s/files/1/0032/3197/3445/products/1_f3b4b48b-1a19-4446-b63d-2f4a763a6890_2048x2048.jpg)|
+|**Hama WiFi Steckdose**|**GBLife RGBW Socket**|**Gosund WP3**|
 
 ### Wall switches
 

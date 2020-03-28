@@ -10,7 +10,7 @@
 
 ## Introduction
 
-The Gosund has an ESP8285 on board.  This implies 1 MB flash, and requires DOUT mode (this is already the default).  It includes a relay (GPIO14, active high), a button (GPIO4, active low, no pullup), and two LEDs: red (GPIO13, active low) and blue (GPIO12, active low).
+The Gosund has an ESP8285 on board.  This implies 1 MB flash, and requires DOUT mode (this is already the default).  It includes a relay (GPIO14, active high), a button (GPIO4, active low, no pullup), and two LEDs: red (GPIO12, active low) and blue (GPIO13, active low).
 
 The case is sealed.  The initial flash of the device can be performed using Tuya-Convert method, thereby avoiding needing to open the case.
 
@@ -19,8 +19,8 @@ Internally, the module also supports GPIO5, TX, RX, AD, RST, and also GPIO0 and 
 |GPIO|Usage|
 |---|---|
 |4|Button (inverted logic)|
-|12|LED, Blue (inverted logic)|
-|13|LED, Red (inverted logic)|
+|12|LED, Red (inverted logic)|
+|13|LED, Blue (inverted logic)|
 |14|Relay (positive logic)|
 
 ## Flashing

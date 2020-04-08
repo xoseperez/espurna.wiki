@@ -17,10 +17,10 @@ platformio.ini file defines following environments for custom builds, including 
 - esp8266-4m-base
 
 To build with the most recent PlatformIO release:
-- esp8266-{1,2,3}m-latest-base
+- esp8266-{1,2,4}m-latest-base
 
 Also, to build with the current ESP8266 Arduino Core git master version:
-- esp8266-{1,2,3}m-git-base
+- esp8266-{1,2,4}m-git-base
 
 > NOTE: previously named: esp8266-1m-ota, esp8266-2m-ota and esp8266-4m-ota
 
@@ -32,10 +32,10 @@ $ export ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1"
 $ pio run -t upload -e esp8266-1m-base
 ```
 
-> NOTE: $ESPURNA_AUTH will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498
+> **NOTE:** $ESPURNA_AUTH will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498  
 > `export ESPURNA_AUTH='123456x$@'` => `export ESPURNA_AUTH=\''password$@'\'`
 
-See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `ESPURNA_BOARD` values.
+See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `-D<BOARD>` values.
 
 ## Using -ota environments (legacy)
 

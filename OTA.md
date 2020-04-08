@@ -68,7 +68,7 @@ C:\espurna\code> pio run -t upload -e itead-sonoff-basic-ota
 
 Sometimes OTA updates fail. It happens. It's not a problem since the firmware does not get overwritten if the upload fails. But if you cannot update the device firmware even after several attempts, you might try to check if you have a firewall and disable it.
 
-### Using espota.py
+## Using espota.py
 
 If platformio was used at least once to build and upload ESPurna, espota.py can be found inside .platformio packages directory:
 ```

@@ -8,13 +8,45 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 * [HTTP updates](#updating-via-http) (POSTing a binary image to the device)
 * [Automatic OTA updates](#automatic-ota-updates) (using the NoFUSS library, not supported by default)
 
-## Manually driven OTA updates
+## Using generic environments
 
-Once you have flashed your board with the ESPurna firmware you can flash it again over-the-air using PlatformIO and the ```ota``` environment:
+platformio.ini file defines following environments for custom builds, including support for OTA updates:
+- esp8266-1m-base
+- esp8266-1m-base
+- esp8266-4m-base
+
+To build with the most recent PlatformIO release:
+- esp8266-{1,2,3}m-latest-base
+
+Also, to build with the current ESP8266 Arduino Core git master version:
+- esp8266-{1,2,3}m-git-base
+
+> NOTE: previously named: esp8266-1m-ota, esp8266-2m-ota and esp8266-4m-ota
+
+And example of use is:
+```bash
+$ export ESPURNA_IP=192.168.1.11
+$ export ESPURNA_AUTH=somepassword
+$ export ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1"
+$ pio run -t upload -e esp8266-1m-base
+```
+
+> NOTE: $ESPURNA_AUTH will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498
+> `export ESPURNA_AUTH='123456x$@'` => `export ESPURNA_AUTH=\''password$@'\'`
+
+See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `ESPURNA_BOARD` values.
+
+## -ota driven OTA updates (legacy)
+
+> NOTE: -ota suffix is no longer required, any env: will accept ESPURNA\_... environment variables
+
+Once you have flashed your board with the ESPurna firmware you can flash it again over-the-air using PlatformIO and the ```-ota``` environment:
 
 ```bash
 $ pio run -t upload -e itead-sonoff-basic-ota
 ```
+
+See `code/platformio_ota.ini` for the current list.
 
 When using OTA environment it defaults to the IP address `192.168.4.1` (device IP in SoftAP mode) and `fibonacci` as password. If you want to flash it when connected to your home network or use different password, you must set `ESPURNA_IP` and `ESPRUNA_AUTH` environment variables:
 
@@ -30,18 +62,6 @@ C:\espurna\code> set ESPURNA_IP=192.168.1.11
 C:\espurna\code> set ESPURNA_AUTH=somepassword
 C:\espurna\code> pio run -t upload -e itead-sonoff-basic-ota
 ```
-
-Starting with version 1.9.0 the platformio.ini file defines 3 useful environments for custom OTA updates: esp8266-1m-ota, esp8266-4m-ota and esp8285-1m-ota. And example of use is:
-
-```bash
-$ export ESPURNA_IP=192.168.1.11
-$ export ESPURNA_AUTH=somepassword
-$ export ESPURNA_BOARD="ITEAD_SONOFF_BASIC"
-$ export ESPURNA_FLAGS="-DDHT_SUPPORT=1"
-$ pio run -t upload -e esp8266-1m-ota
-```
-
-See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `ESPURNA_BOARD` values.
 
 ### Troubleshooting
 

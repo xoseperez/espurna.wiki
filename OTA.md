@@ -2,7 +2,8 @@
 
 ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 
-* [Manually driven OTA updates](#manually-driven-ota-updates) (from PlatformIO or Arduino IDE)
+* [PlatformIO](#using-generic-environments) (using commandline or VSCode extension)
+* [Using espota.py](#using-espotapy) (for PlatformIO or Arduino IDE)
 * [Web interface updates](#web-interface-updates) (uploading a binary image from the web UI)
 * [Terminal updates](#updating-from-the-terminal) (connecting via serial or telnet and providing a URL of an image)
 * [HTTP updates](#updating-via-http) (POSTing a binary image to the device)
@@ -36,7 +37,7 @@ $ pio run -t upload -e esp8266-1m-base
 
 See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `ESPURNA_BOARD` values.
 
-## -ota driven OTA updates (legacy)
+## Using -ota environments (legacy)
 
 > NOTE: -ota suffix is no longer required, any env: will accept ESPURNA\_... environment variables
 

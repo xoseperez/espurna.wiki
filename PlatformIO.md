@@ -74,11 +74,85 @@ Wire your board (check the [Hardware page](Hardware)) and flash the firmware (wi
 (or any other environment, depending on the board you are working with).
 
 ## Customize build settings
-If you want to modify the stock configuration but you don't want to touch the repo files you can define USE_CUSTOM_H in your build settings.
 
-Modify your environment build_flags or just define global PLATFORMIO_BUILD_FLAGS
+### platformio.ini format
+
+Please refer to the official PlatformIO documentation for `platformio.ini`:
+https://docs.platformio.org/en/latest/projectconf/
+
+ESPurna's platformio.ini has the following structure:
+- `code/espurna/` is set as source code root directory 
+- `code/platformio_override.ini` can be used to override existing or create new sections.
+- `[common]` sections is used to set some variables that later will be used as `${common.variable}`
+- `[env]` section implicitly provides keys for every environment, so we don't have to repeat ourselves
+- `[env:...-base]` specifies framework (arduino, only available option), board (upload settings, variant build flags), ldscript (memory regions, flash constants and flash size), platform (PlatformIO build system version) and platform_packages (in case we need to change build tools versions)
+- `[env:named]` extends from the `-base` environment and sets `src_build_flags` with our project-specific flags. Common way to specify hardware is to have `#if defined(HARDWARE_FLAG)` (see `code/espurna/config/hardware.h') and add `-DHARDWARE_FLAG` when you need to enable multiple `#define` options.
+
+It is important to note that:
+- In case that `[env:...]` overrides some key:
+```ini
+[env:example]
+extends = esp8266-1m-base
+src_build_flags = -DMY_CUSTOM_HARDWARE -DUSE_CUSTOM_H
+
+[env:override]
+extends = env:example
+src_build_flags = -DANOTHER_HARDWARE
 ```
-export PLATFORMIO_BUILD_FLAGS="-DUSE_CUSTOM_H"
+When building `env:override`, `-DUSE_CUSTOM_H` will not be added to the compiler build flags. To append to the existing variable you would need to explicitly specify the key that you want it to use. For example:
+```ini
+[env:example]
+extends = esp8266-1m-base
+src_build_flags = -DMY_CUSTOM_HARDWARE -DUSE_CUSTOM_H
+
+[env:override]
+extends = esp8266-1m-base
+src_build_flags = ${env:example.src_build_flags} -DSOME_OTHER_FLAG=1
 ```
 
-Check https://github.com/xoseperez/espurna/issues/104 for an example on how to use this file.
+### build_flags and src_build_flags
+
+- `src_build_flags` is used only by our project's files
+- `build_flags` sets command line options for project's files, Core and libraries
+
+For example, our `[env]` sections contains the following flags:
+```ini
+build_flags = -g -w -DNO_GLOBAL_EEPROM -DPIO_FRAMEWORK_ARDUINO_LWIP2_HIGHER_BANDWIDTH
+```
+Where:
+- `-g` add debug information into the resulting `.elf` file
+- `-w` suppresses build warnings for libraries and Core
+- `-DNO_GLOBAL_EEPROM` is a compatibility flag that disables Core built-in EEPROM library which conflicts with the EEPROM_Rotate. (**WARNING** removing it will case build to fail with recent Core versions, unless you change `ldscript` key to the value that will use the .ld file from the Core, see [tools/sdk/ld](https://github.com/esp8266/Arduino/tree/master/tools/sdk/ld))
+- `-DPIO_FRAMEWORK_ARDUINO_LWIP2_HIGHER_BANDWIDTH` sets lwipv2 variant to 1460 MSS option, see https://docs.platformio.org/en/latest/platforms/espressif8266.html#lwip-variant and / or https://github.com/esp8266/Arduino/blob/9845deb2832bb28bf355d5ff652eb7908977b443/tools/platformio-build.py#L199-L244 for the upstream configuration options.
+
+Any environment that wants to modify build flags needs to explicitly specify the existing build_flags variable as `build_flags = ${common.build_flags} -DLIBRARY_CUSTOM_FLAG=12345 -DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK221`.
+
+### Custom environment
+If you want to modify the stock configuration but you don't want to touch the repo files you can:
+- create a brand new environment in `platformio_override.ini`
+```ini
+[env:my-environment]
+extends = esp8266-1m-base
+src_build_flags = -DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1
+```
+
+### custom.h
+Add `-DUSE_CUSTOM_H` to `src_build_flags` and create `code/espurna/config/custom.h`. For example:
+```cpp
+#define WEB_EMBEDDED 0
+#define NTP_SERVER              "it.pool.ntp.org"
+#define MQTT_TOPIC              "my/topic"
+#define DOMOTICZ_ENABLED 1
+#define ALEXA_SUPPORT 0
+```
+(see `code/espurna/config/general.h` and `code/espurna/config/sensor.h` for available flags)
+
+It is also possible to add flag through command line by setting OS environment variables `PLATFORMIO_SRC_BUILD_FLAGS` and `PLATFORMIO_BUILD_FLAGS`, for `src_build_flags` and `build_flags` respectively:
+```
+export PLATFORMIO_SRC_BUILD_FLAGS="-DUSE_CUSTOM_H"
+```
+We also provide a `ESPURNA_FLAGS` OS environment variable that is used by the [OTA](OTA#using-generic-environments):
+```
+export ESPURNA_FLAGS="-DUSE_CUSTOM_H"
+```
+`ESPURNA_FLAGS` is interchangeable with the `PLATFORMIO_SRC_BUILD_FLAGS` and both will append flags into the existing `src_build_flags` contents.

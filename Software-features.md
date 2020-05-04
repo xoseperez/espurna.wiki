@@ -256,4 +256,10 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 | Long-click delay | `BUTTON_LNGCLICK_DELAY` | (default: `1000`) |
 | Loooooong-click delay | `BUTTON_LNGLNGCLICK_DELAY` | (default: `10000`) |
 
+# Setting as environment variables
 
+You can set the build flags as environment variables, e.g.:
+
+```
+export PLATFORMIO_BUILD_FLAGS='-DTHINGSPEAK_SUPPORT=0'
+```

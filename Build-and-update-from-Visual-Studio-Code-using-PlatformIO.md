@@ -63,16 +63,16 @@ To build / upload firmware for a specific board, use "Tasks / Run Task..." (<kbd
 
 OTA parameters are now picked up from environment variables.
 
-You need to set them up for every `Upload (...-ota)` task you want to use. Here's how to do it:
+You need to set them up for every `Upload (...)` task you want to use. Here's how to do it:
 
 - Press <kbd>F1</kbd> (on Mac it's usually <kbd>Fn</kbd>+<kbd>F1</kbd>)
 - Select `Tasks: Configure Task` *(type a part of the name and click it when it appears)*
-- Select `Upload (...-ota)` task you need to use *(type a part of the name and click it when it appears)*
+- Select `Upload (...)` task you need to use *(type a part of the name and click it when it appears)*
 - An editor for a JSON config opens. You'll see a section added with your task name, ex.:
 
 ```json
 "type": "PlatformIO",
-"task": "Upload (itead-sonoff-th-ota)",
+"task": "Upload (itead-sonoff-th)",
 "problemMatcher": [
     "$platformio"
 ]
@@ -82,7 +82,7 @@ You need to set them up for every `Upload (...-ota)` task you want to use. Here'
 
 ```json
 "type": "PlatformIO",
-"task": "Upload (itead-sonoff-th-ota)",
+"task": "Upload (itead-sonoff-th)",
 "options": {
     "env": {
         "ESPURNA_IP": "192.168.4.1",
@@ -98,14 +98,14 @@ You need to set them up for every `Upload (...-ota)` task you want to use. Here'
 - If you have Zeroconf configured, you can use Zeroconf names here, ex: `sonoff-kitchen.local`
 - Save and close the file. Now you can OTA upload this target successfully
 
-To reuse the same environment (like `itead-sonoff-th-ota`) you will need to manually specify platformio command as a "shell" task. The pro is you can natively support several devices with different IPs and passwords right from the VSCode (ref: [Platform.IO documentation](http://docs.platformio.org/en/latest/ide/vscode.html#custom-tasks)).
+To reuse the same environment (like `itead-sonoff-th`) you will need to manually specify platformio command as a "shell" task. The pro is you can seamlessly support several devices with different IPs and passwords right from the VSCode (ref: [Platform.IO documentation](http://docs.platformio.org/en/latest/ide/vscode.html#custom-tasks)).
 
-For example, here we are declaring "Arbol1" and "Light1" tasks that use the same `itead-sonoff-basic-ota` environment:
+For example, here we are declaring "Arbol1" and "Light1" tasks that use the same `itead-sonoff-basic` environment:
 ```json
 {
     "label": "PlatformIO: Arbol1",
     "type": "shell",
-    "command": "platformio run -e itead-sonoff-basic-ota -t upload",
+    "command": "platformio run -e itead-sonoff-basic -t upload",
     "options": {
         "env": {
             "ESPURNA_IP": "192.168.1.100",
@@ -119,7 +119,7 @@ For example, here we are declaring "Arbol1" and "Light1" tasks that use the same
 {
     "label": "PlatformIO: Light1",
     "type": "shell",
-    "command": "platformio run -e itead-sonoff-basic-ota -t upload",
+    "command": "platformio run -e itead-sonoff-basic -t upload",
     "options": {
         "env": {
             "ESPURNA_IP": "192.168.1.200",

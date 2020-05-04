@@ -88,8 +88,7 @@ ESPurna's platformio.ini has the following structure:
 - `[env:...-base]` specifies framework (arduino, only available option), board (upload settings, variant build flags), ldscript (memory regions, flash constants and flash size), platform (PlatformIO build system version) and platform_packages (in case we need to change build tools versions)
 - `[env:named]` extends from the `-base` environment and sets `src_build_flags` with our project-specific flags. Common way to specify hardware is to have `#if defined(HARDWARE_FLAG)` (see `code/espurna/config/hardware.h') and add `-DHARDWARE_FLAG` when you need to enable multiple `#define` options.
 
-It is important to note that:
-- In case that `[env:...]` overrides some key:
+It is important to note that in case of repeating keys:
 ```ini
 [env:example]
 extends = esp8266-1m-base
@@ -122,14 +121,13 @@ build_flags = -g -w -DNO_GLOBAL_EEPROM -DPIO_FRAMEWORK_ARDUINO_LWIP2_HIGHER_BAND
 Where:
 - `-g` add debug information into the resulting `.elf` file
 - `-w` suppresses build warnings for libraries and Core
-- `-DNO_GLOBAL_EEPROM` is a compatibility flag that disables Core built-in EEPROM library which conflicts with the EEPROM_Rotate. (**WARNING** removing it will case build to fail with recent Core versions, unless you change `ldscript` key to the value that will use the .ld file from the Core, see [tools/sdk/ld](https://github.com/esp8266/Arduino/tree/master/tools/sdk/ld))
+- `-DNO_GLOBAL_EEPROM` is a compatibility flag that disables Core built-in EEPROM library which conflicts with the EEPROM_Rotate. (**WARNING** removing it will cause build to fail with recent Core versions, unless you also change `board_build.ldscript` to the value that will use the .ld file from the Core, see [tools/sdk/ld](https://github.com/esp8266/Arduino/tree/master/tools/sdk/ld))
 - `-DPIO_FRAMEWORK_ARDUINO_LWIP2_HIGHER_BANDWIDTH` sets lwipv2 variant to 1460 MSS option, see https://docs.platformio.org/en/latest/platforms/espressif8266.html#lwip-variant and / or https://github.com/esp8266/Arduino/blob/9845deb2832bb28bf355d5ff652eb7908977b443/tools/platformio-build.py#L199-L244 for the upstream configuration options.
 
 Any environment that wants to modify build flags needs to explicitly specify the existing build_flags variable as `build_flags = ${common.build_flags} -DLIBRARY_CUSTOM_FLAG=12345 -DPIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK221`.
 
 ### Custom environment
-If you want to modify the stock configuration but you don't want to touch the repo files you can:
-- create a brand new environment in `platformio_override.ini`
+If you want to modify the stock configuration but you don't want to touch the repo files you can create a brand new environment in the `code/platformio_override.ini`:
 ```ini
 [env:my-environment]
 extends = esp8266-1m-base
@@ -148,11 +146,11 @@ Add `-DUSE_CUSTOM_H` to `src_build_flags` and create `code/espurna/config/custom
 (see `code/espurna/config/general.h` and `code/espurna/config/sensor.h` for available flags)
 
 It is also possible to add flag through command line by setting OS environment variables `PLATFORMIO_SRC_BUILD_FLAGS` and `PLATFORMIO_BUILD_FLAGS`, for `src_build_flags` and `build_flags` respectively:
-```
+```sh
 export PLATFORMIO_SRC_BUILD_FLAGS="-DUSE_CUSTOM_H"
 ```
 We also provide a `ESPURNA_FLAGS` OS environment variable that is used by the [OTA](OTA#using-generic-environments):
-```
+```sh
 export ESPURNA_FLAGS="-DUSE_CUSTOM_H"
 ```
 `ESPURNA_FLAGS` is interchangeable with the `PLATFORMIO_SRC_BUILD_FLAGS` and both will append flags into the existing `src_build_flags` contents.

@@ -154,3 +154,33 @@ We also provide a `ESPURNA_FLAGS` OS environment variable that is used by the [O
 export ESPURNA_FLAGS="-DUSE_CUSTOM_H"
 ```
 `ESPURNA_FLAGS` is interchangeable with the `PLATFORMIO_SRC_BUILD_FLAGS` and both will append flags into the existing `src_build_flags` contents.
+
+### Advanced options
+
+#### `-DDISABLE_POSTMORTEM_STACKDUMP` (`build_flags` / `src_build_flags` option)
+
+Used to disable serial print of postmortem stack dump after a board crashes. This functionality is part of the Arduino Core, so we build a dummy file with an empty printf function and replace the reference to printf in the resulting .o file. Kind of a hack, this should probably be configured in the Core itself. But, we need to write a patch for that.
+
+#### `ESPURNA_PIO_PATCH_ISSUE_1610` (OS environment variable)
+
+Temporary solution for the https://github.com/xoseperez/espurna/issues/1610, ATM this option is only used in CI to build release .bin files
+
+### `ESPURNA_PIO_SHARED_LIBRARIES` (OS environment variable)
+
+Before building the source, PIO build system will call `pio lib -d <destination dir> install <platformio.ini lib_deps contents>`. This was introduces as a workaround for the [following change in PlatformIO 4.0](https://docs.platformio.org/en/latest/core/history.html#id13):
+> - Library Management  
+>   Switched to workspace .pio/libdeps folder for project dependencies instead of .piolibdeps" 
+
+- In CI, destination dir is set to `~/.platformio/lib`
+- Otherwise, destination is set to `${common.shared_libdeps_dir}`
+
+#### `ESPURNA_BUILD_SINGLE_SOURCE` (OS environment variable)
+
+Combine every .cpp into a single file to significantly speed up compilation process. This will also result in a reduced .bin size (~7KB smaller). ATM this option is only used in CI to build release .bin files
+
+#### `ESPURNA_FLAGS`, `ESPURNA_IP`, `ESPURNA_AUTH`, `ESPURNA_BOARD` (OS environment variables)
+
+- `ESPURNA_IP` flags upload type as OTA (when using `-t upload`) and adds `--ip=$ESPURNA_IP` to the espota.py arguments list
+- `ESPURNA_AUTH` adds `--auth=$ESPURNA_AUTH` to the espota.py arguments list (depends on `ESPURNA_IP`)
+- `ESPURNA_FLAGS` adds it's contents into the projects build flags (modify `src_build_flags` for the same result)
+- (legacy) `ESPURNA_BOARD` updates build flags with `-D$ESPURNA_BOARD`. This was used previously as a platformio.ini substitution, but is no longer used and will be removed in the future.

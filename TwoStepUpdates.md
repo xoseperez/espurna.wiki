@@ -22,17 +22,11 @@ But for the second upgrade (from the core image to the final device image) only 
 
 If you are using PlatformIO you can build and flash the image providing the IP of the device as the Upload Port:
 
-`platformio run -e itead-sonoff-basic-ota -t upload --upload-port=192.168.1.115`
-
-If you are using an authentication password, first set the enviornment variables accordingly:
-
 ```bash
-export ESPURNA_IP=192.168.1.115
-export ESPURNA_AUTH=password
-platformio run -e itead-sonoff-basic-ota -t upload
+env ESPURNA_IP=192.168.1.115 ESPURNA_AUTH=password platformio run -e itead-sonoff-basic -t upload
 ```
 
-Finally, if you are using PlatformIO, you can also use the ESPurna OTA Manager (still a beta feature) that will guide you throu the process...
+Finally, if you are using PlatformIO, you can also use the ESPurna OTA Manager (still a beta feature) that will guide you through the process...
 
 Starting from 1.12.4 you can also upgrade de firmware from the Terminal providing the URL of an image. Check [Updating from the Terminal](https://github.com/xoseperez/espurna/wiki/OTA#updating-from-the-terminal).
 

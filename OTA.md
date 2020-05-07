@@ -31,6 +31,10 @@ $ export ESPURNA_AUTH=somepassword
 $ export ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1"
 $ pio run -t upload -e esp8266-1m-base
 ```
+You can also prepend envirionment variables instead of exporting them:
+```bash
+$ env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -t upload -e esp8266-1m-base
+```
 
 > **NOTE:** $ESPURNA_AUTH will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498  
 > `export ESPURNA_AUTH='123456x$@'` => `export ESPURNA_AUTH=\''password$@'\'`

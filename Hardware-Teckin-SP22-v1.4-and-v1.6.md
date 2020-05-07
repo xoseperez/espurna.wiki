@@ -8,7 +8,7 @@
 |Product page|[Teckin Link](https://www.teckinhome.com/copy-of-sp-23)<br>[Amazon Link](https://www.amazon.de/gp/product/B07D5V139R)|
 |Wiki page||
 |Build flag|` TECKIN_SP22_V14`|
-|PlatformIO|**teckin-sp22-v14** and **teckin-sp22-v14-ota** (since [1.13.4](https://github.com/xoseperez/espurna/releases/1.13.4))|
+|PlatformIO|**teckin-sp22-v14** (since [1.13.4](https://github.com/xoseperez/espurna/releases/1.13.4))|
 
 ## Introduction
 

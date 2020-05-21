@@ -165,7 +165,7 @@ Used to disable serial print of postmortem stack dump after a board crashes. Thi
 
 Temporary solution for the https://github.com/xoseperez/espurna/issues/1610, ATM this option is only used in CI to build release .bin files
 
-### `ESPURNA_PIO_SHARED_LIBRARIES` (OS environment variable)
+#### `ESPURNA_PIO_SHARED_LIBRARIES` (OS environment variable)
 
 Before building the source, PIO build system will call `pio lib -d <destination dir> install <platformio.ini lib_deps contents>`. This was introduces as a workaround for the [following change in PlatformIO 4.0](https://docs.platformio.org/en/latest/core/history.html#id13):
 > - Library Management  

@@ -132,19 +132,21 @@ void extraSetup() {
 
 ### Terminal
 
-* We support a very simple Terminal interface when `TERMINAL_SUPPORT == 1`. `Embedis` object contains `argc` and `argv` properties similar to a `main()` function of a C / C++ program:
+* We support a very simple Terminal interface when `TERMINAL_SUPPORT == 1`. `terminal::CommandContext` object contains `argc` and `argv` properties similar to a `main()` function of a C / C++ program:
 
 ```cpp
 #if TERMINAL_SUPPORT
-    terminalRegisterCommand(F("MYIDBSEND"), [](Embedis *e) {
-        if (e->argc != 3) {
+    terminalRegisterCommand(F("MYIDBSEND"), [](const terminal::CommandContext& ctx) {
+        if (ctx.argc != 3) {
             terminalError(F("MYIDBSEND [topic] [payload]");
             return;
         }
-        DEBUG_MSG_P(PSTR("[PLUGIN] called %s %s %s\n"),
-            e->argv[0], e->argv[1], e->argv[2]
+        ctx.output.printf_P(PSTR("[PLUGIN] called \"%s %s %s\"\n"),
+            ctx.argv[0].c_str(),
+            ctx.argv[1].c_str(),
+            ctx.argv[1].c_str()
         );
-        idbSend(e->argv[1], e->argv[2]); // e->argv[0] contains "myidbsend"
+        idbSend(ctx.argv[1].c_str(), ctx.argv[2].c_str()); // argv[0] contains "myidbsend"
     });
 #endif // TERMINAL_SUPPORT == 1
 

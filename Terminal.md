@@ -1,18 +1,37 @@
 The ESPurna firmware outputs debug information to the terminal interface. You only have to connect your USB2UART board to the TX, RX and GND pins in your board and open a terminal at **115200 baud** (8,N,1).
-Not all devices have serial debug output enabled. It is controlled by build-time flag DEBUG_SERIAL_SUPPORT and, for example, Sonoff Dual and Sonoff RF Bridge have it disabled.
+Not all devices have serial debug output enabled. It is controlled by build-time flag `DEBUG_SERIAL_SUPPORT` and, for example, Sonoff Dual and Sonoff RF Bridge have it disabled.
 
 As an alternative you can remotely connect to the device using Telnet. If you activated Telnet on the administration page of the web interface, use `telnet <ip>` (no password needed) / `nc <ip> 23` to connect to it. Similarly, *Debug* panel in the web interface allows you to view device log and enter commands.
 
-But the terminal not only shows information about what the device is doing, it also accepts several commands thanks to the Embedis library. You can get a list of these commands typing `help` and enter. It's recommended to enable echo to see what you are typing. Backspace or delete won't work in the terminal.
+We also have a limited support of terminal commands by using MQTT and HTTP API (see build options below).
 
-Available commands as of 1.13.6-dev (the actual list of available commands will depend on the built-in functionalities of your specific image):
+Terminal does not only shows information about what the device is doing, but it also accepts several commands thanks to the built-in command line library (see code/espurna/terminal.cpp). You can get a list of these commands typing `help` / `commands` and enter. It's recommended to enable echo to see what you are typing. 
+
+**Warning!** There is a known issue that backspace or delete won't work in the terminal.
+
+## Configuration
+
+| Configuration key | Build flag | Description |
+| --- | --- | --- |
+| | `TERMINAL_SUPPORT` | (default: `1`) |
+| | `TERMINAL_SHARED_BUFFER_SIZE` | Maximum size for command line ring-buffer, shared by the WebUI, Telnet and Serial (default: `128`) |
+| | `TERMINAL_MQTT_SUPPORT` | Add support for MQTT topic that handles terminal commands. Depends on `MQTT_SUPPORT` (default: `0`) |
+| | `TERMINAL_WEB_API_SUPPORT` | Add support for HTTP endpoint that handles terminal commands. Depends on `WEB_SUPPORT` (default: `0`) |
+| `termWebApiPath` | `TERMINAL_WEB_API_PATH` | HTTP Path for `TERMINAL_WEB_API_SUPPORT` command line endpoint (default: `/api/cmd`) |
+| `ntpTZ` | `NTP_TIMEZONE` | (default: `TZ_Etc_UTC`, definition value from [`TZ.h`](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) that translates to `PSTR("UTC0")`) |
+| `ntpStartDelay` | `NTP_START_DELAY` (seconds) | (default: `3` seconds) NTP initial update delay after network connection |
+| `ntpUpdateIntvl` | `NTP_UPDATE_INTERVAL` |(default: `1800` seconds, `30` minutes) NTP update interval after an initial sync|
+| | `NTP_WAIT_FOR_SYNC` | (default: `1`, enabled)<Br> Normally, ESPurna will wait for NTP to sync over wifi before enabling the scheduler. This is so it ensures that the schedules will never run outside their specified times, even if that means they don't run at all. If, instead, you want them to always run, even if the time is not correct, you can set this build flag to `0`, which will cause ESPurna to act as if the time is correct when it boots up. That way, schedules will run even if NTP has not synced (but obviously at potentially the wrong times). If the network becomes available at some point, NTP will sync and resume running at the correct times. |
+
+## Commands
+
+Available commands as of 1.15.0-dev (the actual list of available commands will depend on the built-in functionalities of your specific image):
 
 | command | description |
 | --- | --- |
 |**commands**|Lists available commands|
 |**crash**|Shows stack dump from last crash|
 |**del** &lt;key&gt;|Deletes setting from EEPROM. Built-in|
-|**dictionaries**|Available dictionaries. Built-in|
 |**eeprom**|Dumps some useful information about EEPROM|
 |**eeprom.commit**|Trigger EEPROM.commit() (in case firmware is configured without auto-save functionality)|
 |**eeprom.dump [&lt;ascii&gt;]**|Dumps EEPROM contents to console (pass a 1 to print ASCII characters)|
@@ -20,23 +39,16 @@ Available commands as of 1.13.6-dev (the actual list of available commands will 
 |**factory.reset**|Deletes all settings from EEPROM and resets the device|
 |**get** &lt;key&gt;|Shows the value a the given setting|
 |**gpio** &lt;id&gt; [&lt;value&gt;]|Gets or sets the GPIO #id state|
-|**hardware**|Access hardware resources. Built-in. Not implemented|
 |**heap**|Shows free heap|
 |**help**|Lists available commands (alias for "commands")|
 |**info**|Shows info about the device, the firmware and the WiFi connection|
 |**keys**|Lists the setting keys stored in EEPROM.|
-|**publish**|Built-in publish/subscriber method. Not implemented|
-|**read**|Access hardware resources. Built-in. Not implemented|
 |**relay** &lt;id&gt; [&lt;value&gt;]|Gets or sets the relay #id state|
 |**reload**|Applies committed changes|
 |**reset**|Resets board|
 |**reset.safe**|Resets board into safe mode (only WiFi AP, serial and OTA will be enabled)|
-|**select**|Built-in. Not implemented|
 |**set** &lt;key&gt; &lt;value&gt;|Changes the value of the given setting|
-|**subscribe**|Built-in publish/subscriber method. Not implemented|
-|**unsubscribe**|Built-in publish/subscriber method. Not implemented|
 |**uptime**|Shows the current uptime in seconds|
-|**write**|Access hardware resources. Built-in. Not implemented|
 |**flash.dump [&lt;sector&gt;]**|Dumps flash sector contents to console|
 
 You can read about some of the built-in commands at [Embedis wiki](https://github.com/thingSoC/embedis/wiki/Using-Embedis).
@@ -57,11 +69,13 @@ Some modules implement their own terminal commands:
 |**mired**|Sets the temperature color in Mired (only for lights)|
 |**WiFi**||
 |**wifi.ap**|Disconnect and create an access point|
+|**wifi.sta**|Disconnect and try to connect to configured networks|
 |**wifi.reset**|Reconnects to the WiFi using current settings|
 |**wifi.scan**|Scans for WiFi networks around and shows info|
 |**MQTT**||
 |**mqtt.reset**|Reconnects to the MQTT broker using current settings|
 |**RFBRIDGE**||
+|**rfb.write** &lt;id&gt;|Send HEX-encoded message as-is to the device|
 |**learn** &lt;id&gt;|Learn RF code for relay ID|
 |**forget** &lt;id&gt;|Forget previously learned RF code|
 |**NOFUSS**||

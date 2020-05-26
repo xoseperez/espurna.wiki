@@ -7,7 +7,7 @@ We also have a limited support of terminal commands by using MQTT and HTTP API (
 
 Terminal does not only shows information about what the device is doing, but it also accepts several commands thanks to the built-in command line library (see code/espurna/terminal.cpp). You can get a list of these commands typing `help` / `commands` and enter. It's recommended to enable echo to see what you are typing. 
 
-**Warning!** There is a known issue that backspace or delete won't work in the terminal.
+**Warning!** There is a known issue that backspace or delete won't work while using Serial.
 
 ## Configuration
 

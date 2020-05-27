@@ -1,5 +1,8 @@
 # Two-Step updates
 
+> **NOTICE:** Starting with version 1.15.0, when using Arduino Core 2.6.0+ it is possible to upload .bin file compressed with gzip:
+https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
+
 ## Introduction
 
 As more and more features get packed into the firmware the binary image grows bigger. Until a few weeks ago it was one of my requirements to build images below the 512000 bytes size. That's the maximum size of an image so two of them would fit in a 1MB flash memory using the '1M (no SPIFFS)' memory layout.

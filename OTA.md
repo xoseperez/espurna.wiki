@@ -9,8 +9,8 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 * [HTTP updates](#updating-via-http) (POSTing a binary image to the device)
 * [Automatic OTA updates](#automatic-ota-updates) (using the NoFUSS library, not supported by default)
 
-Note that starting with version 1.15.0, when using Arduino Core 2.6.0+ it is possible to upload .bin file compressed with gzip:
-https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
+> **NOTICE** that starting with ESPurna version **1.14.1**, when using Arduino Core 2.6.0+ it is possible to upload .bin file compressed with gzip:
+> https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
 
 ## Using generic environments
 

@@ -16,7 +16,7 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 
 platformio.ini file defines following environments for custom builds, including support for OTA updates:
 - esp8266-1m-base
-- esp8266-1m-base
+- esp8266-2m-base
 - esp8266-4m-base
 
 To build with the most recent PlatformIO release:

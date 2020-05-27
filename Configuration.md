@@ -54,4 +54,4 @@ $ curl -u admin:mynewpassword http://192.168.4.1/config
 > Note: "app" key is mandatory and **must** be equal to "ESPURNA". Configuration will be ignored otherwise.
 
 
-> Note: "backup" key equal to 1 will **erase** existing configuration, replacing it with the one in the request.
+> Note: "backup" key equal to 1 will **erase** existing configuration, replacing it with the one from the request.

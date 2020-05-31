@@ -53,5 +53,9 @@ $ curl -u admin:mynewpassword http://192.168.4.1/config
 ```
 > Note: "app" key is mandatory and **must** be equal to "ESPURNA". Configuration will be ignored otherwise.
 
+By adding `type=...` form field, it is possible to send json data without using the file:
+```
+$ curl -F "data={\"app\":\"ESPURNA\",\"mycfg\":\"myvalue\"};type=application/json" -u admin:fibonacci http://192.168.4.1/config
+```
 
 > Note: "backup" key equal to 1 will **erase** existing configuration, replacing it with the one from the request.

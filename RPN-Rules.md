@@ -103,6 +103,7 @@ e.g., instead of `minute` it becomes `utc_minute`
 |Token|Description|
 |---|---|
 |relay|Gets a value and a relay number from the stack and changes that relay to the given status, status can be 0, 1 or 2 (toggle)|
+relay_reset|Similar to relay, but re-schedules any timers attached to the relay (Flood, ON / OFF delays, Pulse etc.)|
 
 #### Lights
 

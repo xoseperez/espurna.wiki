@@ -81,7 +81,7 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 * Time management (now, hour, minute,...)
 * ESPurna related (relay, channel)
 
-The RPN Rules module is based on the [RPNLib library](https://github.com/xoseperez/rpnlib), so all operators defined there are also available here. I'm going to explain here only the custom ESPurna operators:
+See [RPNLib README](https://github.com/mcspr/rpnlib#operators) for the full list.
 
 #### Time / Date
 

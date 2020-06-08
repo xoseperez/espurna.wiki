@@ -36,6 +36,7 @@ build_flags = ${common.build_flags_1m} -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [DHT environmental sensors](#dht-environmental-sensors) | `DHT_SUPPORT` | 
 | [SHT3X environmental sensor](#sht3x-environmental-sensor) | `SHT3X_I2C_SUPPORT` | 
 | [SI7021 environmental sensor](#si7021-environmental-sensor) | `SI7021_SUPPORT` | 
+| [HDC1080 environmental sensor]() | `HDC1080_SUPPORT` |
 | **Air Quality Sensors** | | 
 | [MHZ19 CO2 sensor](#mhz19-co2-sensor) | `MHZ19_SUPPORT` | 
 | [T6613 CO2 sensor](#t6613-co2-sensor) | `T6613_SUPPORT` | 

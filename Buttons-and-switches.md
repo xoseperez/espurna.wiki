@@ -109,11 +109,13 @@ Example:
 
 ``#define RELAY1_PIN        4`` defines that relay 1 is connected to GPIO4
 
-Each relay can operate in one of the following modes: 
+Each relay can operate in one of the following modes defined by `RELAYx_TYPE`: 
 - `RELAY_TYPE_NORMAL` - High-level-trigger, normally open relay.
 - `RELAY_TYPE_INVERSE` - Either low-level-trigger, or normally closed relay. 
 - `RELAY_TYPE_LATCHED`- Relay is controlled with two normally-low GPIOs, if `set` GPIO goes up the relay will turn on, if `reset` GPIO goes up the relay will turn off
 - `RELAY_TYPE_LATCHED_INVERSE`- Relay is controlled with two normally-high GPIOs, if `set` GPIO goes down the relay will turn on, if `reset` GPIO goes down the relay will turn off
+
+``#define RELAY1_TYPE       RELAY_TYPE_NORMAL`` defines that relay 1 is RELAY_TYPE_NORMAL
 
 ON and OFF actions can be delayed for a specified time in milliseconds:
 - `RELAYx_DELAY_ON`

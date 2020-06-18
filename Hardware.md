@@ -10,6 +10,26 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 > **CAUTION:**<br>
 > * Different devices may be flashed at different voltages (3.3v, 5v). Make sure your USB-to-UART device is set to the correct one or you risk destroying your device.
 
+## Generic hardware
+
+- Check out the [Configuration guide](Buttons-and-switches)
+
+- Make sure to search for hardware configuration in the `hardware.h`!  
+https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
+
+- If something is missing from here and / or from the hardware header, please try to search the device via http://blakadder.github.io/templates/ (also see [GPIO hardware id <-> name translations](https://github.com/blakadder/templates/blob/5445a2d8cb3c7d231aa9c514c881fa0cd0305977/_includes/gpios.html) and [Tasmota hardware components list](https://tasmota.github.io/docs/Components/#components-list)). Here some brief example of configuration options:
+| Template flag | ESPurna Build flag | Description |
+| --- | --- | --- |
+| `<pin> Led#` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 0`, `LED#_ | |
+| `<pin> Led#i` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 1` | |
+| `<pin> Button#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP | BUTTON_DEFAULT_HIGH` | |
+| `<pin> Button#i` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP` | (implicit default `LOW`) |
+| `<pin> Button#in` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` **without** `BUTTON_SET_PULLUP` | (implicit default `LOW`) |
+| `<pin> Switch#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SWITCH | BUTTON_SET_PULLUP | BUTTON_DEFAULT_HIGH` | |
+| `<pin> Switch#n` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` without `BUTTON_SET_PULLUP` | |
+
+Note that not every configuration option is 1-to-1.
+
 ## ITEAD Sonoff Modules
 
 | Board | Build flag | Description |

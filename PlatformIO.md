@@ -63,6 +63,8 @@ Once you have all the code, you can check if it's working by:
 
 If it compiles you are ready to flash the firmware.
 
+The build `.bin` file can be found at `.pio/build/itead-sonoff-basic/firmware.bin`
+
 ## Flash your board
 
 Wire your board (check the [Hardware page](Hardware)) and flash the firmware (with ```upload```):

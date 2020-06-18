@@ -21,6 +21,8 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 
 | Template flag | ESPurna Build flag | Description |
 | --- | --- | --- |
+| `<pin> Relay#` | `RELAY#_PIN <pin>`, `RELAY#_TYPE RELAY_TYPE_NORMAL` | |
+| `<pin> Relay#i` | `RELAY#_PIN <pin>`, `RELAY#_TYPE RELAY_TYPE_INVERSE` | |
 | `<pin> Led#` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 0`, `LED#_ | |
 | `<pin> Led#i` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 1` | |
 | `<pin> Button#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP | BUTTON_DEFAULT_HIGH` | |

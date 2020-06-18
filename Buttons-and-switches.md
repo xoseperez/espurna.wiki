@@ -129,9 +129,9 @@ As we cannot use templates directly, we need to translate names given by the [Ta
 | --- | --- | --- |
 | `<pin> Relay#` | `RELAY#_PIN <pin>`, `RELAY#_TYPE RELAY_TYPE_NORMAL` | |
 | `<pin> Relay#i` | `RELAY#_PIN <pin>`, `RELAY#_TYPE RELAY_TYPE_INVERSE` | |
-| `<pin> Led#` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 0`, `LED#_ | |
+| `<pin> Led#` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 0`, | (for other configuration, see `LED#_MODE`) |
 | `<pin> Led#i` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 1` | |
-| `<pin> Button#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP | BUTTON_DEFAULT_HIGH` | |
+| `<pin> Button#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP \| BUTTON_DEFAULT_HIGH` | |
 | `<pin> Button#i` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP` | (implicit default `LOW`) |
 | `<pin> Button#in` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` **without** `BUTTON_SET_PULLUP` | (implicit default `LOW`) |
 | `<pin> Switch#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SWITCH \| BUTTON_SET_PULLUP \| BUTTON_DEFAULT_HIGH` | |

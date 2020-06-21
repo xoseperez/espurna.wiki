@@ -48,7 +48,12 @@ in Platformio for tasmota flag change from 1MB to 8MB is needed, otherwise flash
 
 in Arduino IDE, board selected - "Node MCU 1.0", standard
 
-## NEO device is connected as
-* LED = GPIO4 (D2 NodeMCU) or GPIO13
-* RELAIS = GPIO12 (D6 ModeMCU) or GPIO14
-* BUTTON = GPIO13 (D7 NodeMCU) or GPIO0
+## NEO device is connected as (NAS-OGCZ-WIFI-T NAS-20180125 v3)
+* LED = GPIO4 (D2 NodeMCU)
+* RELAIS = GPIO12 (D6 ModeMCU)
+* BUTTON = GPIO13 (D7 NodeMCU)
+
+## NEO device is connected as (NAS-OGCZ-16A-T 20190428 v5)
+* LED = GPIO13
+* RELAIS = GPIO14
+* BUTTON = GPIO0

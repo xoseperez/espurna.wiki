@@ -88,7 +88,8 @@ void _pluginSetup() {
 }
 void extraSetup() {
     // allow to disable the plugin by using runtime settings
-    if (getSetting("myPluginIsEnabled", MY_PLUGIN_ENABLED).toInt() == 1) {
+    // also notice that the 2nd argument (the 'default') is a type hint for the getSetting()'s return value
+    if (getSetting("myPluginIsEnabled", 1 == MY_PLUGIN_ENABLED)) {
         _pluginSetup();
     }
 }
@@ -96,7 +97,7 @@ void extraSetup() {
 
 ```cpp
 void extraSetup() {
-    const bool is_enabled = getSetting("myPluginIsEnabled", false).toInt() == 1;
+    bool is_enabled = getSetting("myPluginIsEnabled", false); // no need to convert string to bool, getSetting does this automatically with default present
     DEBUG_MSG_P(PSTR("- my plugin is %s\n"), is_enabled ? "enabled" : "disabled");
     setSetting("myPluginIsEnabled", !is_enabled); // on the next boot plugin would toggle
 }
@@ -104,11 +105,11 @@ void extraSetup() {
 
 First parameter to `get` or `set` function is the key and second one is default value.
 
-* To simplify access to indexed keys we also accept index as a second parameter and default as 3rd (Note: might be a subject to change in future versions. Consider using manual concatenation of key and numeric value to use the base functions):
+* To simplify access to indexed keys we also accept index as a second member of the 'key' structure:
 ```cpp
 setSetting("myIndexedKey0", "hello");
-const String value_1 = getSetting("myIndexedKey", 0, "");
-const String value_2 = getSetting("myIndexedKey0", "");
+const String value_1 = getSetting({"myIndexedKey", 0});
+const String value_2 = getSetting("myIndexedKey0");
 if ((value_1 != value_2) || (value_1 != "hello")) {
     DEBUG_MSG("- something gone wrong! values above must be equal");
 }
@@ -408,7 +409,7 @@ void _sendDomoticzData() {
 void _myDomoticzSend(unsigned int idx, unsigned int nvalue, const char* svalue) {
     char payload[128];
     snprintf_P(payload, sizeof(payload), PSTR("{\"idx\": %u, \"nvalue\": %s, \"svalue\": \"%s\"}"), idx, String(nvalue).c_str(), svalue);
-    mqttSendRaw(getSetting("dczTopicIn", DOMOTICZ_IN_TOPIC).c_str(), payload);
+    mqttSendRaw(getSetting("dczTopicIn", DOMOTICZ_IN_TOPIC).c_str(), payload); // note to be careful with c_str() usage like this, as the string object is temporary
 }
 ```
 > Note: `dczTopicIn` / `DOMOTICZ_IN_TOPIC` are `domoticz/in` by default

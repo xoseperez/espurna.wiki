@@ -2,7 +2,7 @@ ESPurna includes integration hooks for custom code and 3rd party modules integra
 
 The main concept is to allow adding new functionality to ESPurna with zero to minimal code changes to ESPurna core system (just adding the new files and integrating by setting a build flag only).
 
-Also, please take a look at existing `.ino` files in the ESPurna repository.
+Also, please take a look at existing `.cpp` files in the ESPurna repository.
 
 ## Files
 * **code/espurna/plugin.ino** - The main plugin file.

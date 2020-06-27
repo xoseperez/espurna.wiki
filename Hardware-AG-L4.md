@@ -7,7 +7,7 @@
 |Manufacturer|Generic|
 |Product page||
 |Wiki page||
-|Build flag|`GENERIC_AG_L4`|
+|Build flag|`GENERIC_AG_L4`, `GENERIC_AG_L4_V3`|
 
 ## Introduction
 
@@ -26,6 +26,19 @@ Note: the front white translucent dome is glued(!) onto the face. You will have 
 ![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-4.jpg)
 
 ![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-5.jpg)
+
+## V3
+
+![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-1.jpg)
+
+![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-2.jpg)
+
+![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-3.jpg)
+
+![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-4.jpg)
+
+![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-5.jpg)
+
 
 ## Flashing
 

@@ -17,28 +17,21 @@ Note: the front white translucent dome is glued(!) onto the face. You will have 
 
 ## Images
 
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-1.jpg)
+### Original
 
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-2.jpg)
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-1.jpg" width="25%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-2.jpg" width="25%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-3.jpg" width="25%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-4.jpg" width="25%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-5.jpg" width="25%"/>
 
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-3.jpg)
+### V3
 
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-4.jpg)
-
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-5.jpg)
-
-## V3
-
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-1.jpg)
-
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-2.jpg)
-
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-3.jpg)
-
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-4.jpg)
-
-![](https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-5.jpg)
-
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-1.jpg" width="25%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-2.jpg" width="25%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-3.jpg" width="15%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-4.jpg" width="15%"/>
+<img src="https://github.com/xoseperez/espurna/blob/dev/images/devices/generic-ag-l4-v3-5.jpg" width="25%"/>
 
 ## Flashing
 

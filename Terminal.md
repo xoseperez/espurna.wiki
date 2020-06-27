@@ -86,9 +86,13 @@ Some modules implement their own terminal commands:
 |**PZEM004T**||
 |**pz.address** &lt;address&gt;|Set address string (use `pzemAddress` setting to permanently set it)|
 |**pz.reset** &lt;index&gt;|Reset energy total for device|
-|**pz.value** &lt;index&gt;|Show sensor values|
+|**pz.value** &lt;index&gt;|Show sensor values (only PZEM004T v1)|
 |**LIGHTFOX**||
 |**lightfox.learn**|Start learning RF code|
+|**lightfox.clear**|Forget previously learned RF code|
+|**TUYA**||
+|**tuya.show**|Show discovered configuration (when there are no `tuyaSwitchN` or `tuyaChannel#` set)|
+|**tuya.save**|Save discovered configuration into `tuyaSwitchN` and `tuyaChannelN` DP association keys|
 |**lightfox.clear**|Forget previously learned RF code|
 
 ## Settings ##
@@ -229,6 +233,11 @@ This is a list of current settings with description and default values. '#' mean
 |pzemSoft|Use SoftwareSerial| 0 (no) or 1 (yes) |0 (no)|
 |pzemRX|RX GPIO for SoftwareSerial| Number |`PZEM004T_RX_PIN`|
 |pzemTX|TX GPIO for SoftwareSerial| Number |`PZEM004T_TX_PIN`|
+|**TUYA**|| ||
+|tuyaFilter|DP type to filter incoming messages from (for every DP found)| Number | Unset, see [#2222](https://github.com/xoseperez/espurna/issues/2222) |
+|tuyaSwitch#|DP number of the #'th switch| Number ||
+|tuyaChannel#|DP number of the #'th channel| Number ||
+|tuyaDebug|Enable extra-verbose debug logging| Boolean | 1 (enabled) |
 
 ## Usage ##
 

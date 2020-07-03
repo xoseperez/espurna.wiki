@@ -78,7 +78,7 @@ Integer, 0...15. Configures TX and RX settings, defaults to the flag values.
 
 #### pzemv30Addr
 
-Integer, 1...247. Configures the Modbus address, defaults to the flag value. Will be updated after successfully calling `pz.address <address>`.
+Integer, 1...247. Configures the Modbus address, defaults to the flag value. Does not actively change the address, it needs to be updated by successfully calling `pz.address <address>`.
 
 ### Commands
 

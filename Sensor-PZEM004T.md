@@ -37,7 +37,7 @@ on power on, works out of the box.
 
 ## Updated PZEM004TV30
 
-See PR #2283
+See PR [#2283](https://github.com/xoseperez/espurna/pull/2283)
 
 Multiple devices should be similarly supported, but were never implemented or tested. This requires manually changing each device's address to something unique and adding additional code instantiating 2nd (or 3rd, or 4th) sensor.
 
@@ -58,6 +58,27 @@ Serial configuration will use Hardware Serial pins by default, unless specified 
 #define PZEM004V30_TX_PIN 15
 ```
 This configuration will set up a Software Serial instance with `PZEM004_USE_SOFT` set to `1` and Hardware Serial when set to `0`.
+### Runtime configuration
+
+#### pzemv30ReadTimeout
+
+Integer, ms. How much to wait between receiving serial data. Defaults to flag value (200 ms)
+
+#### pzemv30Debug
+
+Boolean, 0 or 1. Enable additional debug messages for Modbus protocol and it's responses. Disabled by default.
+
+#### pzemv30Soft
+
+Boolean, 0 or 1. Create Software Serial instance instead of using Hardware Serial, defaults to the flag value.
+
+#### pzemv30TX, pzemv30RX
+
+Integer, 0...15. Configures TX and RX settings, defaults to the flag values.
+
+#### pzemv30Addr
+
+Integer, 1...247. Configures the Modbus address, defaults to the flag value. Will be updated after successfully calling `pz.address <address>`.
 
 ### Commands
 
@@ -68,7 +89,7 @@ Set the Modbus address, any number from 1 to 247. By default, device comes pre-s
 ## Original PZEM004T
 ### Sensor Behaviour
 
-Differently than the first implementation(See commit 3704d366637), this version(See PR #1304) pools
+Differently than the first implementation (See https://github.com/xoseperez/espurna/commit/3704d366637), this version (See PR [#1304](https://github.com/xoseperez/espurna/pull/1304)) pools
 device(s) magnitudes every `PZEM004T_READ_INTERVAL`. A magnitude of a device is read on each sensor `tick`.
 This will offload the main thread, as the PZEM004T can take up to 1000ms to answer the request. Same
 magnitudes are read one after another, so they can be better synced.

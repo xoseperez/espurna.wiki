@@ -101,7 +101,9 @@ You need to set them up for every `Upload (...)` task you want to use. Here's ho
 
 To reuse the same environment (like `itead-sonoff-th`) you will need to manually specify platformio command as a "shell" task. The pro is you can seamlessly support several devices with different IPs and passwords right from the VSCode (ref: [Platform.IO documentation](http://docs.platformio.org/en/latest/ide/vscode.html#custom-tasks)).
 
-For example, here we are declaring "Arbol1" and "Light1" tasks that use the same `itead-sonoff-basic` environment:
+The example below uses special hardware environment, however it is encouraged to use `esp8266-<size>-base` environments instead and provide hardware flags via `ESPURNA_FLAGS` environment variable (e.g. `"ESPURNA_FLAGS": "-DITEAD_SONOFF_BASIC")
+
+Here we are declaring "Arbol1" and "Light1" tasks that use the same `itead-sonoff-basic` environment:
 ```json
 {
     "label": "PlatformIO: Arbol1",

@@ -1,8 +1,5 @@
 # PZEM004T Energy Monitor
 
-> **Note:** This page describes the old V1.0 board, see [#1840](https://github.com/xoseperez/espurna/issues/1840)
-> > *From https://innovatorsguru.com/pzem-004t-v3/*  
-> > PZEM-004T V3.0 or Version 3.0 is the upgraded version to replace the old PZEM004T V1.0. The old version has been sold out in most of the online store and no produce anymore. 
 
 ![PZEM004T](images/sensors/pzem004t.jpg)
 
@@ -11,7 +8,7 @@
 |Manufacturer|PEACEFAIR|
 |Product page|[AliExpress](https://www.aliexpress.com/store/product/PEACEFAIR-AC-100A-Electric-power-monitoring-and-communication-module-power-meter-power-energy-Volt-Ammeter-with/1773456_32405328185.html)|
 |Wiki page|[ESPurna Wiki](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)|
-|Build flag|`PZEM004T_SUPPORT`|
+|Build flag|`PZEM004T_SUPPORT` or an older version, `PZEM004TV30_SUPPORT` for the newer one|
 
 ## Introduction
 
@@ -21,12 +18,6 @@ Voltage, Current, Power, and Energy.
 _NB.: These devices are 5V, usually, ESP devices are using ESP8266 which is 5V tolerant [1], Sonoff Basic
 devices have 5V onboard, so you don't need to mod your PZEM004T to work with ESP8266 devices._
 
-## Sensor Behaviour
-
-Differently than the first implementation(See commit 3704d366637), this version(See PR #1304) pools
-device(s) magnitudes every `PZEM004T_READ_INTERVAL`. A magnitude of a device is read on each sensor `tick`.
-This will offload the main thread, as the PZEM004T can take up to 1000ms to answer the request. Same
-magnitudes are read one after another, so they can be better synced.
 
 ## Basic Configuration (Single device)
 
@@ -39,12 +30,50 @@ You only need to connect 4 pins to ESPurna device to work:
 
 ESPurna's GPIO vary among devices, check the documentation of your device.
 
-You must enable the build flag `PZEM004T_SUPPORT` to enable this sensor.
+You must set the build flag `PZEM004T_SUPPORT` or `PZEM004TV30_SUPPORT` to `1` to enable this sensor.
 
 Nothing is needed to be done in this single configuration, the device address will be set to the device
 on power on, works out of the box.
 
-## Advanced Configuration (Multiple devices)
+## Updated PZEM004TV30
+
+See PR #2283
+
+Multiple devices should be similarly supported, but were never implemented or tested. This requires manually changing each device's address to something unique and adding additional code instantiating 2nd (or 3rd, or 4th) sensor.
+
+### Configuration
+
+Default address is set to the stock value. When using `PZ.ADDRESS`, don't forget to update this value too in case of the factory reset.
+```c
+#ifndef PZEM004TV30_ADDRESS
+#define PZEM004TV30_ADDRESS                0xF8
+#endif
+```
+
+Serial configuration will use Hardware Serial pins by default, unless specified otherwise:
+```c
+#define DEBUG_SERIAL_SUPPORT 0
+#define PZEM004V30_USE_SOFT 1
+#define PZEM004V30_RX_PIN 13
+#define PZEM004V30_TX_PIN 15
+```
+This configuration will set up a Software Serial instance with `PZEM004_USE_SOFT` set to `1` and Hardware Serial when set to `0`.
+
+### Commands
+
+#### `PZ.ADDRESS`
+
+Set the Modbus address, any number from 1 to 247. By default, device comes pre-set with the address 0xF8, which cannot be set manually.
+
+## Original PZEM004T
+### Sensor Behaviour
+
+Differently than the first implementation(See commit 3704d366637), this version(See PR #1304) pools
+device(s) magnitudes every `PZEM004T_READ_INTERVAL`. A magnitude of a device is read on each sensor `tick`.
+This will offload the main thread, as the PZEM004T can take up to 1000ms to answer the request. Same
+magnitudes are read one after another, so they can be better synced.
+
+### Advanced Configuration (Multiple devices)
 
 Each PZEM004T device has an internal device address(Coded in the _form_ of an IP Address but doesn't
 need to conform, you can have 0.0.0.0 for example), which can be used to create a pseudo-master/slave bus,
@@ -63,27 +92,36 @@ BAT43), the connection diagram is the following:
 
 You need to specify in `config/sensors.h` the addresses of the devices:
 
-```
+```c
 #define PZEM004T_ADDRESSES "1.1.1.1 2.2.2.2 3.3.3.3"
 ```
 
 Also, you need to configure these addresses in the devices itself, see `PZ.ADDRESS` command below.
 
-## Commands
+Serial configuration will use Hardware Serial pins by default, unless specified otherwise:
+```c
+#define DEBUG_SERIAL_SUPPORT 0
+#define PZEM004_USE_SOFT 1
+#define PZEM004_RX_PIN 13
+#define PZEM004_TX_PIN 15
+```
+This configuration will set up a Software Serial instance with `PZEM004_USE_SOFT` set to `1` and Hardware Serial when set to `0`.
+
+### Commands
 
 PZEM004T sensor implementation provides 3 commands to manage the device(s). When specified `ADDRESS`,
 it is the address set on the device, like `192.168.1.1`, `1.1.1.1`, etc. When specified `DEVICE_INDEX`,
 is the internal's device index, the order is defined by the addresses in the `PZEM004T_ADDRESSES` build
 flag. The command's output is: `Device DEVICE_INDEX/ADDRESS`.
 
-### `PZ.ADDRESS`
+#### `PZ.ADDRESS`
 Allows you to read and to set the address.
 
 Usage: `pz.address [ADDRESS]`
 
 If `ADDRESS` is *_not_* provided, it will read the addresses of the devices configured in the firmware, eg:
 ```
-$ pz.address
+pz.address
 [7325151] [SENSOR] PZEM004T
 [7325153] Device 0/192.168.1.1
 [7325155] Device 1/192.168.1.2
@@ -95,7 +133,7 @@ If `ADDRESS` is provided, it will issue a `set address` command to the bus. If t
 a `+OK` the command has failed.
 
 ```
-$ pz.address 192.168.1.1
+pz.address 192.168.1.1
 +OK
 ```
 
@@ -103,7 +141,7 @@ _NB.: Keep in mind that you must have *ONLY ONE* device connected to the bus whe
 otherwise, all devices will have the same address and a collision will occur on the response, the result
 is undetermined._
 
-### `PZ.RESET`
+#### `PZ.RESET`
 
 Allows you to reset the accumulated energy value. Will read current energy value and store as the initial
 value, thus, the next reading will be 0(zero).
@@ -128,14 +166,14 @@ $ pz.address 1
 [7325159] +OK
 ```
 
-### `PZ.VALUE`
+#### `PZ.VALUE`
 
 Allows you to read the last reading, not necessarily the 
 
 Usage: `pz.reset [DEVICE_INDEX]`
 
 ```
-$ pz.address
+pz.address
 [7325151] [SENSOR] PZEM004T
 [7325155] Device 0/192.168.1.1 - Current: 1.1254 Voltage: 128 Power: 144 Energy: 3.4142
 [7325155] Device 1/192.168.1.2 - Current: 3.2114 Voltage: 128 Power: 412 Energy: 1.2344

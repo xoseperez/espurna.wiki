@@ -66,7 +66,7 @@ OTA parameters are now picked up from environment variables.
 You need to set them up for every `Upload (...)` task you want to use. Here's how to do it:
 
 - Press <kbd>F1</kbd> (on Mac it's usually <kbd>Fn</kbd>+<kbd>F1</kbd>)
-- (Optional) Switch PlatformIO Project Environment from the bottom bar
+- Switch PlatformIO Project Environment from the bottom bar *(Optional. Otherwise, default environment from the platformio.ini is used)*
 - Select `Tasks: Configure Task` *(type a part of the name and click it when it appears)*
 - Select `Upload (...)` task you need to use *(type a part of the name and click it when it appears)*
 - An editor for a JSON config opens. You'll see a section added with your task name, ex.:

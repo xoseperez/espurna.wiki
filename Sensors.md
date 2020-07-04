@@ -4,11 +4,11 @@ To enable particular sensor in firmware, you should build the firmware with appr
 
 In most of the cases, just setting a build flag to `1` will do the trick - most sensors have default options for auto-detecting sensor parameters or using most widely used values. Still, you have full control, so feel free to customize.
 
-For example, to enable DHT sensor support on GPIO14, you should set: 
+For example, to create a custom 1M board with DHT sensor support on GPIO14, you should set: 
 ```ini 
 [env:your-board-name]
-...
-build_flags = ${common.build_flags_1m} -DDHT_SUPPORT=1 -DDHT_PIN=14
+extends = env:esp8266-1m-base
+src_build_flags = -DDHT_SUPPORT=1 -DDHT_PIN=14
 ...
 ```
 

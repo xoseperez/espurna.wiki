@@ -28,7 +28,7 @@ build_flags = ${common.build_flags_1m} -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [ADS1x15 Energy monitor](#ads1x15-energy-monitor) | `EMON_ADS1X15_SUPPORT` | 
 | [ECH1560 based power sensor](#ech1560-based-power-sensor)| `ECH1560_SUPPORT` | 
 | [HLW8012 Energy monitor IC](#hlw8012-energy-monitor-ic) | `HLW8012_SUPPORT` |
-| [PZEM004T based power monitor](#pzem004t-based-power-monitor) |`PZEM004T` |
+| [PZEM004T / PZEM004TV30 based power monitor](#pzem004t-based-power-monitor) |`PZEM004T_SUPPORT`, `PZEM004TV30_SUPPORT`|
 | [V9261F based power sensor](#v9261f-based-power-sensor) | `V9261F_SUPPORT` | 
 | **Temperature and/or Humidity Sensors** | |
 | [BME280/BMP280 environmental sensor](#bme280bmp280-environmental-sensor) | `BMX280_SUPPORT` | 
@@ -54,8 +54,13 @@ build_flags = ${common.build_flags_1m} -DDHT_SUPPORT=1 -DDHT_PIN=14
 This will enable support for Analog sensors, connected on ADC pin.
 
 | Option | Note | 
-| --- | --- | 
-| `ADC_VCC_ENABLED={0,1}` | |
+| --- | --- |
+| `ANALOG_SUPPORT={0,1}` (boolean) | Basic analog sensor | 
+| `ANALOG_SAMPLES=...` (number) | Number of samples taken on each reading loop |
+| `ANALOG_DELAY=...` (microseconds) | Delay between samples (microseconds) |
+| `ANALOG_FACTOR=...` (float) | Reading multiplier |
+| `ANALOG_OFFSET=...` (float) | Add this value to the **scaled** reading |
+| `ANALOG_DECIMALS=...` (integer) | Round the scaled value to this number of decimals |
 
 ---
 

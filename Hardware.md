@@ -85,7 +85,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [KMC 70011](Hardware-KMC-70011) | `70011` | Power plug w/ power metering |
 | [OBI / Euromate Wifi Plug](Hardware-OBI---Euromate-Wifi-Plug) | `EUROMATE_WIFI_STECKER_SCHUKO` | Power plug from OBI |
 | [OBI / Euromate Wifi Plug v2](Hardware-OBI---Euromate-Wifi-Plug-v2) | `EUROMATE_WIFI_STECKER_SCHUKO_V2` | Power plug from OBI v2 |
-| [HAMA WiFi Steckdose 00176533]() | `HAMA_WIFI_STECKDOSE_00176533
+| [HAMA WiFi Steckdose 00176533]() | `HAMA_WIFI_STECKDOSE_00176533`
 | [WiOn 50055](Hardware-WiOn-50055) | `WION_50055` | |
 | [Xenon SM PW 702U](Hardware-Xenon-SM-PW-702U) | `XENON_SM_PW702U` | |
 | [HEYGO HY02](Hardware-HEYGO-HY02) | `HEYGO_HY02` | |

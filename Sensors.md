@@ -30,20 +30,26 @@ src_build_flags = -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [HLW8012 Energy monitor IC](#hlw8012-energy-monitor-ic) | `HLW8012_SUPPORT` |
 | [PZEM004T / PZEM004TV30 based power monitor](#pzem004t-based-power-monitor) |`PZEM004T_SUPPORT`, `PZEM004TV30_SUPPORT`|
 | [V9261F based power sensor](#v9261f-based-power-sensor) | `V9261F_SUPPORT` | 
+| [Pulse Meter Energy monitor](#pulse-meter-energy-monitor) | `PULSEMETER_SUPPORT` | 
 | **Temperature and/or Humidity Sensors** | |
 | [BME280/BMP280 environmental sensor](#bme280bmp280-environmental-sensor) | `BMX280_SUPPORT` | 
 | [Dallas 1-Wire sensors](#dallas-1-wire-sensors) | `DALLAS_SUPPORT` | 
 | [DHT environmental sensors](#dht-environmental-sensors) | `DHT_SUPPORT` | 
 | [SHT3X environmental sensor](#sht3x-environmental-sensor) | `SHT3X_I2C_SUPPORT` | 
 | [SI7021 environmental sensor](#si7021-environmental-sensor) | `SI7021_SUPPORT` | 
-| [HDC1080 environmental sensor]() | `HDC1080_SUPPORT` |
+| [MAX6675 analog temperature sensor](#max6675-analog-temperature-sensor) | `MAX6675_SUPPORT` |
+| [HDC1080 environmental sensor](#hdc1080-enironmental-sensor) | `HDC1080_SUPPORT` |
+| [TMP3X analog temperature sensor)(#tmp3x-analog-temperature-sensor) | `TMP3X_SUPPORT` |
 | **Air Quality Sensors** | | 
 | [MHZ19 CO2 sensor](#mhz19-co2-sensor) | `MHZ19_SUPPORT` | 
 | [T6613 CO2 sensor](#t6613-co2-sensor) | `T6613_SUPPORT` | 
+| [SenseAir CO2 sensor](#senseair-co2-sensor) | `SENSEAIR_SUPPORT` |
+| [SDS011 particulates sensor](#sds011-particulates-sensor) | `SDS011_SUPPORT` |
 | [Particle Monitor based on Plantower PMSX003](#particle-monitor-based-on-plantower-pmsx003) | `PMSX003_SUPPORT` | 
 | **Light Sensors** | |
 | [BH1750 Digital light sensor](#bh1750-digital-light-sensor) | `BH1750_SUPPORT` |
 | **Other** | |
+| [VL53L1X time of flight sensor](#vl53l1x-time-of-flight-sensor) | `VL53L1X_SUPPORT` | 
 | [Sonar sensor (HCSR04,RCW-0001)](#sonar-sensor) | `SONAR_SUPPORT` | 
 | [Counter sensor](#counter-sensor) | `EVENTS_SUPPORT` | 
 
@@ -70,7 +76,8 @@ This will enable generic digital input sensor (switch or a pushbutton). Up to 8 
 
 | Option | Note | 
 | --- | --- | 
-|  `DIGITALx_PIN={0-15}` | GPIO to use (default: `2`) |
+| `DIGITAL_SUPPORT={1,0}` (boolean) | |
+|  `DIGITALx_PIN={0...15}` | GPIO to use (default: `2`) |
 | `DIGITALx_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` (default) <br> - `INPUT` |
 | `DIGITALx_DEFAULT_STATE` | Default state on boot (default: `1` / on / high) | 
 
@@ -82,8 +89,9 @@ Enable generic I2C bus support. It will be automatically enab;ed if any sensor t
 
 | Option | Note | 
 | --- | --- | 
-| `I2C_SDA_PIN={0,16}` | GPIO where SDA line is connected (default: `4`) |
-| `I2C_SCL_PIN={0,16}` | GPIO where SCL line is connected (default: `14`) |
+| `I2C_SUPPORT={0,1}` (boolean) | |
+| `I2C_SDA_PIN={0...16}` | GPIO where SDA line is connected (default: `4`) |
+| `I2C_SCL_PIN={0...16}` | GPIO where SCL line is connected (default: `14`) |
 
 --- 
 
@@ -95,7 +103,8 @@ Datasheet for the sensor itself is [here](http://www.elechouse.com/elechouse/ima
 
 | Option | Note | 
 | --- | --- |
-| `BH1750_ADDRESS={0x00-0xFF}` | I2C address of BH1750 sensor. Default 0x00 (auto) |
+| `BH1750_SUPPORT={0,1}` | |
+| `BH1750_ADDRESS={0x00...0xFF}` | I2C address of BH1750 sensor. Default 0x00 (auto) |
 
 Note: Will automatically enable I2C. 
 
@@ -107,7 +116,8 @@ This will enable support for BME280 or BMP280 humidity, temperature and pressure
 
 | Option | Note | 
 | --- | --- |
-| `BMX280_ADDRESS={0x00-0xFF}` | Default is 0x00 (auto) |
+| `BMX280_SUPPORT={0,1}` (boolean)  | |
+| `BMX280_ADDRESS={0x00...0xFF}` | Default is 0x00 (auto) |
 
 Note: Will automatically enable I2C. 
 
@@ -119,7 +129,8 @@ These are sensors like the DS18B20.
 
 | Option | Note | 
 | --- | --- |
-| `DALLAS_PIN={0-15}` | GPIO where 1-Wire will be enabled | 
+| `DALLAS_SUPPORT={0,1}` (boolean) | |
+| `DALLAS_PIN={0...15}` | GPIO where 1-Wire will be enabled | 
 
 All sensors discovered on a 1-Wire bus will be reported.
 
@@ -141,8 +152,38 @@ I was unable to find a setup in which the fake sensors where measuring accurate 
 
 | Option | Note | 
 | --- | --- |
-| `DHT_PIN={0-15}` | GPIO where DHT sensors are connected |
+| `DHT_SUPPORT={0,1}' (boolean) | |
+| `DHT_PIN={0...15}` | GPIO where DHT sensors are connected |
 | `DHT_TYPE=<type>` | One of the: <br> - `DHT_CHIP_DHT11` <br> - `DHT_CHIP_DHT21` <br> - `DHT_CHIP_DHT22` (default) |
+
+---
+
+## HDC1080 enrionmental sensor
+
+| Option | Note | 
+| --- | --- |
+| `HDC1080_SUPPORT={0,1}` (boolean) | (note: will automatically enable I2C_SUPPORT) |
+| `HDC1080_ADDRESS=...` (integer) | I2C address (default: `0x00`, auto) |
+
+---
+
+## MAX6675 analog temperature sensor
+
+| Option | Note | 
+| --- | --- |
+| `MAX6675_SUPPORT={0,1}` (boolean) | |
+| `MAX6675_CS_PIN={0...15}` | (default: `13`) |
+| `MAX6675_CO_PIN={0...15}` | (default: `12`) |
+| `MAX6675_SCK_PIN={0...15}` | (default: `14`) |
+
+---
+
+## TMP3X analog temperature sensor
+
+| Option | Note | 
+| --- | --- |
+| `TMP3X_SUPPORT={0,1}` (boolean) | |
+| `TMP3X_TYPE=...` (integer) | One of `TMP3X_TMP35`, `TMP3X_TMP36`, `TMP3X_TMP37` |
 
 ---
 
@@ -150,6 +191,7 @@ I was unable to find a setup in which the fake sensors where measuring accurate 
 
 | Option | Note | 
 | --- | --- |
+| `ECH1560_SUPPORT={0,1}` | |
 | `ECH1560_CLK_PIN={0,15}` | GPIO where ECH1560 CLK is connected (default: `4`)|
 | `ECH1560_MISO_PIN={0,15}` | GPIO where ECH1560 MISO is connected (default: `5`) |
 | `ECH1560_INVERTED={0,1}` | Is signal inverted (default: `0` - no) |
@@ -160,7 +202,8 @@ I was unable to find a setup in which the fake sensors where measuring accurate 
 
 | Option | Note | 
 | --- | --- |
-| `EMON_ADC121_I2C_ADDRESS={0x00-0xFF}` | I2C address of ADC121 sensor (default: `0x00` - auto) | 
+| `EMON_ADC121_SUPPORT={0,1}` (boolean) | (note: will automatically enable I2C_SUPPORT) |
+| `EMON_ADC121_I2C_ADDRESS={0x00...0xFF}` | I2C address of ADC121 sensor (default: `0x00` - auto) | 
 
 Note: Will automatically enable I2C. 
 
@@ -170,9 +213,8 @@ Note: Will automatically enable I2C.
 
 | Option | Note | 
 | --- | --- |
-| `EMON_ADS1X15_I2C_ADDRESS={0x00-0xFF}` | I2C address of ADS1x15 sensor (default: `0x00` - auto) |
-
-Note: Will automatically enable I2C. 
+| `EMON_ADS1X15_I2C_ADDRESS={0,1}` (boolean) | (note: will automatically enable I2C_SUPPORT) |
+| `EMON_ADS1X15_I2C_ADDRESS={0x00...0xFF}` | I2C address of ADS1x15 sensor (default: `0x00` - auto) |
 
 ---
 
@@ -182,6 +224,7 @@ Energy Monitor based on interval analog GPIO.
 
 | Option | Note | 
 | --- | --- |
+| `EMON_ANALOG_SUPPORT={0,1}` (boolean) | |
 
 ---
 
@@ -191,7 +234,7 @@ Up to 8 inputs are supported. Replace x in these options with 1-8 to configure m
 
 | Option | Note | 
 | --- | --- |
-| `EVENTSx_PIN={0,15}` | GPIO to monitor for pulses (default: `2`) |
+| `EVENTSx_PIN={0...15}` | GPIO to monitor for pulses (default: `2`) |
 | `EVENTSx_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` <br> - `INPUT` (default) |
 | `EVENTSx_INTERRUPT_MODE` | On which signal transition to react. One of: <br> - `RISING` (default) <br> - `FALLING` <br> - `CHANGE` |
 | `EVENTSx_TRIGGER` | `1` (default) to trigger callback on events, `0` to only count them and report periodically |
@@ -203,15 +246,16 @@ Up to 8 inputs are supported. Replace x in these options with 1-8 to configure m
 
 | Option | Note | 
 | --- | --- |
-| `HLW8012_SEL_PIN={0,15}` | GPIO where SEL is connected (default: `5`) |
-| `HLW8012_CF1_PIN={0,15}` | GPIO where CF1 is connected (default: `5`) |
-| `HLW8012_CF_PIN={0,15}`  | GPIO where CF is connected (default: `5`) |
+| `HLW8012_SUPPORT={0,1}` (boolean) | |
+| `HLW8012_SEL_PIN={0...15}` | GPIO where SEL is connected (default: `5`) |
+| `HLW8012_CF1_PIN={0...15}` | GPIO where CF1 is connected (default: `13`) |
+| `HLW8012_CF_PIN={0...15}`  | GPIO where CF is connected (default: `14`) |
 | `HLW8012_SEL_CURRENT`    | SEL pin transition to start measuring. One of: <br> - `HIGH` (default) <br> - `LOW` |
 | `HLW8012_CURRENT_R=<n>`  | Current resistor, default: `0.001` |
 | `HLW8012_VOLTAGE_R_UP`   | Upstream voltage resistor, default: `( 5 * 470000 )` |
 | `HLW8012_VOLTAGE_R_DOWN` | Downstream voltage resistor, default: `( 1000 )` |
-
-Notice: some people have reported issues when using HLW8012 with SSL (see #1248).
+| `HLW8012_WAIT_FOR_WIFI={0,1}` (boolean) | Enable interrupts only after wifi is connected |
+| `HLW8012_INTERRUPT_ON={CHANGE,FALLING}` | Use CHANGE for HLW8012, FALLING for BL0937 / HJL0 |
 
 ---
 
@@ -219,6 +263,7 @@ Notice: some people have reported issues when using HLW8012 with SSL (see #1248)
 
 | Option | Note | 
 | --- | --- |
+| `MHZ19_SUPPORT={0,1}` (boolean) | |
 | `MHZ19_RX_PIN` | GPIO where RX is connected (default: `13`) |
 | `MHZ19_TX_PIN` | GPIO where TX is connected (default: `15`) |
 
@@ -228,8 +273,29 @@ Notice: some people have reported issues when using HLW8012 with SSL (see #1248)
 
 | Option | Note | 
 | --- | --- |
+| `T6613_SUPPORT={0,1}` (boolean) | |
 | `T6613_RX_PIN` | GPIO where RX is connected (default: `4`) |
 | `T6613_TX_PIN` | GPIO where TX is connected (default: `5`) |
+
+---
+
+## SenseAir CO2 sensor
+
+| Option | Note | 
+| --- | --- |
+| `SENSEAIR_SUPPORT={0,1}` (boolean) | |
+| `SENSEAIR_RX_PIN={0,15}` | (default: `0`) |
+| `SENSEAIR_TX_PIN={0,15}` | (default: `2`) |
+
+---
+
+## SDS011 particulates sensor
+
+| Option | Note | 
+| --- | --- |
+| `SDS011_SUPPORT={0,1}` (boolean) | |
+| `SDS011_RX_PIN={0...15}` | (default: `14`) |
+| `SDS011_TX_PIN={0...15}` | (default: `12`) |
 
 ---
 
@@ -237,6 +303,9 @@ Notice: some people have reported issues when using HLW8012 with SSL (see #1248)
 
 | Option | Note | 
 | --- | --- |
+| `PMS_SUPPORT={0,1}` (boolean) | |
+| `PMS_USE_SOFT={0,1}` (boolean) | |
+| `PMS_TYPE=...` | One of `PMS_TYPE_X003`, `PMS_TYPE_X003_9`, `PMS_TYPE_5003T`, `PMS_TYPE_5003ST`, `PMS_TYPE_5003S` |
 | `PMS_RX_PIN` | GPIO where RX is connected (default: `13`) |
 | `PMS_TX_PIN` | GPIO where TX is connected (default: `15`) |
 
@@ -246,7 +315,8 @@ Notice: some people have reported issues when using HLW8012 with SSL (see #1248)
 
 | Option | Note | 
 | --- | --- |
-| `SHT3X_I2C_ADDRESS={0x00-0xFF}` | I2C address of SXT3X sensor (default: `0x00` - auto) | 
+| `SHT3X_I2C_SUPPORT={0,1}` (boolean) | (note: this will automatically enable I2C_SUPPORT) |
+| `SHT3X_I2C_ADDRESS={0x00...0xFF}` | I2C address of SXT3X sensor (default: `0x00` - auto) | 
 
 Note: This will enable I2C.
 
@@ -256,9 +326,8 @@ Note: This will enable I2C.
 
 | Option | Note | 
 | --- | --- |
-| `SI7021_ADDRESS={0x00-0xFF}` | I2C address of SI7021 sensor (default: `0x00` - auto) | 
-
-Note: This will enable I2C.
+| `SI7021_SUPPORT={0,1}` (boolean) | (note: this will automatically enable I2C_SUPPORT) |
+| `SI7021_ADDRESS={0x00...0xFF}` | I2C address of SI7021 sensor (default: `0x00` - auto) | 
 
 ---
 
@@ -266,8 +335,21 @@ Note: This will enable I2C.
 
 | Option | Note | 
 | --- | --- |
-| `V9261F_PIN={0,15}`  | GPIO where V9261 is connected (default: `2`) |
+| `V9261F_SUPPORT={0,1}` (boolean) | |
+| `V9261F_PIN={0...15}`  | GPIO where V9261 is connected (default: `2`) |
 | `V9261F_PIN_INVERSE` | Is signal inverted? (default: `1` - inverted signal) |
+
+---
+
+## Pulse Meter Energy Monitor
+
+| Option | Note | 
+| --- | --- |
+| `PULSEMETER_SUPPORT={0,1}` (boolean) | |
+| `PULSEMETER_PIN={0...15}` | (default: `5`) |
+| `PULSEMETER_ENERGY_RATIO=...` (pulses/kWh) | (default: `4000`) |
+| `PULSEMETER_INTERRUPT_ON=...` | One of `FALLING`, `RAISING`, `CHANGE` (default: `FALLING`) |
+| `PULSEMETER_DEBOUNCE=...` (ms) | (default: `50`)
 
 ---
 
@@ -275,18 +357,45 @@ Note: This will enable I2C.
 
 | Option | Note | 
 | --- | --- |
-| `PZEM004T_RX_PIN` | GPIO where RX is connected (default: `13`) |
+| `PZEM004T_SUPPORT={0,1}` (boolean) | |
+| `PZEM004T_RX_PIN={0...15}` | GPIO where RX is connected (default: `13`) |
 | `PZEM004T_TX_PIN` | GPIO where TX is connected (default: `15`) |
-| `PZEM004T_HW_PORT` | Hardware serial port (if PZEM004T_USE_SOFT == 0) (default: `Serial1`) |
+| `PZEM004T_USE_SOFT={0,1}` (boolean) | (default: `0`, use HardwareSerial)<br>**Notice!** Don't forget to disable DEBUG_SERIAL_SUPPORT when using Hardware Serial or switch it to Serial1 (GPIO2 TX only) |
 | `PZEM004T_ADDRESSES` | Connected devices addresses (default: `192.168.1.1`) |
 | `PZEM004T_READ_INTERVAL` | Read interval between the same device in the bus (default: `1500`) |
 | `PZEM004T_MAX_DEVICES` | Maximum number of devices on the pseudo-bus (default: `3`) |
 
-See Wiki page for more details: [PZEM004t Energy Monitor](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)
+See Wiki page for more details: [PZEM004T Energy Monitor](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)
+
+## PZEM004TV30 based power monitor
+
+| Option | Note | 
+| --- | --- |
+| `PZEM004TV30_SUPPORT={0,1}` (boolean) | |
+| `PZEM004TV30_RX_PIN` | GPIO where RX is connected (default: `13`) |
+| `PZEM004TV30_TX_PIN` | GPIO where TX is connected (default: `15`) |
+| `PZEM004TV30_USE_SOFT={0,1}` (boolean) | (default: `0`, use HardwareSerial)<br>**Notice!** Don't forget to disable DEBUG_SERIAL_SUPPORT when using Hardware Serial or switch it to Serial1 (GPIO2 TX only) |
+| `PZEM004TV30_ADDRESS={1...247}` | Modbus address of the device (default: `0xf8`, factory setting) |
+
+See Wiki page for more details: [PZEM004T Energy Monitor](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)
+
+---
 
 ## Sonar sensor
 | Option | Note | 
 | --- | --- |
-| `SONAR_TRIGGER={0,15}`  | GPIO where the sonar trigger is connected (default: `7`) |
-| `SONAR_ECHO={0,15}`  | GPIO where the sonar echo is connected (default: `8`) |
+| `SONAR_SUPPORT={0,1}` (boolean) | |
+| `SONAR_TRIGGER={0...15}`  | GPIO where the sonar trigger is connected (default: `12`) |
+| `SONAR_ECHO={0...15}`  | GPIO where the sonar echo is connected (default: `14`) |
+| `SONAR_MAX_DISTANCE=...` (cm) | |
+| `SONAR_ITERATIONS=...` (integer) | (used for error correction) |
+
+---
+
+## VL53L1X time of flight sensor
+| Option | Note | 
+| --- | --- |
+| `VL53L1X_SUPPORT={0,1}` (boolean) | |
+| `VL53L1X_I2C_ADDRESS=...` | (default: `0x00`, auto) |
+| `VL53L1X_DISTANCE_MODE=...` | One of `VL53L1X::Short`, `VL53L1X::Medium`, `VL53L1X::Long`. Shorter distance modes are less affected by ambient light. |
 

@@ -117,7 +117,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [Deltaco SH Smart Power Plug](Deltaco-SH-Smart-Power-Plug) | `DELTACO_SH_P01` <br> `DELTACO_SH_P03USB` | Power plug or Power plug /w USB port |
 | [DIGOO NX SP202](Hardware-Digoo-NX-SP202) | `DIGOO_NX_SP202` | Power plug w/ power metering |
 | [Etekcity ESW01 (USA)](Hardware-Etekcity-ESW01) | `ETEKCITY_ESW01_USA` | Power plug w/ power metering |
-| [Fornorm ZLD 34 (EU)]() | `FORNORM_ZLD_34EU` | Power outlet |
+| [Fornorm ZLD 34 (EU)]() | `ESTINK-WIFI-POWER-STRIP` | Power outlet |
 | [ISELECTOR SM PW702]() | `ISELECTOR_SM_PW702` | Power plug |
 | [Kogan Smarter Home]() | `KOGAN_SMARTER_HOME_PLUG_W_POW` | Power plug w/ power metering |
 | [Litesun LA WF3]() | `LITESUN_LA_WF3` | Power plug |

@@ -65,7 +65,6 @@ This is the list, in **bold** the text you have to search for:
 ### Installing libraries manually ###
 
 You will have to install manually the libraries that are not available from the Library Manager. The Arduino IDE lets you install a library from a ZIP file, so we will download all the required libraries from their repositories in a ZIP file and install them. You can look for them manually but I have gathered the URLs to those ZIP files here for convenience:
-
 |Library|Repository|ZIP|Notes|
 |-|-|-|-|
 |**AsyncMqttClient** by Marvin Roger|[GIT](https://github.com/marvinroger/async-mqtt-client)|[ZIP](https://github.com/marvinroger/async-mqtt-client/archive/master.zip)|Required if MQTT_LIBRARY is MQTT_LIBRARY_ASYNCMQTTCLIENT (default value)|
@@ -80,10 +79,14 @@ You will have to install manually the libraries that are not available from the 
 |**mDNSResolver** by Myles Eftos|[GIT](https://github.com/madpilot/mDNSResolver)|[ZIP](https://github.com/madpilot/mDNSResolver/archive/master.zip)|Required if MDNS_CLIENT_SUPPORT is 1|
 |**my92xx** by Xose Pérez|[GIT](https://github.com/xoseperez/my92xx)|[ZIP](https://github.com/xoseperez/my92xx/archive/master.zip)|Required if LIGHT_PROVIDER_MY92XX|
 |**NoFUSS** by Xose Pérez|[GIT](https://bitbucket.org/xoseperez/nofuss)|[ZIP](https://bitbucket.org/xoseperez/nofuss/get/master.zip)|Required if NOFUSS_SUPPORT is 1|
-|**NtpCLientLib** by Germán Martín (fork)|[GIT](https://github.com/xoseperez/NtpClient/tree/develop)|[ZIP](https://github.com/xoseperez/NtpClient/archive/develop.zip)|Development branch is required|
 |**RemoteSwitch** by Randy Simons (fork)|[GIT](https://github.com/xoseperez/RemoteSwitch-arduino-library)|[ZIP](https://github.com/xoseperez/RemoteSwitch-arduino-library/archive/master.zip)|Required if RF_SUPPORT is 1|
-|**Time** by Michael Maregolis and Paul Stoffregen (fork)|[GIT](https://github.com/xoseperez/Time)|[ZIP](https://github.com/xoseperez/Time/archive/master.zip)||
 |**PZEM004T** by @olehs|[GIT](https://github.com/olehs/PZEM004T)|[ZIP](https://github.com/olehs/PZEM004T/archive/master.zip)|Required if PZEM004T_SUPPORT is 1|
+
+When using Core 2.3.0, these additional libraries are required:
+|Library|Repository|ZIP|Notes|
+|-|-|-|-|
+|**NtpCLientLib** by Germán Martín (fork)|[GIT](https://github.com/xoseperez/NtpClient/tree/develop)|[ZIP](https://github.com/xoseperez/NtpClient/archive/develop.zip)|Development branch is required|
+|**Time** by Michael Maregolis and Paul Stoffregen (fork)|[GIT](https://github.com/xoseperez/Time)|[ZIP](https://github.com/xoseperez/Time/archive/master.zip)||
 
 Download the ZIP files from the links in the table above only for those libraries you actually need. If you are unsure start with the mandatory ones. Then use the menu under "Sketch > Include Library > Add .ZIP Library..." and load them one by one.
 

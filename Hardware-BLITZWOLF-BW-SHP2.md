@@ -7,7 +7,7 @@
 |Manufacturer|BlitzWolf|
 |Product page|[BlitzWolf Link](https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html)<br>[AliExpress Link](https://www.aliexpress.com/item/BlitzWolf-BW-SHP2-WIFI-Smart-Socket-EU-Plug-220V-16A-Remote-Control-Smart-Timing-Switch-Work/32871562977.html)<br>[Banggood Link](https://www.banggood.com/BlitzWolf-BW-SHP2-Smart-WIFI-Socket-EU-Plug-220V-16A-Work-with-Amazon-Alexa-Google-Assistant-p-1292899.html)|
 |Wiki page||
-|Build flag|`BLITZWOLF_BWSHP2`|
+|Build flag|`BLITZWOLF_BWSHPX` or `BLITZWOLF_BWSHPX_V23` (see below)|
 
 ## Introduction
 

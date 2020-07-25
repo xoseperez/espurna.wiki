@@ -75,7 +75,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [Nexete A19 LED]() | `NEXETE_A19` | 4 channels (RGBW) |
 | [Phyx ESP12 RGB]() | `PHYX_ESP12_RGB` | |
 | [PSH RGBW Controller]() | `PSH_RGBW_CONTROLLER` | |
-| [Teckin SB53]() and [Bakibo 9W E27 RGB CCT bulb]() | `TECKIN_SB53` | |
+| [Teckin SB53]() and [Bakibo 9W E27 RGB CCT bulb](Bakibo 9W E27 RGB CCT bulb) | `TECKIN_SB53` | |
 | [Xiaomi Smart Desk Lamp]() | `XIAOMI_SMART_DESK_LAMP` | |
 
 ## Power Plugs

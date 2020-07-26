@@ -33,7 +33,7 @@ src_build_flags = -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [Pulse Meter Energy monitor](#pulse-meter-energy-monitor) | `PULSEMETER_SUPPORT` | 
 | **Temperature and/or Humidity Sensors** | |
 | [BME280/BMP280 environmental sensor](#bme280bmp280-environmental-sensor) | `BMX280_SUPPORT` | 
-| [BME680 environmental sensor](#bme680-environmental-sensor) | `BM680_SUPPORT` | 
+| [BME680 environmental sensor](#bme680-environmental-sensor) | `BME680_SUPPORT` | 
 | [Dallas 1-Wire sensors](#dallas-1-wire-sensors) | `DALLAS_SUPPORT` | 
 | [DHT environmental sensors](#dht-environmental-sensors) | `DHT_SUPPORT` | 
 | [SHT3X environmental sensor](#sht3x-environmental-sensor) | `SHT3X_I2C_SUPPORT` | 

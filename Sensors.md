@@ -126,20 +126,18 @@ Note: Will automatically enable I2C.
 
 ## BME680 environmental sensor
 
-**Note**: precise Indoor Air Quality (IAQ) measurement requires the use of Bosch's proprietary algorithms available online under a software library named Bosch Sensortec Environmental Cluster (BSEC). The BSEC software binaries and includes are only available for use after accepting its software license agreement. By enabling this sensor integration, you are explicitly agreeing to the terms of the license agreement available at the following URL: https://ae-bst.resource.bosch.com/media/_tech/media/bsec/2017-07-17_ClickThrough_License_Terms_Environmentalib_SW_CLEAN.pdf.
-
 This will enable support for BME680 humidity, temperature, pressure and gas sensors.
+
+**Note**: precise Indoor Air Quality (IAQ) measurement requires the use of Bosch's proprietary algorithms available online under a software library named Bosch Sensortec Environmental Cluster (BSEC). The BSEC software binaries and includes are only available for use after accepting its software license agreement. By enabling this sensor integration, you are explicitly agreeing to the terms of the license agreement available [here](https://ae-bst.resource.bosch.com/media/_tech/media/bsec/2017-07-17_ClickThrough_License_Terms_Environmentalib_SW_CLEAN.pdf).
 
 Depending on the atmosphere conditions and the BSEC configuration chosen, BME680 sensor can take a while before becoming completely calibrated (up to 28 days). To avoid having to restart the background calibration process from zero, the BME680 offers a way to retrieve and store its current state. For most home automation projects, this is probably not needed, but the feature is available in case you need. The option `BME680_STATE_SAVE_INTERVAL` controls how frequently this flow is trigger (retrieve state from sensor and store it in EEPROM).
 
 | Option | Note | 
 | --- | --- |
-| `BME680_SUPPORT={0,1}` (boolean)  | |
+| `BME680_SUPPORT={0,1}` (boolean)  | (note: will automatically enable I2C_SUPPORT) |
 | `BME680_I2C_ADDRESS={0x00...0xFF}` | Default is 0x00 (auto) |
 | `BME680_BSEC_CONFIG={BME680_BSEC_CONFIG_GENERIC_18V_3S_4D, BME680_BSEC_CONFIG_GENERIC_18V_3S_28D, BME680_BSEC_CONFIG_GENERIC_18V_300S_4D, BME680_BSEC_CONFIG_GENERIC_18V_300S_28D, BME680_BSEC_CONFIG_GENERIC_33V_3S_4D, BME680_BSEC_CONFIG_GENERIC_33V_3S_28D, BME680_BSEC_CONFIG_GENERIC_33V_300S_4D, BME680_BSEC_CONFIG_GENERIC_33V_300S_28D}` | Default is `BME680_BSEC_CONFIG_GENERIC_33V_3S_4D` |
 | `BME680_STATE_SAVE_INTERVAL` | How frequently (in milliseconds) should state be stored in non-volatile memory. A common value would be every 6h or 360 * 60 * 1000 milliseconds. By default, this is disabled.
-
-Note: Will automatically enable I2C. 
 
 ---
 

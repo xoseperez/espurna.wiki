@@ -40,7 +40,7 @@ src_build_flags = -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [SI7021 environmental sensor](#si7021-environmental-sensor) | `SI7021_SUPPORT` | 
 | [MAX6675 analog temperature sensor](#max6675-analog-temperature-sensor) | `MAX6675_SUPPORT` |
 | [HDC1080 environmental sensor](#hdc1080-enironmental-sensor) | `HDC1080_SUPPORT` |
-| [TMP3X analog temperature sensor)(#tmp3x-analog-temperature-sensor) | `TMP3X_SUPPORT` |
+| [TMP3X analog temperature sensor](#tmp3x-analog-temperature-sensor) | `TMP3X_SUPPORT` |
 | **Air Quality Sensors** | | 
 | [MHZ19 CO2 sensor](#mhz19-co2-sensor) | `MHZ19_SUPPORT` | 
 | [T6613 CO2 sensor](#t6613-co2-sensor) | `T6613_SUPPORT` | 

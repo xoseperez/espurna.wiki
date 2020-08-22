@@ -103,7 +103,7 @@ e.g., instead of `minute` it becomes `utc_minute`
 |Token|Description|
 |---|---|
 |relay|Gets a value and a relay number from the stack and changes that relay to the given status, status can be 0, 1 or 2 (toggle)|
-relay_reset|Similar to relay, but re-schedules any timers attached to the relay (Flood, ON / OFF delays, Pulse etc.)|
+|relay_reset|Similar to relay, but re-schedules any timers attached to the relay (Flood, ON / OFF delays, Pulse etc.)|
 
 #### Lights
 
@@ -116,7 +116,8 @@ relay_reset|Similar to relay, but re-schedules any timers attached to the relay 
 #### Debugging
 |Token|Description|
 |---|---|
-|debug|Dumps the current stack to the serial debug|
+|showstack|Shows current stack contents in the global debug log|
+|dbgmsg|Prints the specified string to the global debug log|
 
 ### Variables
 
@@ -146,7 +147,7 @@ All variables changes trigger the rule execution after the delay time. So every 
 Imagine you have a device with a relay controlling a heater and a temperature sensor. You can implement a simple thermostat with hysteresis using the input variables of the sensor (`$temperature0`) and the relay (`$relay0`):
 
 ```
-$temperature0 18 24 cmp3 1 + 1 $relay0 0 3 index 0 relay
+$temperature0 18 24 cmp3 1 + [ 1 $relay0 0 ] index 0 relay
 ```
 Let's split the expression in parts:
 
@@ -154,8 +155,8 @@ Let's split the expression in parts:
 |---|---|---|
 |$temperature0 18 24 cmp3|Compares the temperature to the 18-24 range, it will output -1 if temperature is below 18, +1 if it is above 24 and 0 in the middle|-1 to 1|
 |1 +|We need to shift the cmp3 result to use the index operator|0 to 2|
-|1 $relay0 0 3 index|We define an index of 3 different values (that's the `3` in the expression) that will be 1, the current status of the relay (0 or 1) and 0, the sub-expression will return one of them depending on the value in the stack|0 or 1|
-|0 relay|It will set the relay number 0 to the status in the stack|(empty)|
+|[ 1 $relay0 0 ] index|We define an index of 3 different values (number of items between `[` and `]`) that will be: 1, the current status of the relay (0 or 1) and 0. The sub-expression will return one of them depending on the value in the stack preceding the `[`|0 or 1|
+|0 relay|It will set the relay number 0 status according to the value on the stack|(empty)|
 
 This expression will ensure the relay in ON if the temperature is below 18C and OFF if it's above 24C. If the reported temperature is in between 18 and 24 the relay status will not change.
 
@@ -176,7 +177,7 @@ Again, let's analyze it step by step
 |$motion and|We do an AND with the motion value, so we will now have a 1 if it's nighttime AND there is motion|0 or 1|
 |0 relay|We use the result value to turn on or off the relay #0|(empty)|
 
-Since our device will only have a relay, this rule will be executed every minute (triggered by the NTP module) and when there is a new value in the motion topic. Alternatively, if you disable the "stickyness" of the variables, the expression will fail except when the `$motion` is defined which will only happen after we receive a message to the motion topic. 
+Since our device will only have a relay, this rule will be executed every minute (triggered by the NTP module) and when there is a new value in the motion topic. Alternatively, if you disable the "stickiness" of the variables, the expression will fail except when the `$motion` is defined which will only happen after we receive a message to the motion topic. 
 
 Keep in mind that if the result changed the relay status, the relay change will trigger the rule execution again! Try to avoid loops in the rules like, for instance: `1 $relay0 - 0 relay`. This simple expression will turn the relay ON and OFF and ON again and OFF again forever!!
 
@@ -185,19 +186,34 @@ Keep in mind that if the result changed the relay status, the relay change will 
 The schedule is different to the previous examples since it will only perform an action at a given time, not every time there is a time or status update like the RPN Rules module. But we can easily emulate this behaviour by using `$tick1m` variable that is set every minute:
 
 ```
-$tick1m minute 0 ne end $tick1m hour 8 ne end 1 0 relay
+$tick1m dup minute 0 ne end hour 8 ne end null &tick1m = 1 0 relay 
 ```
-The $tick1m variable contains the timestamp. The `end` operator takes and argument from the stack and ends the execution if the argument resolves to true. Hence:
+The $tick1m variable contains the timestamp, while the 2nd expression using `&tick1m` resets it to null, removing it from variables list after the expression is done. The `end` operator takes and argument from the stack and ends the execution if the argument resolves to true. Hence:
 
 |sub-expression|description|output|
 |---|---|---|
-|$tick1m minute 0 ne end|Will end the execution if the current minute is not 0|(empty)|
-|$tick1m hour 8 ne end|Will end the execution if the current hour is not 8|(empty)|
+|$tick1m dup|Check if $tick1m is set and duplicate it's value on the stack|
+|minute 0 ne end|Will end the execution if the current minute is not 0|(empty)|
+|hour 8 ne end|Will end the execution if the current hour is not 8|(empty)|
+|null &tick1m =|Set tick1m variable's value to null, after which the variable will be disallowed to be used by the $tick1m expression|
 |1 0 relay|Turn relay 0 to ON, this will only happen at 8:00!|
 
-There is a small glitch here. If you turn the relay OFF while it's still 8:00 the rule will run and turn it ON again. But if it's not 8:00 the rule will not change the relay status.
-
 It is also possible to schedule execution to happen every hour by checking for `$tick1h` variable.
+
+### Emulate periodic tasks
+
+RPN allows to start a periodic or one-shot timers (aka RPN runners), that will trigger rule execution when expired.
+
+For example, execute the right part of the expression after timer is done:
+```
+5000u every_ms 2 0 relay
+```
+Execute the right part of the expression when variable is set to true, but wait 5 seconds first and then set variable to null:
+```
+$test end 5000u once_ms null &test = "topic" "message" mqtt_send
+```
+
+Note that `5000u every_ms` defined in multiple will create a single timer.
 
 ### Light color following power consumption
 
@@ -206,7 +222,7 @@ Some devices, like the Smartlife Mini Smart Socket, have an LED light (sometime 
 ```
 black $power0 0 1000 0 255 map 0 channel update
 ```
-This expression maps a power value between 0 and 1000W to a number between 0 and 255 and then it feeds it to channel 0 (usually red). Previously it sets all channels to 0 (`black`) and at the end forces the light driver to `update` the color. Nice.
+This expression maps a power value between 0 and 1000W to a number between 0 and 255 and then it feeds it to channel 0 (usually red). Initially, it sets all channels to 0 (`black`) and at the end forces the light driver to `update` the color. Nice.
 
 ### Individually synchronize relays
 
@@ -236,3 +252,4 @@ The module exposes different terminal commands to test and evaluate expressions 
 * **RPN.OPS** will output the list of available operators and the number of required arguments for each of them
 * **RPN.TEST "&lt;expression&gt;"** will execute the expression and output the stack at the end, useful to do partial tests of sub-expressions
 * **RPN.VARS** will output the current defined variables and their values
+* **RPN.RUNNERS** will show the currently running timers

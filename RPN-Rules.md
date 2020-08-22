@@ -64,7 +64,7 @@ As I already mentioned, operands (numbers) are pushed into a stack and later ope
 |:-:|---|:-:|
 |4|pushes '4' into the stack|4|
 |2|pushes '2' into the stack|4<br/>2|
-|-|pops 2 values from the stack<br />performs the substraction<br/>and pushes the result to the stack|2|
+|-|pops 2 values from the stack<br />performs the subtraction<br/>and pushes the result to the stack|2|
 |5|pushes '5' into the stack|2<br/>5|
 |*|pops 2 values from the stack<br />performs the multiplication<br/>and pushes the result to the stack|10|
 |1|pushes '1' into the stack|10<br/>1|
@@ -85,7 +85,7 @@ See [RPNLib README](https://github.com/mcspr/rpnlib#operators) for the full list
 
 #### Time / Date
 
-|Token|Description|Notes|
+|Operator|Description|Notes|
 |---|---|---|
 |now|Pushes the current epoch time into the stack|**Warning:** Core 2.3.0 this returns the time in local time zone offset, >= 2.3.0 this returns UTC timestamp|
 |utc|Pushes the current epoch time into the stack|**Warning:** Core >= 2.3.0 this is an alias for `now`|
@@ -100,24 +100,33 @@ e.g., instead of `minute` it becomes `utc_minute`
 
 #### Relays
 
-|Token|Description|
+|Operator|Description|
 |---|---|
 |relay|Gets a value and a relay number from the stack and changes that relay to the given status, status can be 0, 1 or 2 (toggle)|
 |relay_reset|Similar to relay, but re-schedules any timers attached to the relay (Flood, ON / OFF delays, Pulse etc.)|
 
 #### Lights
 
-|Token|Description|
+|Operator|Description|
 |---|---|
 |black|Turns off all channels (only lights)|
 |update|Updates channels|
 |channel|Gets a value and a channel number from the stack and changes that chanel to the given value (from 0 to 255). Does not update the light, you must call "update" at the end.|
 
 #### Debugging
-|Token|Description|
+|Operator|Description|
 |---|---|
 |showstack|Shows current stack contents in the global debug log|
 |dbgmsg|Prints the specified string to the global debug log|
+
+### Execution control
+
+|Operator|Description|
+|---|---|
+|end|Ends rule execution when top stack value resolves to boolean false <br>**WARNING!** Before 1.15.0, operator used to end rule execution when stack value resolved to boolean true|
+|ifn|Will choose between 1st (top) and 2nd stack elements, depending if 3rd stack element resolves to true (choose 2nd) or false (choose 1st)|
+
+Note that ifn, unlike generic programming language's if, does not allow different 'branches' and rpnlib does not allow operator references (yet) to be stored on the stack. Any token encountered while parsing the expression and matching with the operator name will immediately call the associated function.
 
 ### Variables
 

@@ -186,15 +186,15 @@ Keep in mind that if the result changed the relay status, the relay change will 
 The schedule is different to the previous examples since it will only perform an action at a given time, not every time there is a time or status update like the RPN Rules module. But we can easily emulate this behaviour by using `$tick1m` variable that is set every minute:
 
 ```
-$tick1m dup minute 0 ne end hour 8 ne end null &tick1m = 1 0 relay 
+$tick1m dup minute 0 eq end hour 8 eq end null &tick1m = 1 0 relay 
 ```
-The $tick1m variable contains the timestamp, while the 2nd expression using `&tick1m` resets it to null, removing it from variables list after the expression is done. The `end` operator takes and argument from the stack and ends the execution if the argument resolves to true. Hence:
+The $tick1m variable contains the timestamp, while the 2nd expression using `&tick1m` resets it to null, removing it from variables list after the expression is done. The `end` operator takes and argument from the stack and ends the execution if the argument resolves to false. Hence:
 
 |sub-expression|description|output|
 |---|---|---|
 |$tick1m dup|Check if $tick1m is set and duplicate it's value on the stack|
-|minute 0 ne end|Will end the execution if the current minute is not 0|(empty)|
-|hour 8 ne end|Will end the execution if the current hour is not 8|(empty)|
+|minute 0 eq end|Will end the execution if the current minute is not 0|(empty)|
+|hour 8 eq end|Will end the execution if the current hour is not 8|(empty)|
 |null &tick1m =|Set tick1m variable's value to null, after which the variable will be disallowed to be used by the $tick1m expression|
 |1 0 relay|Turn relay 0 to ON, this will only happen at 8:00!|
 
@@ -208,9 +208,9 @@ For example, execute the right part of the expression after timer is done:
 ```
 5000u every_ms 2 0 relay
 ```
-Execute the right part of the expression when variable is set to true, but wait 5 seconds first and then set variable to null:
+Execute the right part of the expression when variable is set to true, but wait 5 seconds first and then set variable to false:
 ```
-$test end 5000u once_ms null &test = "topic" "message" mqtt_send
+$test end 5000u once_ms false &test = "topic" "message" mqtt_send
 ```
 
 Note that `5000u every_ms` defined in multiple rules will create a single timer.

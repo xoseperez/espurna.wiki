@@ -213,7 +213,7 @@ Execute the right part of the expression when variable is set to true, but wait 
 $test end 5000u once_ms null &test = "topic" "message" mqtt_send
 ```
 
-Note that `5000u every_ms` defined in multiple will create a single timer.
+Note that `5000u every_ms` defined in multiple rules will create a single timer.
 
 ### Light color following power consumption
 

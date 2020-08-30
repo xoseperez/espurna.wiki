@@ -133,6 +133,16 @@ Cache configuration:
 |rfbMatchWindow|Do not process codes in rfb_match that at are older than this value (ms, default 2000)|
 |rfbStaleDelay|How long to wait until removing code from the cache (ms, default 10000)|
 
+Protocol argument depends on the `RFB_PROVIDER` flag. For the stock RFBridge, there is only a single protocol (`0u`, 2nd argument of the rfb_match). For example, to update `$movement` value each time we see code `"123456"`:
+```
+1u 0u "123456" rfb_match millis &movement =
+```
+
+Or, to toggle the relay when the code is received twice:
+```
+2u 0u "567891" rfb_match 2 0 relay
+```
+
 #### Debugging
 |Operator|Description|
 |---|---|

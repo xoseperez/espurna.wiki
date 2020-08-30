@@ -1,6 +1,6 @@
 # Configuration
 
-ESPurna allows configuring some of it's features at runtime, without the need to compile .bin yourself. Following article explains the steps required to configure the device when flashed with precompiled image from the Releases section.
+ESPurna allows configuring some of its features at runtime, without the need to compile .bin yourself. Following article explains the steps required to configure the device when flashed with precompiled image from the Releases section.
 
 ## First boot
 

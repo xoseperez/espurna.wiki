@@ -113,6 +113,26 @@ e.g., instead of `minute` it becomes `utc_minute`
 |update|Updates channels|
 |channel|Gets a value and a channel number from the stack and changes that chanel to the given value (from 0 to 255). Does not update the light, you must call "update" at the end.|
 
+#### RFBridge
+
+Every received code is preserved in the internal cache (see `RFB.CODES` terminal output)
+
+|Operator|Description|
+|---|---|
+|rfb_match| |Gets code string, protocol number (unsigned) and number of times code had been seen recently (unsigned), continues execution when condition matches and removes the code from the cache|
+|rfb_sequence|Gets code + protocol twice. Checks if specified pairs happen in sequence and continues execution, removing both codes from cache|
+|rfb_match_wait|Similar to `rfb_match`, but waiting for at least `TIME` (ms) via the one-shot runner|
+|rfb_info|Gets code string and protocol number, pushes code's latest timestamp and counter on the stack|
+|rfb_pop|Gets code string and protocol number, removes the specified protocol + code from the internal cache|
+
+Cache configuration:
+
+|Key|Description|
+|---|---|
+|rfbRepeatWindow|How long to wait until resetting code counter back to 1 (ms, default 2000)|
+|rfbMatchWindow|Do not process codes in rfb_match that at are older than this value (ms, default 2000)|
+|rfbStaleDelay|How long to wait until removing code from the cache (ms, default 10000)|
+
 #### Debugging
 |Operator|Description|
 |---|---|

@@ -148,6 +148,7 @@ Or, to toggle the relay when the code is received twice:
 |---|---|
 |showstack|Shows current stack contents in the global debug log|
 |dbgmsg|Prints the specified string to the global debug log|
+|millis|Pushes number of milliseconds passed since the boot (unsigned, value overflows at ~50 days)|
 
 #### Execution control
 

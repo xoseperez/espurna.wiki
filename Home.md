@@ -62,7 +62,7 @@ Since November 2018, Max Prokhorov (@mcspr) is also actively working as a collab
     * Enable/disable pulse mode
     * Change LED notification mode
     * Remote reset the board
-    * Fully configurable in webUI (broker, user, password, QoS, keep alive time, retain flag, client ID)
+    * Fully configurable in WebUI (broker, user, password, QoS, keep alive time, retain flag, client ID)
 * **Scheduler** to automatically turn on, off or toggle any relay at a given time and day, also change light intensity for dimmers
 * **Alexa** integration using the [FauxmoESP Library](https://bitbucket.org/xoseperez/fauxmoesp)
 * [**Google Assistant**](http://tinkerman.cat/using-google-assistant-control-your-esp8266-devices/) integration using IFTTT and Webhooks (Google Home, Allo)
@@ -73,6 +73,7 @@ Since November 2018, Max Prokhorov (@mcspr) is also actively working as a collab
     * Supports MQTT auto-discover feature (switches, lights and sensors)
     * Integration via MQTT Discover or copy-pasting configuration code
 * [**InfluxDB**](https://www.influxdata.com/) integration via HTTP API
+* [**Prometheus**](https://prometheus.io/) metrics integration via HTTP API
 * [**Thingspeak**](https://thingspeak.com/) integration via HTTP API (HTTPS available for custom builds)
 * **Sonoff RF Bridge** support
     * Multiple virtual switches (tested with up to 16)
@@ -144,6 +145,11 @@ Since November 2018, Max Prokhorov (@mcspr) is also actively working as a collab
     * Works great behind a secured reverse proxy
 * **RPC API** (enable/disable from web interface)
     * Remote reset the board
+* **RPN Rules on-device automation**
+    * Relays on/off/toggle
+    * Lights control
+    * Publish / subscribe to MQTT
+    * RF receiver integration
 * **Over-The-Air** (OTA) updates even for 1Mb boards
     * Manually from PlatformIO or Arduino IDE
     * Automatic updates through the [NoFUSS Library](https://bitbucket.org/xoseperez/nofuss)
@@ -156,7 +162,7 @@ Since November 2018, Max Prokhorov (@mcspr) is also actively working as a collab
     * Shows debug info and allows to run terminal commands
 * **NTP** for time synchronization
     * Supports worldwide time zones
-    * Compatible with DST (EU and USA)
+    * Compatible with DST (based on POSIX TZ variable support)
 * **Unstable system check**
     * Detects unstable system (crashes on boot continuously) and defaults to a stable system
     * Only WiFi AP, OTA and Telnet available if system is flagged as unstable

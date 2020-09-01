@@ -40,6 +40,7 @@
 * [Domoticz](Domoticz)
 * [Home Assistant](HomeAssistant)
 * [InfluxDB](InfluxDB)
+* [Prometheus](Prometheus) metrics 
 * [Thingspeak](Thingspeak)
 * [Alexa](Alexa)
 * Google Home

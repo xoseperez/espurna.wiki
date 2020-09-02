@@ -7,9 +7,9 @@
 
 ## Introduction
 
-* Operating Voltage: AC 100~250V
-* Rated Current: 10A
-* USB Output 5V/6A
+* Operating Voltage: AC 100~240V 50/60Hz
+* Rated Current: 10A (2400W)
+* USB Output 5V/6A (2.4A max per port)
 
 ## Flashing
 

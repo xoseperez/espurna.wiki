@@ -4,10 +4,8 @@
 
 |Property|Value|
 |---|---|
-|Manufacturer|[Zhilde](http://www.zhilde.com)|
-|Product page|[Manufacturer page](http://www.zhilde.com/product/60705150109-805652505/EU_WiFi_Surge_Protector_Extension_Socket_4_Outlets_works_with_Amazon_Echo_Smart_Power_Strip.html)|
-|Wiki page||
 |Build flag|`ZHILDE_EU44_W`|
+|Build env|`zhilde-eu44-w`|
 
 ## Introduction
 

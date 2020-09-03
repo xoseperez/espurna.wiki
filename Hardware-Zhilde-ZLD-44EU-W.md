@@ -34,8 +34,8 @@ Note that once the espurna firmware is onboard, updates and changes can be done 
 
 The switches are mapped as follows:
 * Switch 1 - socket closest to the power cord
-* Switch 2 - 
-* Switch 3 - 
+* Switch 2 - second socket
+* Switch 3 - ?
 * Switch 4 - socket closest to the USB connectors
 * Switch 5 - powers/unpowers the USB power supply
 

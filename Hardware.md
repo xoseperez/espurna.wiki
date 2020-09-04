@@ -102,6 +102,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [Gosund WS1](Hardware-Gosund-WS1) | `GOSUND_WS1` | Power plug |
 | [Gosund WP3](Hardware-Gosund-WP3) | `GOSUND_WP3` | Power plug |
 | [Zhilde ZLD-44EU-W](Hardware-Zhilde-ZLD-44EU-W) | `ZHILDE_EU44_W` | 4 AC Outlets + 4 USB power supply ports |
+| [Zhilde ZLD-64EU-W](Hardware-Zhilde-ZLD-64EU-W) | `ZHILDE_EU64_W` | 6 AC Outlets + 4 USB power supply ports |
 | [LINGAN SWA1](Hardware-LINGAN-SWA1) | `LINGAN_SWA1` | Power plug |
 | [TONBUX/MXQ SP04](Hardware-LINGAN-SWA1) | `LINGAN_SWA1` | Power plug |
 | [NEO COOLCAM NAS WR01W](Hardware-NEO-COOLCAM-NAS-WR01W) | `NEO_COOLCAM_NAS_WR01W ` | Power plug |

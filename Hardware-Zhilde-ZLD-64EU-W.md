@@ -1,4 +1,4 @@
-![Zhilde ZLD-64EU-W](images/devices/zhilde-zld-64eu-w.jpg)
+![Zhilde ZLD-64EU-W](images/devices/zhilde-zld-64eu-w.png)
 
 |Property|Value|
 |---|---|

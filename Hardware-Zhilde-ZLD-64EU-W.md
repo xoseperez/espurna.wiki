@@ -2,8 +2,8 @@
 
 |Property|Value|
 |---|---|
-|Build flag|`ZHILDE_ZLD_64EU_W`|
-|Build env|`zhilde-zld-64eu-w`|
+|Build flag|`ZHILDE_64EU_W`|
+|Build env|`zhilde-64eu-w`|
 
 ## Introduction
 

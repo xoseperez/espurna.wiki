@@ -4,13 +4,17 @@ Many thanks to [**@wildwiz**](https://github.com/wildwiz) for documenting and de
 
 |Property|Value|
 |---|---|
-|Build flags|`ITEAD_SONOFF_RFBRIDGE, RFB_DIRECT=1`|
+|Build flags|`ITEAD_SONOFF_RFBRIDGE, RFB_PROVIDER=RFB_PROVIDER_RCSWITCH`|
 
 This upgrade provides for the recognition of a wider set of remote control codes than those natively handled by the EFM8BB1 auxiliary microcontroller inside the sonoff bridge. The EFM8BB1 microcontroller is entirely bypassed, allowing the ESP8266 to take care of decoding and decoding the RC pulses in a more flexible way.
 
 # Software
 
-This upgrade requires ESPurna to be compiled using the setting `RFB_DIRECT=1` (available since 1.12.6), so that the firmware is aware that we have to encode/decode the signals in software rather than talk to the EFM8BB1 microcontroller. 
+> **Notice:** With ESPurna versions ≥1.15.0, required flag is `RFB_PROVIDER=RFB_PROVIDER_RCSWITCH`
+
+> **Notice:** With ESPurna versions <1.15.0, required flag is `RFB_DIRECT=1`
+
+This upgrade requires ESPurna to be compiled using the setting `RFB_PROVIDER=RFB_PROVIDER_RCSWITCH`, so that the firmware is aware that we have to encode/decode the signals in software rather than talk to the EFM8BB1 microcontroller. 
 
 The specific firmware, is available as **_espurna-`x.x.x`-itead-sonoff-rfbridge-`direct`.bin_** under https://github.com/xoseperez/espurna/releases. This firmware will work ONLY if the hardware changes below has been applied. An unmodified Sonoff board will receive nothing from the remote.
 

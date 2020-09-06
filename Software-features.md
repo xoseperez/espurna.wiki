@@ -261,5 +261,9 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 You can set the build flags as environment variables, e.g.:
 
 ```
-export PLATFORMIO_BUILD_FLAGS='-DTHINGSPEAK_SUPPORT=0'
+env PLATFORMIO_SRC_BUILD_FLAGS='-DTHINGSPEAK_SUPPORT=0' pio run -e ...
+```
+Or, persist them for the current shell session (applies to every `pio run` call, without the `env`):
+```
+export PLATFORMIO_SRC_BUILD_FLAGS='...'
 ```

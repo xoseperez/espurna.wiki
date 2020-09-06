@@ -77,7 +77,7 @@ You will have to install manually the libraries that are not available from the 
 |**mDNSResolver** by Myles Eftos|[GIT](https://github.com/madpilot/mDNSResolver)|[ZIP](https://github.com/madpilot/mDNSResolver/archive/master.zip)|Required if MDNS_CLIENT_SUPPORT is 1|
 |**my92xx** by Xose Pérez|[GIT](https://github.com/xoseperez/my92xx)|[ZIP](https://github.com/xoseperez/my92xx/archive/master.zip)|Required if LIGHT_PROVIDER_MY92XX|
 |**NoFUSS** by Xose Pérez|[GIT](https://bitbucket.org/xoseperez/nofuss)|[ZIP](https://bitbucket.org/xoseperez/nofuss/get/master.zip)|Required if NOFUSS_SUPPORT is 1|
-|**RCSwitch** by @1technophile (forked https://github.com/sui77/rc-switch)|[GIT](https://github.com/1technophile/rc-switch)|[ZIP](https://github.com/xoseperez/RemoteSwitch-arduino-library/archive/master.zip)|Required if RF_SUPPORT is 1|
+|**RCSwitch** by @1technophile (forked https://github.com/sui77/rc-switch)|[GIT](https://github.com/1technophile/rc-switch)|[ZIP](https://github.com/xoseperez/RemoteSwitch-arduino-library/archive/master.zip)|Required if RFB_SUPPORT is 1 and RFB_PROVIDER is set to RFB_PROVIDER_RCSWITCH|
 |**PZEM004T** by @olehs|[GIT](https://github.com/olehs/PZEM004T)|[ZIP](https://github.com/olehs/PZEM004T/archive/master.zip)|Required if PZEM004T_SUPPORT is 1|
 
 When using Core 2.3.0, these additional libraries are required:

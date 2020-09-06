@@ -51,7 +51,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | NetBIOS | `NETBIOS_SUPPORT` | [NetBIOS](https://en.wikipedia.org/wiki/NetBIOS) (default: `0` - off) |
 | Nofuss | `NOFUSS_SUPPORT` | |
 | NTP | `NTP_SUPPORT` | |
-| RF | `RF_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
+| RF | `RFB_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
 | Scheduler | `SCHEDULER_SUPPORT` | |
 | SPIFFS | `SPIFFS_SUPPORT` |(**Note: not implemented!**)|
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |
@@ -179,12 +179,13 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-| RFB_DIRECT | `RFB_DIRECT` | [Direct mode of RFBRIDGE](https://github.com/xoseperez/espurna/wiki/RFBRIDGE#rf--rfbridge-direct) , using RCSwitch library (default: `0` - off) |
+| RFB_PROVIDER | `RFB_PROVIDER=RFB_PROVIDER_RCSWITCH` | ["Direct" variant of the RFBRIDGE](https://github.com/xoseperez/espurna/wiki/RFBRIDGE#rf--rfbridge-direct), using RCSwitch library (default) |
+| RFB_PROVIDER | `RFB_PROVIDER=RFB_PROVIDER_EFM8BB1` | [To be used with the Itead Sonoff RFBridge hardware](https://github.com/xoseperez/espurna/wiki/RFBRIDGE) |
 | 433Mhz RF Transmitter GPIO | `RFB_TX_PIN` | GPIO where RF transmitter is connected (default: `GPIO_NONE`, unset) |
 |  | `RFB_RX_PIN` | GPIO where RF receiver is connected (default: `GPIO_NONE`, unset) |
-|| `RF_RECEIVE_DELAY` |(default: `500` ms)|
-|| `RF_SEND_DELAY` |(default: `500`ms)|
-|| `RF_SEND_TIMES` |(default: `4` for Itead-Sonoff-RFBridge, `1` for `RFB_DIRECT` mode)|
+|| `RFB_RECEIVE_DELAY` |(default: `500` ms)|
+|| `RFB_SEND_DELAY` |(default: `500`ms)|
+|| `RFB_SEND_REPEATS` |(default: `1`)|
 
 ## Scheduler 
 

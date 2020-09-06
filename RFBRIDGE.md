@@ -65,14 +65,16 @@ mySwitch.send(2175276, 24);
 
 Equivalent message for the `rfout` would be:
 ```
-mosquitto_pub -t "rfbridge-direct/rfout/set" -m "C0040000180021312C"
+mosquitto_pub -t "rfbridge-direct/rfout/set" -m "C00400001821312C"
 ```
 
 - `C0`: The initial byte (always the same)
 - `04`: Protocol 4.
 - `0000`: 2 timing bytes (16 bit int?) - I wanted the timing to be defined by the protocol, not overridden.
 - `18`: Bit length (24 in decimal)
-- `21312C`: The code to send (2175276 in decimal). This code is limited to 4 bytes. (Notice that we omit the leading zeroes)
+- `21312C`: The code to send (2175276 in decimal), exactly 3 bytes.
+
+Notice that we omit the leading zeroes. This might not always be the case and depends on the value of 'Bit length'. For example, in case of `Bit lenght` equal to `19`, we would need 4 bytes. Similarly, for `11` we would need only 2.
 
 ## Home Assistant
 

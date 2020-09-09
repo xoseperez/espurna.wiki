@@ -4,8 +4,8 @@
 
 |Property|Value|
 |---|---|
-|Build flag|`ZHILDE_EU44_W`|
-|Build env|`zhilde-eu44-w`|
+|Build flag|`ZHILDE_44EU_W`|
+|Build env|`zhilde-44eu-w`|
 
 ## Introduction
 

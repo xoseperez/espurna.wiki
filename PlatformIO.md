@@ -2,6 +2,8 @@
 
 ## Installing PlatformIO
 
+> **NOTICE:** Python 3.6 is the minimum supported version.
+
 You can check the [getting started](http://platformio.org/get-started) page in the PlatformIO site to know how to setup the environment for your platform. There are also some videos on YouTube about it. 
 
 ## Installing dependencies & building the firmware

@@ -1,5 +1,7 @@
 # RPN Rules
 
+> **Notice:** For the full RPNlib documentation, see https://github.com/mcspr/rpnlib#expressions
+
 The "RPN Rules" module is an advanced feature that let's you define pretty flexible custom rules to execute actions (mostly changing relay and light statuses) based on different inputs. Rules are defined as a series of commands using [Reverse Polish Notation](https://en.wikipedia.org/wiki/Reverse_Polish_notation), also called "postfix" notation, where operators come after the operands.
 
 This might look somewhat complicated but it actually has major benefits over the usual "infix" notation:
@@ -72,6 +74,8 @@ As I already mentioned, operands (numbers) are pushed into a stack and later ope
 
 ### Operators
 
+> **Notice:** For the full list of operators, see https://github.com/mcspr/rpnlib#operators
+
 Of course you need to know the vocabulary, i.e. the available operators. There are different types of operators:
 
 * Mathematical (+, -, *, ...)
@@ -80,8 +84,6 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 * Logical (and, or, ...)
 * Time management (now, hour, minute,...)
 * ESPurna related (relay, channel)
-
-See [RPNLib README](https://github.com/mcspr/rpnlib#operators) for the full list.
 
 #### Time / Date
 

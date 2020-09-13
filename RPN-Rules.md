@@ -89,7 +89,7 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 
 |Stack|Operator|Description|Notes|
 |---|---|---|---|
-|-|now|Pushes the current epoch time into the stack|Pushes UTC timestamp to the stack|
+|-|now|Pushes the current epoch time into the stack|Will stop execution when NTP is not synced|
 |timestamp|hour|Gets an unix epoch timestamp from the stack and pushes the hour||
 |timestamp|minute|Gets an unix epoch timestamp from the stack and pushes the minute||
 |timestamp|dow|Gets an unix epoch timestamp from the stack and pushes the day of week|Sunday is 1, Monday is 2, etc.|

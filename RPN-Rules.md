@@ -182,6 +182,12 @@ Variables are stored in the module context so they can be used from your express
 
 By default they are persistent (meaning that once defined they are available for any rule execution in the future) but they do not persist across reboots. This behavior is called "sticky variables" and can be changed from the UI. Non sticky variables get deleted after the next rule execution. This can be useful to avoid dead locks when used with other features like relay pulses.
 
+It is possible to create or overwrite the existing variable by changing '$' to '&' before the variable's name and using a special operator `=`. For example:
+```
+11 &variable = 
+```
+If 'variable' exists, it's value will be replaced with '11'. If 'variable' does not exist, it will be automatically created and assigned the value.
+
 ### MQTT variables
 
 MQTT variables are a special type of variable that gets its content from MQTT topics. You can define an MQTT and a variable name and every time the topic receives a message the variables will get updated and the rules will be executed. Remember than variable names in the RPN expressions begin with the $ sign.

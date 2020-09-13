@@ -83,9 +83,9 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 * Comparison (eq, gt, cmp, ...)
 * Logical (and, or, ...)
 * Time management (now, hour, minute,...)
-* ESPurna related (relay, channel)
+* ESPurna related (relay, channel, oneshot_ms, every_ms,...)
 
-#### Time / Date
+#### Wall clock time and date
 
 |Operator|Description|Notes|
 |---|---|---|
@@ -99,6 +99,20 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 
 > **Notice**: Depending on Arduino Core version, semantics of `now` and `utc` change. With older Core versions, `now` returns local timestamp and `utc` returns UTC. With newer Core versions, underlying time library changes made it so `now` and `utc` now return the same timestamp. To reference UTC time instead of the one in local timezone, please append `utc_` prefix to any of the conversion functions.
 e.g., instead of `minute` it becomes `utc_minute`
+
+#### Timers
+
+|Operator|Description|
+|---|---|
+|oneshot_ms|Gets milliseconds value from the stack and starts an 'One Shot' timer with that value|
+|every_ms|Same as 'oneshot_ms', but restarts the timer automatically|
+
+Both require that the operator is reached at least once for the timer to start; we don't parse the expression before hand to figure out the timers, operator itself starts the timer. Until the timer is expired, operator will stop the current rule execution. After the timer is expired, rule will be allowed to continue.
+
+If timer was specified as 'oneshot_ms', to restart the timer it would need to be called again and the timer will be removed after the last RPN rule.  
+For 'every_ms', timer is restarted automatically.
+
+Both operators are intended to be used with rpnRule#, `rpn.test` won't not be able to trigger things based off of the timer expiration. 
 
 #### Relays
 
@@ -252,7 +266,7 @@ For example, execute the right part of the expression after timer is done:
 ```
 Execute the right part of the expression when variable is set to true, but wait 5 seconds first and then set variable to false:
 ```
-$test end 5000u once_ms false &test = "topic" "message" mqtt_send
+$test end 5000u oneshot_ms false &test = "topic" "message" mqtt_send
 ```
 
 Note that `5000u every_ms` defined in multiple rules will create a single timer.

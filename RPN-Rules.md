@@ -188,13 +188,17 @@ It is possible to create or overwrite the existing variable by changing '$' to '
 ```
 If 'variable' exists, it's value will be replaced with '11'. If 'variable' does not exist, it will be automatically created and assigned the value.
 
+When using '$variable' syntax, expression will not continue if 'variable' does not exist.
+
 ### MQTT variables
 
-MQTT variables are a special type of variable that gets its content from MQTT topics. You can define an MQTT and a variable name and every time the topic receives a message the variables will get updated and the rules will be executed. Remember than variable names in the RPN expressions begin with the $ sign.
+MQTT variables are a special type of variable that gets its content from MQTT topics. You can define an MQTT and a variable name and every time the topic receives a message the variables will get updated and the rules will be executed.
+
+At this time, the only type available for MQTT variables is floating point.
 
 ### Rule execution
 
-Rules get executed X milliseconds after the last variable update. The execution delay is 100ms by default but it can be changed from the web UI. This allows for a buffer time so all variables coming from sensors get updated before rules are executed. 
+Rules get executed X milliseconds after the last execution trigger. The execution delay is 100ms by default but it can be changed from the web UI. This allows for a buffer time so all variables coming from sensors get updated before rules are executed. 
 
 All variables changes trigger the rule execution after the delay time. So every time a relay is toggled, every time a sensor reports values or every time one of the MQTT topic gets updated the rules will be executed.
 

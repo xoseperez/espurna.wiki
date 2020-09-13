@@ -87,21 +87,21 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 
 #### Wall clock time and date
 
-|Operator|Description|Notes|
-|---|---|---|
-|now|Pushes the current epoch time into the stack|Pushes UTC timestamp to the stack|
-|hour|Gets a timestamp from the stack and pushes the hour||
-|minute|Gets a timestamp from the stack and pushes the minute||
-|dow|Gets a timestamp from the stack and pushes the day of week|Sunday is 1, Monday is 2, etc.|
-|day|Gets a timestamp from the stack and pushes the day of month ||
-|month|Gets a timestamp from the stack and pushes the month|January is 1, February is 2, etc.|
+|Stack|Operator|Description|Notes|
+|---|---|---|---|
+|-|now|Pushes the current epoch time into the stack|Pushes UTC timestamp to the stack|
+|timestamp|hour|Gets an unix epoch timestamp from the stack and pushes the hour||
+|timestamp|minute|Gets an unix epoch timestamp from the stack and pushes the minute||
+|timestamp|dow|Gets an unix epoch timestamp from the stack and pushes the day of week|Sunday is 1, Monday is 2, etc.|
+|timestamp|day|Gets an unix epoch timestamp from the stack and pushes the day of month ||
+|timestamp|month|Gets an unix epoch timestamp from the stack and pushes the month|January is 1, February is 2, etc.|
 
 #### Timers
 
-|Operator|Description|
-|---|---|
-|oneshot_ms|Gets milliseconds value from the stack and starts an 'One Shot' timer with that value|
-|every_ms|Same as 'oneshot_ms', but restarts the timer automatically|
+|Stack|Operator|Description|
+|---|---|---|
+|milliseconds|oneshot_ms|Gets milliseconds value from the stack and starts an 'One Shot' timer with that value|
+|milliseconds|every_ms|Same as 'oneshot_ms', but restarts the timer automatically|
 
 Both require that the operator is reached at least once for the timer to start; we don't parse the expression before hand to figure out the timers, operator itself starts the timer. Until the timer is expired, operator will stop the current rule execution. After the timer is expired, rule will be allowed to continue.
 
@@ -112,30 +112,30 @@ Both operators are intended to be used with rpnRule#, `rpn.test` won't be able t
 
 #### Relays
 
-|Operator|Description|
-|---|---|
-|relay|Gets a value and a relay number from the stack and changes that relay to the given status, status can be 0, 1 or 2 (toggle)|
-|relay_reset|Similar to relay, but re-schedules any timers attached to the relay (Flood, ON / OFF delays, Pulse etc.)|
+|Stack|Operator|Description|
+|---|---|---|
+|relayID status|relay|Gets a value and a relay number from the stack and changes that relay to the given status, status can be 0, 1 or 2 (toggle)|
+|relayID status|relay_reset|Similar to relay, but re-schedules any timers attached to the relay (Flood, ON / OFF delays, Pulse etc.)|
 
 #### Lights
 
-|Operator|Description|
-|---|---|
-|black|Turns off all channels (only lights)|
-|update|Updates channels|
-|channel|Gets a value and a channel number from the stack and changes that chanel to the given value (from 0 to 255). Does not update the light, you must call "update" at the end.|
+|Stack|Operator|Description|
+|---|---|---|
+||black|Turns off all channels (only lights)|
+||update|Updates channels|
+|channelID value|channel|Gets a value and a channel number from the stack and changes that chanel to the given value (from 0 to 255). Does not update the light, you must call "update" at the end.|
 
 #### RFBridge
 
 Every received code is preserved in the internal cache (see `RFB.CODES` terminal output)
 
-|Operator|Description|
-|---|---|
-|rfb_match| |Gets code string, protocol number (unsigned) and number of times code had been seen recently (unsigned), continues execution when condition matches and removes the code from the cache|
-|rfb_sequence|Gets code + protocol twice. Checks if specified pairs happen in sequence and continues execution, removing both codes from cache|
-|rfb_match_wait|Similar to `rfb_match`, but waiting for at least `TIME` (ms) via the one-shot runner|
-|rfb_info|Gets code string and protocol number, pushes code's latest timestamp and counter on the stack|
-|rfb_pop|Gets code string and protocol number, removes the specified protocol + code from the internal cache|
+|Stack|Operator|Description|
+|---|---|---|
+|code protocol count|rfb_match| |Gets code string, protocol number (unsigned) and number of times code had been seen recently (unsigned), continues execution when condition matches and removes the code from the cache|
+|code protocol code protocol|rfb_sequence|Gets code + protocol twice. Checks if specified pairs happen in sequence and continues execution, removing both codes from cache|
+|time code protocol count|rfb_match_wait|Similar to `rfb_match`, but waiting for at least 'time' (in ms) via the one-shot runner|
+|code protocol|rfb_info|Gets code string and protocol number, pushes code's latest timestamp and counter on the stack|
+|code protocol|rfb_pop|Gets code string and protocol number, removes the specified protocol + code from the internal cache|
 
 Cache configuration:
 
@@ -156,20 +156,20 @@ Or, to toggle the relay when the code is received twice:
 ```
 
 #### Debugging
-|Operator|Description|
-|---|---|
-|showstack|Shows current stack contents in the global debug log|
-|dbgmsg|Prints the specified string to the global debug log|
-|millis|Pushes number of milliseconds passed since the boot (unsigned, value overflows at ~50 days)|
+|Stack|Operator|Description|
+|---|---|---|
+||showstack|Shows current stack contents in the global debug log|
+|string|dbgmsg|Prints the specified string to the global debug log|
+||millis|Pushes number of milliseconds passed since the boot (unsigned, value overflows at ~50 days)|
 
 #### Execution control
 
-|Operator|Description|
-|---|---|
-|end|Ends rule execution when top stack value resolves to boolean false <br>**WARNING!** Before 1.15.0, operator used to end rule execution when stack value resolved to boolean true|
-|ifn|Will choose between 1st (top) and 2nd stack elements, depending if 3rd stack element resolves to true (choose 2nd) or false (choose 1st)|
+|Stack|Operator|Description|
+|---|---|---|
+||end|Ends rule execution when top stack value resolves to boolean false <br>**WARNING!** Before 1.15.0, operator used to end rule execution when stack value resolved to boolean true|
+|condition for_true for_false|ifn|Will choose between 1st (top) and 2nd stack elements, depending if 3rd stack element resolves to true (choose 2nd) or false (choose 1st)|
 
-Note that ifn, unlike generic programming language's if, does not allow different 'branches' and rpnlib does not allow operator references (yet) to be stored on the stack. Any token encountered while parsing the expression and matching with the operator name will immediately call the associated function.
+Note that ifn, unlike generic programming language's if, does not allow different 'branches' [and RPNlib does not allow operator references (yet)](https://github.com/mcspr/rpnlib/issues/1) to be stored on the stack. Any token encountered while parsing the expression and matching with the operator name will immediately call the associated function.
 
 ### Variables
 

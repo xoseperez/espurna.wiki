@@ -131,11 +131,11 @@ Every received code is preserved in the internal cache (see `RFB.CODES` terminal
 
 |Stack|Operator|Description|
 |---|---|---|
-|code protocol count|rfb_match| |Gets code string, protocol number (unsigned) and number of times code had been seen recently (unsigned), continues execution when condition matches and removes the code from the cache|
-|code protocol code protocol|rfb_sequence|Gets code + protocol twice. Checks if specified pairs happen in sequence and continues execution, removing both codes from cache|
-|time code protocol count|rfb_match_wait|Similar to `rfb_match`, but waiting for at least 'time' (in ms) via the one-shot runner|
-|code protocol|rfb_info|Gets code string and protocol number, pushes code's latest timestamp and counter on the stack|
-|code protocol|rfb_pop|Gets code string and protocol number, removes the specified protocol + code from the internal cache|
+|count protocol code|rfb_match| |Gets code string, protocol number (unsigned) and number of times code had been seen recently (unsigned), continues execution when condition matches and removes the code from the cache|
+|protocol code protocol code|rfb_sequence|Gets code + protocol twice. Checks if specified pairs happen in sequence and continues execution, removing both codes from cache|
+|time count protocol code|rfb_match_wait|Similar to `rfb_match`, but waiting for at least 'time' (in ms) via the one-shot runner|
+|protocol code|rfb_info|Gets code string and protocol number, pushes code's latest timestamp and counter on the stack|
+|protocol code|rfb_pop|Gets code string and protocol number, removes the specified protocol + code from the internal cache|
 
 Cache configuration:
 

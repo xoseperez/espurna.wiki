@@ -89,16 +89,12 @@ Of course you need to know the vocabulary, i.e. the available operators. There a
 
 |Operator|Description|Notes|
 |---|---|---|
-|now|Pushes the current epoch time into the stack|**Warning:** Core 2.3.0 this returns the time in local time zone offset, >= 2.3.0 this returns UTC timestamp|
-|utc|Pushes the current epoch time into the stack|**Warning:** Core >= 2.3.0 this is an alias for `now`|
-|hour|Gets a timestamp from the stack and returns the hour||
-|minute|Gets a timestamp from the stack and returns the minute||
-|dow|Gets a timestamp from the stack and returns the day of week|Sunday is 1, Monday is 2, etc.|
-|day|Gets a timestamp from the stack and returns the day of month ||
-|month|Gets a timestamp from the stack and returns the month|January is 1, February is 2, etc.|
-
-> **Notice**: Depending on Arduino Core version, semantics of `now` and `utc` change. With older Core versions, `now` returns local timestamp and `utc` returns UTC. With newer Core versions, underlying time library changes made it so `now` and `utc` now return the same timestamp. To reference UTC time instead of the one in local timezone, please append `utc_` prefix to any of the conversion functions.
-e.g., instead of `minute` it becomes `utc_minute`
+|now|Pushes the current epoch time into the stack|Pushes UTC timestamp to the stack|
+|hour|Gets a timestamp from the stack and pushes the hour||
+|minute|Gets a timestamp from the stack and pushes the minute||
+|dow|Gets a timestamp from the stack and pushes the day of week|Sunday is 1, Monday is 2, etc.|
+|day|Gets a timestamp from the stack and pushes the day of month ||
+|month|Gets a timestamp from the stack and pushes the month|January is 1, February is 2, etc.|
 
 #### Timers
 
@@ -112,7 +108,7 @@ Both require that the operator is reached at least once for the timer to start; 
 If timer was specified as 'oneshot_ms', to restart the timer it would need to be called again and the timer will be removed after the last RPN rule.  
 For 'every_ms', timer is restarted automatically.
 
-Both operators are intended to be used with rpnRule#, `rpn.test` won't not be able to trigger things based off of the timer expiration. 
+Both operators are intended to be used with rpnRule#, `rpn.test` won't be able to trigger things based off of the timer expiration. 
 
 #### Relays
 

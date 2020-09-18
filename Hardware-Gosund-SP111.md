@@ -1,11 +1,11 @@
-# Gosund WP3
+# Gosund SP111 - Europe only (16A Power socket)
 
 ![Mini Smart WiFi Plug](https://cdn.shopify.com/s/files/1/0032/3197/3445/files/DON_480x480.jpg?v=1566986031)
 
 |Property|Value|
 |---|---|
 |Manufacturer|Gosund|
-|Product page|[https://www.gosund.store/products/mini-smart-wifi-plug](https://www.gosund.store/products/mini-smart-wifi-plug)|
+|Product page|[https://www.gosund.store/products/wi-fi-smart-plug-sp111-only-for-europe](https://www.gosund.store/products/wi-fi-smart-plug-sp111-only-for-europe)|
 |Build flag|`GOSUND_WP3`|
 
 ## Introduction

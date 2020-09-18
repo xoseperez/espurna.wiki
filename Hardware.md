@@ -196,6 +196,9 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | Board | Build flag | Description |
 | --- | --- | --- |
 | Gosund/Homecube SP1 | |
+| [Gosund SP111](Hardware-Gosund-SP111) | `GOSUND_SP111` | Power plug |
+| [Gosund P1](Hardware-Gosund-P1) | `GOSUND_P1` | Power strip|
+
 
 ## Community boards
 

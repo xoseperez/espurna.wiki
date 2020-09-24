@@ -1,6 +1,7 @@
 # Gosund SP111 - Europe only (16A Power socket)
 
-![Mini Smart WiFi Plug](https://cdn.shopify.com/s/files/1/0032/3197/3445/files/DON_480x480.jpg?v=1566986031)
+
+![Gosund SP111](images/devices/gosund-sp111.jpg)
 
 |Property|Value|
 |---|---|

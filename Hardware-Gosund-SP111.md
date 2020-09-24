@@ -24,11 +24,15 @@ Internally, the module also supports GPIO5, TX, RX, AD, RST, and also GPIO0 and 
 |15|Relay (positive logic)|
 
 ## Flashing
+### OTA TUYA
+This device can be flashed using the Tuya Convert as explained [here](https://github.com/xoseperez/espurna/wiki/OTA-TUYA).
 
-UART TBA
-
+### OTA Tasmota 
 Updates from Tasmota firmware can be performed as well, however you must enable a special option in the Tasmota 'console' to have the Tasmota firmware accept the Espurna software.  From the Tasmota web UI, select 'console', and enter the command:
-
 `SetOption78 1`
-
 This will prevent some sanity checks that Tasmota performs on uploaded firmware images and will cause the Espurna image to be accepted.
+
+### UART 
+TBA
+
+

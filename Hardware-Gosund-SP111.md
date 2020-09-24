@@ -1,7 +1,6 @@
 # Gosund SP111 - Europe only (16A Power socket)
 
-
-![Gosund SP111](images/devices/gosund-sp111.jpg)
+![Gosund SP111](https://github.com/xoseperez/espurna/wiki/images/devices/gosund-sp111.jpg)
 
 |Property|Value|
 |---|---|

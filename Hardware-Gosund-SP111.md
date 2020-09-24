@@ -6,7 +6,7 @@
 |---|---|
 |Manufacturer|Gosund|
 |Product page|[https://www.gosund.store/products/wi-fi-smart-plug-sp111-only-for-europe](https://www.gosund.store/products/wi-fi-smart-plug-sp111-only-for-europe)|
-|Build flag|`GOSUND_WP3`|
+|Build flag|`GOSUND_SP111` - working progress|
 
 ## Introduction
 

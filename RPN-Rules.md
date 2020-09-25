@@ -158,7 +158,7 @@ Or, to toggle the relay when the code is received twice:
 #### System
 |Stack|Operator|Description|
 |---|---|---|
-|mode seconds|sleep|Turns of the WiFi and enters deep sleep for the specified time ([GPIO16 needs to be connected to the RST](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html?highlight=deepSleep#esp-specific-apis)|
+|mode seconds|sleep|Turns of the WiFi and enters deep sleep for the specified time ([GPIO16 needs to be connected to the RST](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html?highlight=deepSleep#esp-specific-apis)). Mode is either: 0 (RF_DEFAULT), 1 (RF_CAL), 2 (RF_NO_CAL) or 3 (RF_DISABLED).|
 ||reset|Reboots the device|
 ||yield|Switches out into the system context, stopping rule execution until the re-entry|
 |ms|delay|Switches out into the system context for the specified time (unsigned milliseconds)|
@@ -170,7 +170,7 @@ Or, to toggle the relay when the code is received twice:
 |Stack|Operator|Description|
 |---|---|---|
 ||stations|Pushes number of connected stations when in softAP mode. When not in softAP mode, stops execution of the rule|
-||disconnect| Disconnects from the currently connection AP. Does not stop execution when not connected.|
+||disconnect|Disconnects from the active AP and restarts the connection loop. Does not stop execution when not connected.|
 ||rssi|Pushes signal strength of Wi-Fi network as a signed integer (in dBm, [ref. esp8266/Arduino documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/station-class.html#rssi))|
 
 #### Debugging

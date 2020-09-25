@@ -155,6 +155,24 @@ Or, to toggle the relay when the code is received twice:
 2u 0u "567891" rfb_match 2 0 relay
 ```
 
+#### System
+|Stack|Operator|Description|
+|---|---|---|
+|mode seconds|sleep|Turns of the WiFi and enters deep sleep for the specified time ([GPIO16 needs to be connected to the RST](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html?highlight=deepSleep#esp-specific-apis)|
+||reset|Reboots the device|
+||yield|Switches out into the system context, stopping rule execution until the re-entry|
+|ms|delay|Switches out into the system context for the specified time (unsigned milliseconds)|
+|block|mem_read|Reads nth (see `rtcmem.dump` output) 32 bit block from the RAM.|
+|value block|mem_write|Writes the value as 32 bit unsigned integer into the target block.|
+||mem?|Pushes current rtcmem status as boolean value. RTC memory gets erased in case of manually using RST pin and after either Hardware or Software WDT reset| 
+
+#### WiFi
+|Stack|Operator|Description|
+|---|---|---|
+||stations|Pushes number of connected stations when in softAP mode. When not in softAP mode, stops execution of the rule|
+||disconnect| Disconnects from the currently connection AP. Does not stop execution when not connected.|
+||rssi|Pushes signal strength of Wi-Fi network as a signed integer (in dBm, [ref. esp8266/Arduino documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/station-class.html#rssi))|
+
 #### Debugging
 |Stack|Operator|Description|
 |---|---|---|

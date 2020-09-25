@@ -158,13 +158,16 @@ Or, to toggle the relay when the code is received twice:
 #### System
 |Stack|Operator|Description|
 |---|---|---|
-|mode seconds|sleep|Turns of the WiFi and enters deep sleep for the specified time ([GPIO16 needs to be connected to the RST](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html?highlight=deepSleep#esp-specific-apis)). Mode is either: 0 (RF_DEFAULT), 1 (RF_CAL), 2 (RF_NO_CAL) or 3 (RF_DISABLED).|
+|mode seconds|sleep|Turns of the WiFi <sup>1</sup> and enters deep sleep for the specified time ([GPIO16 needs to be connected to the RST](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html?highlight=deepSleep#esp-specific-apis)). Mode is either: 0 (RF_DEFAULT), 1 (RF_CAL), 2 (RF_NO_CAL) or 3 (RF_DISABLED).<sup>2</sup>|
 ||reset|Reboots the device|
 ||yield|Switches out into the system context, stopping rule execution until the re-entry|
 |ms|delay|Switches out into the system context for the specified time (unsigned milliseconds)|
 |block|mem_read|Reads nth (see `rtcmem.dump` output) 32 bit block from the RAM.|
 |value block|mem_write|Writes the value as 32 bit unsigned integer into the target block.|
-||mem?|Pushes current rtcmem status as boolean value. RTC memory gets erased in case of manually using RST pin and after either Hardware or Software WDT reset| 
+||mem?|Pushes current rtcmem status as boolean value. RTC memory gets erased in case of manually using RST pin and after either Hardware or Software WDT reset|
+
+<sub>1</sub> See https://github.com/esp8266/Arduino/tree/master/libraries/esp8266/examples/LowPowerDemo#low-power-demo for more information about the WiFi operation.  
+<sub>2</sub> JustWifi boot sequence will interfere with the RF_DISABLED by always enabling the WiFi connection.  
 
 #### WiFi
 |Stack|Operator|Description|

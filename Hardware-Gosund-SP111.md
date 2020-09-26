@@ -24,6 +24,10 @@ Internally, the module also supports GPIO5, TX, RX, AD, RST, and also GPIO0 and 
 |15|Relay (positive logic)|
 
 ## Flashing
+Once open (just one screw on the bottom part, on the earth connector), just flash it using an USB to UART adapter:
+<img src="https://github.com/alextircovnicu/images/blob/master/espurna_wiki/sp111_pcb.png?raw=true" width="600" height="600">
+
+
 ### OTA TUYA
 This device can be flashed using the Tuya Convert as explained [here](https://github.com/xoseperez/espurna/wiki/OTA-TUYA).
 
@@ -32,7 +36,5 @@ Updates from Tasmota firmware can be performed as well, however you must enable 
 `SetOption78 1`
 This will prevent some sanity checks that Tasmota performs on uploaded firmware images and will cause the Espurna image to be accepted.
 
-### UART 
-TBA
 
 

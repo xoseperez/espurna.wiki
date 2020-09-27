@@ -247,7 +247,7 @@ Here is the list of supported hardware. For more information please refer to the
 |**Smartlife (NETVIP) Mini Smart Socket**|**Teckin SP20**|**Digoo NX SP202**|
 |![Vanzavanzu Smart WiFi Plug Mini](images/devices/vanzavanzu-smart-wifi-plug-mini.jpg)|||
 |**Vanzavanzu Smart WiFi Plug Mini**|||
-
+|![Gosund SP111](images/devices/gosund-sp111.jpg)|||
 ### Embedded switches
 
 ||||

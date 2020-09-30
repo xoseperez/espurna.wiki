@@ -12,7 +12,7 @@ src_build_flags = -DDHT_SUPPORT=1 -DDHT_PIN=14
 ...
 ```
 
-> When setting GPIO assignments, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient.
+> When setting GPIO assignments, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient. Although, most sensor implementations provide sanity checks so this does not happen.
 
 # Sensors
 
@@ -78,7 +78,7 @@ This will enable generic digital input sensor (switch or a pushbutton). Up to 8 
 | Option | Note | 
 | --- | --- | 
 | `DIGITAL_SUPPORT={1,0}` (boolean) | |
-|  `DIGITALx_PIN={0...15}` | GPIO to use (default: `2`) |
+| `DIGITALx_PIN={0...15}` | GPIO to use (default: `5` for the DIGITAL1, `GPIO_NONE` for DIGITAL2..8) |
 | `DIGITALx_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` (default) <br> - `INPUT` |
 | `DIGITALx_DEFAULT_STATE` | Default state on boot (default: `1` / on / high) | 
 
@@ -252,7 +252,7 @@ Up to 8 inputs are supported. Replace x in these options with 1-8 to configure m
 
 | Option | Note | 
 | --- | --- |
-| `EVENTSx_PIN={0...15}` | GPIO to monitor for pulses (default: `2`) |
+| `EVENTSx_PIN={0...15}` | GPIO to monitor for pulses (default: `5` for the EVENTS1, `GPIO_NONE` for EVENTS2..8) |
 | `EVENTSx_PIN_MODE` | Initial GPIO status. One of: <br> - `INPUT_PULLUP` <br> - `INPUT` (default) |
 | `EVENTSx_INTERRUPT_MODE` | On which signal transition to react. One of: <br> - `RISING` (default) <br> - `FALLING` <br> - `CHANGE` |
 | `EVENTSx_DEBOUNCE` | The minimum time in milliseconds between events (default `50`)  |

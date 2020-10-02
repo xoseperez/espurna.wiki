@@ -279,6 +279,18 @@ Going a bit deep in the code, the MQTT module provides an API other modules can 
 
 * `mqttRegister` expects a function with a specific signature that will be called whenever an MQTT event happens. These events can be connection, disconnection and message arriving.
 
+## Payload size
+
+The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 512. If you intend to use JSON payload, increase value to 1024. For example:
+
+```
+// MQTT_MAX_PACKET_SIZE : Maximum packet size
+#ifndef MQTT_MAX_PACKET_SIZE
+#define MQTT_MAX_PACKET_SIZE 512
+#endif
+```
+The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you can specify it in "code/espurna/config/arduino.h" instead of modifying library source code.
+
 ## SSL support
 
 MQTT over SSL is available for Arduino Core version 2.4.0+. But TLS encryption requires a lot of memory so it's not available in the default binaries. You will have to build your own binary with SSL support and the following recommended configuration to reduce memory footprint:

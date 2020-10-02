@@ -54,6 +54,11 @@ In case the library is missing from the Library Manager, you would need to manua
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
 * Fork of Xose Pérez's [JustWifi](https://bitbucket.org/mcspr/justwifi.git)
 
+Button management and settings storage inspired by:
+
+* Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git)
+* The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis)
+
 #### Optional libraries, depending on specific ...\_SUPPORT flags ####
 
 * Joël Gähwiler's [Arduino MQTT](https://github.com/256dpi/arduino-mqtt) <sup> [[1]](#footnote1)</sup>
@@ -70,22 +75,7 @@ In case the library is missing from the Library Manager, you would need to manua
 * Maxim Prokhorov's fork of Xose Pérez's [RPNLib](https://github.com/mcspr/rpnlib) <sup> [[5]](#footnote5)</sup>
 * [@1technophile](https://github.com/1technophile) fork of Suat Özgür's [RCSwitch](https://github.com/1technophile/rc-switch) <sup> [[6]](#footnote6)</sup>
 
-Button management and settings storage inspired by:
-
-* Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git)
-* The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis)
-
 You will have to install manually the libraries that are not available from the Library Manager. The Arduino IDE lets you install a library from a ZIP file, so we will download all the required libraries from their repositories in a ZIP file and install them. You can look for them manually but I have gathered the URLs to those ZIP files here for convenience:
-
-> **Note**: The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 512. If you intend to use JSON payload, increase value to 1024. For example:
-
-```
-// MQTT_MAX_PACKET_SIZE : Maximum packet size
-#ifndef MQTT_MAX_PACKET_SIZE
-#define MQTT_MAX_PACKET_SIZE 512
-#endif
-```
-> **Note**: The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you can specify it in "code/espurna/config/arduino.h" instead of modifying library source code.
 
 #### Manual installation ####
 
@@ -168,3 +158,12 @@ There will be 4 additional flash sizes available:
 Now you are ready to build the project clicking on the 'tick' button. Take a close look at the output window in the IDE for errors (in red). Common errors here could be missing libraries (go back to the installing dependencies section above) or the "Unsupported hardware" error, meaning you have not defined the target device (go back to the configuring hardware section).
 
 Finally, if there were no errors, connect your device (check the [Hardware](Hardware) document for instruction on how to connect your device to flash it), choose the port your programmer is listening to, and flash it clicking on the 'upload' button.
+
+---
+
+<a name="footnote1"><sup>1</sup></a> See [MQTT configuration](MQTT).  
+<a name="footnote2"><sup>2</sup></a> See [I2C configuration](I2C).  
+<a name="footnote3"><sup>3</sup></a> See [Sensors configuration](Sensors).  
+<a name="footnote4"><sup>4</sup></a> See [Lights configuration](Lights).  
+<a name="footnote5"><sup>5</sup></a> See [RPN Rules configuration](RPN-Rules).  
+<a name="footnote6"><sup>6</sup></a> See [RFBridge configuration](RFBRIDGE). 

@@ -36,7 +36,7 @@ The ESPurna project relies on several 3rd party and custom libraries. These libr
 
 ### Libraries ###
 
-**Note: when updating the project to a newer version, come back here and update the libraries before reporting an issue in the issue tracker.**
+> **Note that when updating the project to a newer version, come back here and update the libraries before reporting an issue in the issue tracker.**
 
 Click on the "Manage Libraries" menu under "Sketch > Include Library". You will be presented a form with a search box on top. The first thing it will do is to connect to the Arduino servers to download the latest list of available libraries. Then you will have to search and install them. Please note that some libraries are optional and depend on the functionalities you want to include.
 

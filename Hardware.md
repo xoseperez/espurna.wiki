@@ -129,6 +129,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [Smartlife Mini Smart Socket]() | `SMARTLIFE_MINI_SMART_SOCKET` | Power plug w/ power metering |
 | [TFlag NX SMX00]() | `TFLAG_NX_SMX00` | Power plug w/ power metering |
 | [Vanzavanzu Smart WiFi Plug]() | `VANZAVANZU_SMART_WIFI_PLUG_MINI` | Power plug w/ power metering |
+| [YT-E002 Smart Wifi Double Plug](Hardware-YT-E002) | `YT-E002` | Double Power plug |
 
 ## Development Boards
 

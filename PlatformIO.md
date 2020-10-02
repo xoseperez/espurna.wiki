@@ -18,8 +18,8 @@ Core libraries:
 * Marvin Roger's [AsyncMqttClient](https://github.com/marvinroger/async-mqtt-client) <sup> [[1]](#footnote1)</sup>
 * Hristo Gochkov's [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
 * Hristo Gochkov's [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer)
-* Xose Pérez's [JustWifi](https://bitbucket.org/xoseperez/justwifi.git)
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
+* Fork of Xose Pérez's [JustWifi](https://bitbucket.org/mcspr/justwifi.git)
 
 Optional libraries, depending on specific ...\_SUPPORT flags:
 

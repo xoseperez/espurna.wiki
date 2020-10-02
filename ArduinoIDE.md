@@ -34,20 +34,48 @@ The ESPurna project relies on several 3rd party and custom libraries. These libr
 
 ![Arduino IDE - Library options](images/arduino/arduino-libraries.jpg)
 
-### Installing libraries from the Library Manager ###
+### External dependencies ###
+
+**Note: when updating the project to a newer version, come back here and update the libraries before reporting an issue in the issue tracker.**
 
 Click on the "Manage Libraries" menu under "Sketch > Include Library". You will be presented a form with a search box on top. The first thing it will do is to connect to the Arduino servers to download the latest list of available libraries. Then you will have to search and install them. Please note that some libraries are optional and depend on the functionalities you want to include.
 
-This is the list, in **bold** the text you have to search for:
+![Arduino IDE - Library options](images/arduino/arduino-library-manager.jpg)
 
-|Library|Repository|Notes|
-|-|-|-|
-|**ArduinoJson** by Benoit Blanchon|[GIT](https://github.com/bblanchon/ArduinoJson)|ESPurna is not yet compatible with ArduinoJson 6.X.X, use 5.13.5 instead|
-|**Brzo I2C** by Pascal Kurtansky|[GIT](https://github.com/pasko-zh/brzo_i2c)|Required when I2C_USE_BRZO is 1|
-|**IRRemoteESP8266** by Sebastien Warin et al.|[GIT](https://github.com/markszabo/IRremoteESP8266)|Required when IR_SUPPORT is 1|
-|**OneWire** by Paul Stoffregen (et al.)|[GIT](https://github.com/PaulStoffregen/OneWire)|Required when DALLAS_SUPPORT is 1|
-|**PubSubClient** by Nick O'Leary|[GIT](https://github.com/knolleary/pubsubclient)|Required when MQTT_LIBRARY is MQTT_LIBRARY_PUBSUBCLIENT <sub>see a note below</sub>|
-|**Arduino-MQTT** by Joël Gähwiler|[GIT](https://github.com/256dpi/arduino-mqtt)|Required when MQTT_LIBRARY is MQTT_LIBRARY_ARDUINOMQTT <sub>see a note below</sub>|
+For the most up-to-date list, please see [`code/platformio.ini`](https://github.com/xoseperez/espurna/blob/dev/code/platformio.ini) lib_deps = ... in the `[common]` section.  
+In case the library is missing from the Library Manager, you would need to manually install it, see the list below.
+
+Core libraries:
+
+* Benoit Blanchon's [ArduinoJson](https://github.com/bblanchon/ArduinoJson) (**Notice!** Only version 5.13.5 is supported)
+* Marvin Roger's [AsyncMqttClient](https://github.com/marvinroger/async-mqtt-client) <sup> [[1]](#footnote1)</sup>
+* Hristo Gochkov's [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
+* Hristo Gochkov's [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer)
+* Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
+* Fork of Xose Pérez's [JustWifi](https://bitbucket.org/mcspr/justwifi.git)
+
+Optional libraries, depending on specific ...\_SUPPORT flags:
+
+* Joël Gähwiler's [Arduino MQTT](https://github.com/256dpi/arduino-mqtt) <sup> [[1]](#footnote1)</sup>
+* Nick O'Leary's [PubSubClient](https://github.com/knolleary/pubsubclient) <sup> [[1]](#footnote1)</sup>
+* Pascal Kurtansky's [Brzo I2C](https://github.com/pasko-zh/brzo_i2c) <sup> [[2]](#footnote2)</sup>
+* Xose Pérez's [FauxmoESP](https://bitbucket.org/xoseperez/fauxmoesp.git)
+* Xose Pérez's [HLW8012](https://bitbucket.org/xoseperez/hlw8012.git) <sup> [[3]](#footnote3)</sup>
+* Xose Pérez's [my92xx](https://github.com/xoseperez/my92xx) <sup> [[4]](#footnote4)</sup>
+* Xose Pérez's [NoFUSS](https://bitbucket.org/xoseperez/nofuss.git)
+* Mark Szabo (et al.) [IrRemoteES8266](https://github.com/markszabo/IRremoteESP8266)
+* Paul Stoffregen (et al.) [OneWire](https://github.com/PaulStoffregen/OneWire)
+* Mariusz Kacki's [PMS](https://github.com/fu-hsi/PMS) <sup> [[4]](#footnote1)</sup>
+* Randy Simons' [RemoteSwitch](https://github.com/jccprj/RemoteSwitch-arduino-library)
+* Maxim Prokhorov's fork of Xose Pérez's [RPNLib](https://github.com/mcspr/rpnlib) <sup> [[5]](#footnote5)</sup>
+* [@1technophile](https://github.com/1technophile) fork of Suat Özgür's [RCSwitch](https://github.com/1technophile/rc-switch) <sup> [[6]](#footnote6)</sup>
+
+Button management and settings storage inspired by:
+
+* Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git)
+* The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis)
+
+You will have to install manually the libraries that are not available from the Library Manager. The Arduino IDE lets you install a library from a ZIP file, so we will download all the required libraries from their repositories in a ZIP file and install them. You can look for them manually but I have gathered the URLs to those ZIP files here for convenience:
 
 > **Note**: The PubSubClient library requires a little modification in order to work with long MQTT message payloads (like when using Domoticz integration). You will need to edit the '**PubSubClient.h**' file (for me that file is under the '**C:\Users\xose\Documents\Arduino\libraries\arduino_281549\src\PubSubClient.h**' folder), line 26 and change the MQTT_MAX_PACKET_SIZE to at least 512. If you intend to use JSON payload, increase value to 1024. For example:
 
@@ -59,40 +87,44 @@ This is the list, in **bold** the text you have to search for:
 ```
 > **Note**: The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you can specify it in "code/espurna/config/arduino.h" instead of modifying library source code.
 
-![Arduino IDE - Library options](images/arduino/arduino-library-manager.jpg)
+#### Installing libraries manually ####
 
-### Installing libraries manually ###
-
-You will have to install manually the libraries that are not available from the Library Manager. The Arduino IDE lets you install a library from a ZIP file, so we will download all the required libraries from their repositories in a ZIP file and install them. You can look for them manually but I have gathered the URLs to those ZIP files here for convenience:
-|Library|Repository|ZIP|Notes|
-|-|-|-|-|
-|**AsyncMqttClient** by Marvin Roger|[GIT](https://github.com/marvinroger/async-mqtt-client)|[ZIP](https://github.com/marvinroger/async-mqtt-client/archive/master.zip)|Required if MQTT_LIBRARY is MQTT_LIBRARY_ASYNCMQTTCLIENT (default value)|
-|**DebounceEvent** by Xose Pérez|[GIT](https://github.com/xoseperez/debounceevent)|[ZIP](https://github.com/xoseperez/debounceevent/archive/master.zip)||
-|**EEPROM_Rotate** by Xose Pérez|[GIT](https://github.com/xoseperez/eeprom_rotate)|[ZIP](https://github.com/xoseperez/eeprom_rotate/archive/master.zip)||
-|**ESPAsyncTCP** by Hristo Gochkov|[GIT](https://github.com/me-no-dev/ESPAsyncTCP)|[ZIP](https://github.com/me-no-dev/ESPAsyncTCP/archive/master.zip)||
-|**ESPAsyncWebServer** by Hristo Gochkov|[GIT](https://github.com/me-no-dev/ESPAsyncWebServer)|[ZIP](https://github.com/me-no-dev/ESPAsyncWebServer/archive/master.zip)||
-|**FauxmoESP** by Xose Pérez|[GIT](https://bitbucket.org/xoseperez/fauxmoesp)|[ZIP](https://bitbucket.org/xoseperez/fauxmoesp/get/master.zip)|Required if ALEXA_SUPPORT is 1 (default value)|
-|**HLW8012** by Xose Pérez|[GIT](https://github.com/xoseperez/hlw8012)|[ZIP](https://github.com/xoseperez/hlw8012/archive/master.zip)|Required if HLW8012_SUPPORRT is 1|
-|**JustWifi** by Xose Pérez|[GIT](https://github.com/xoseperez/justwifi)|[ZIP](https://github.com/xoseperez/justwifi/archive/master.zip)||
-|**mDNSResolver** by Myles Eftos|[GIT](https://github.com/madpilot/mDNSResolver)|[ZIP](https://github.com/madpilot/mDNSResolver/archive/master.zip)|Required if MDNS_CLIENT_SUPPORT is 1|
-|**my92xx** by Xose Pérez|[GIT](https://github.com/xoseperez/my92xx)|[ZIP](https://github.com/xoseperez/my92xx/archive/master.zip)|Required if LIGHT_PROVIDER_MY92XX|
-|**NoFUSS** by Xose Pérez|[GIT](https://bitbucket.org/xoseperez/nofuss)|[ZIP](https://bitbucket.org/xoseperez/nofuss/get/master.zip)|Required if NOFUSS_SUPPORT is 1|
-|**RCSwitch** by @1technophile (forked https://github.com/sui77/rc-switch)|[GIT](https://github.com/1technophile/rc-switch)|[ZIP](https://github.com/xoseperez/RemoteSwitch-arduino-library/archive/master.zip)|Required if RFB_SUPPORT is 1 and RFB_PROVIDER is set to RFB_PROVIDER_RCSWITCH|
-|**PZEM004T** by @olehs|[GIT](https://github.com/olehs/PZEM004T)|[ZIP](https://github.com/olehs/PZEM004T/archive/master.zip)|Required if PZEM004T_SUPPORT is 1|
-
-When using Core 2.3.0, these additional libraries are required:
-|Library|Repository|ZIP|Notes|
-|-|-|-|-|
-|**NtpCLientLib** by Germán Martín (fork)|[GIT](https://github.com/xoseperez/NtpClient/tree/develop)|[ZIP](https://github.com/xoseperez/NtpClient/archive/develop.zip)|Development branch is required|
-|**Time** by Michael Maregolis and Paul Stoffregen (fork)|[GIT](https://github.com/xoseperez/Time)|[ZIP](https://github.com/xoseperez/Time/archive/master.zip)||
-
-Download the ZIP files from the links in the table above only for those libraries you actually need. If you are unsure start with the mandatory ones. Then use the menu under "Sketch > Include Library > Add .ZIP Library..." and load them one by one.
+Download the ZIP files from the links in the table below only for those libraries you actually need. If you are unsure start with the mandatory ones. Then use the menu under "Sketch > Include Library > Add .ZIP Library..." and load them one by one.
 
 ![Arduino IDE - Library options](images/arduino/arduino-libraries-zip.jpg)
 
 Depending on your level of GIT confidence you can check out the repositories for all of them into your library folder instead of installing them as ZIP files.
 
-**Note: when updating the project to a newer version, come back here and update the libraries before reporting an issue in the issue tracker.**
+|Library|Source code|Supported version .zip|
+|---|---|---|
+| Core libraries | | |
+| ArduinoJson | https://github.com/bblanchon/ArduinoJson | https://github.com/bblanchon/ArduinoJson/archive/v5.13.5.zip|
+| AsyncMqttClient | https://github.com/marvinroger/async-mqtt-client | https://github.com/marvinroger/async-mqtt-client/archive/v0.8.1.zip|
+| ESPAsyncTCP | https://github.com/me-no-dev/ESPAsyncTCP | https://github.com/me-no-dev/ESPAsyncTCP/archive/7e9ed22.zip|
+| ESPAsyncWebServer | https://github.com/me-no-dev/ESPAsyncWebServer | https://github.com/me-no-dev/ESPAsyncWebServer/archive/b0c6144.zip|
+| EEPROM_Rotate | https://github.com/xoseperez/eeprom_rotate | https://github.com/xoseperez/eeprom_rotate/archive/0.9.2.zip|
+| JustWifi | https://github.com/mcspr/justwifi | https://github.com/mcspr/justwifi/archive/2cb9e769.zip|
+| Optional | | |
+| arduino-mqtt | https://github.com/256dpi/arduino-mqtt | https://github.com/256dpi/arduino-mqtt/archive/196556b6.zip|
+| pubsubclient | https://github.com/knolleary/pubsubclient | https://github.com/knolleary/pubsubclient/archive/v2.8.zip|
+| Brzo I2C | https://github.com/pasko-zh/brzo_i2c | https://github.com/pasko-zh/brzo_i2c/archive/1.3.3.zip |
+| fauxmo ESP | https://bitbucket.org/xoseperez/fauxmoesp | https://bitbucket.org/xoseperez/fauxmoesp/get/3.1.1.zip|
+| HLW8012 | https://github.com/xoseperez/hlw8012 | https://github.com/xoseperez/hlw8012/archive/1.1.0.zip|
+| my92xx | https://github.com/xoseperez/my92xx | https://github.com/xoseperez/my92xx/archive/3.0.1.zip|
+| nofuss | https://bitbucket.org/xoseperez/nofuss | https://bitbucket.org/xoseperez/nofuss/get/0.3.0.zip|
+| PZEM004T | https://github.com/olehs/PZEM004T | https://github.com/olehs/PZEM004T/archive/2b1b5e74.zip|
+| OneWire | https://github.com/PaulStoffregen/OneWire | https://github.com/PaulStoffregen/OneWire/archive/2.3.5.zip|
+| NewPing | https://bitbucket.org/teckel12/arduino-new-ping | https://bitbucket.org/teckel12/arduino-new-ping/get/1.9.1.zip|
+| Adafruit SI1145 | https://github.com/adafruit/Adafruit_SI1145_Library | https://github.com/adafruit/Adafruit_SI1145_Library/archive/1.1.1.zip|
+| IRRemoteESP8266 | https://github.com/crankyoldgit/IRremoteESP8266 | https://github.com/crankyoldgit/IRremoteESP8266/archive/2.7.4.zip|
+| RCSwitch | https://github.com/1technophile/rc-switch | https://github.com/1technophile/rc-switch/archive/11402652.zip|
+| RFM69 | https://github.com/LowPowerLab/RFM69 | https://github.com/LowPowerLab/RFM69/archive/7008d57a.zip|
+| RPNLib | https://github.com/mcspr/rpnlib | https://github.com/mcspr/rpnlib/archive/0.24.1.zip|
+| SparkFun VEML6075 | https://github.com/sparkfun/SparkFun_VEML6075_Arduino_Library | https://github.com/sparkfun/SparkFun_VEML6075_Arduino_Library/archive/V_1.0.3.zip|
+| VL53L1X | https://github.com/pololu/vl53l1x-arduino | https://github.com/pololu/vl53l1x-arduino/archive/1.0.1.zip|
+| MAX6675 | https://github.com/mcleng/MAX6675-Library | https://github.com/mcleng/MAX6675-Library/archive/2.0.1.zip|
+| ESP8266 oled ssd1306 | https://github.com/ThingPulse/esp8266-oled-ssd1306 | https://github.com/ThingPulse/esp8266-oled-ssd1306/archive/3398c97.zip|
+| BSEC Arduino | https://github.com/BoschSensortec/BSEC-Arduino-library | https://github.com/BoschSensortec/BSEC-Arduino-library/archive/c5503e0.zip|
 
 ## Open ESPurna in the IDE ##
 

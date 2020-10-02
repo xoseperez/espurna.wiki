@@ -29,7 +29,8 @@ Modifications to the hardware.h
 
 Modifications to the platformio.ini
 
-`[env:yt-e002]board = ${common.board_1m}
+`[env:yt-e002]
+board = ${common.board_1m}
 build_flags = ${common.build_flags_1m0m} -DYT_E002`
 
 The plug is equipped with a real ESP8266 with external flash on a module soldered 90° angle to the mainboard. Pictures will follow.

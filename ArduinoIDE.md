@@ -6,7 +6,7 @@ All you have to do is decompress it (unzip it or unbzip it) where you want, open
 
 ## **Setting up the IDE** ##
 
-Minimum required version is 1.8.10
+> ** Minimum required version is 1.8.13 **
 
 ### Install the Arduino Core for ESP8266 ###
 
@@ -56,8 +56,8 @@ In case the library is missing from the Library Manager, you would need to manua
 
 Button management and settings storage inspired by:
 
-* Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git)
-* The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis)
+* Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git) (**Notice!** No need to install)
+* The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis) (**Notice!** No need to install)
 
 #### Optional libraries, depending on specific ...\_SUPPORT flags ####
 
@@ -138,7 +138,7 @@ First you will have to choose the right board and memory map. Here you have a li
 |Generic ESP8285 module|Sonoff 4CH, Sonoff 4CH Pro, Sonoff Touch, Sonoff B1, Sonoff T1, AI-Thinker Wifi Light|1M (no SPIFFS)*|DOUT|LWIP v2|
 |Generic ESP8266 module|All the rest|1M (no SPIFFS)*|DOUT|LWIPv2|
 
-* If you don't see the "1M (no SPIFFS)", you are using Core 2.3.0
+> If you don't see the "1M (no SPIFFS)", you are using Core 2.3.0
 Please install custom boards.local.txt and ld script if that's the case.
 
 When using custom boards.local.txt and ld scripts:

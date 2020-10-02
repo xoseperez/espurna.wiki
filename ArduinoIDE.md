@@ -34,7 +34,7 @@ The ESPurna project relies on several 3rd party and custom libraries. These libr
 
 ![Arduino IDE - Library options](images/arduino/arduino-libraries.jpg)
 
-### External dependencies ###
+### Libraries ###
 
 **Note: when updating the project to a newer version, come back here and update the libraries before reporting an issue in the issue tracker.**
 
@@ -45,7 +45,7 @@ Click on the "Manage Libraries" menu under "Sketch > Include Library". You will 
 For the most up-to-date list, please see [`code/platformio.ini`](https://github.com/xoseperez/espurna/blob/dev/code/platformio.ini) lib_deps = ... in the `[common]` section.  
 In case the library is missing from the Library Manager, you would need to manually install it, see the list below.
 
-Core libraries:
+#### Core libraries ####
 
 * Benoit Blanchon's [ArduinoJson](https://github.com/bblanchon/ArduinoJson) (**Notice!** Only version 5.13.5 is supported)
 * Marvin Roger's [AsyncMqttClient](https://github.com/marvinroger/async-mqtt-client) <sup> [[1]](#footnote1)</sup>
@@ -54,7 +54,7 @@ Core libraries:
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
 * Fork of Xose Pérez's [JustWifi](https://bitbucket.org/mcspr/justwifi.git)
 
-Optional libraries, depending on specific ...\_SUPPORT flags:
+#### Optional libraries, depending on specific ...\_SUPPORT flags ####
 
 * Joël Gähwiler's [Arduino MQTT](https://github.com/256dpi/arduino-mqtt) <sup> [[1]](#footnote1)</sup>
 * Nick O'Leary's [PubSubClient](https://github.com/knolleary/pubsubclient) <sup> [[1]](#footnote1)</sup>
@@ -87,7 +87,7 @@ You will have to install manually the libraries that are not available from the 
 ```
 > **Note**: The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you can specify it in "code/espurna/config/arduino.h" instead of modifying library source code.
 
-#### Installing libraries manually ####
+#### Manual installation ####
 
 Download the ZIP files from the links in the table below only for those libraries you actually need. If you are unsure start with the mandatory ones. Then use the menu under "Sketch > Include Library > Add .ZIP Library..." and load them one by one.
 
@@ -97,14 +97,14 @@ Depending on your level of GIT confidence you can check out the repositories for
 
 |Library|Source code|Supported version .zip|
 |---|---|---|
-| Core libraries | | |
+| **Core libraries** | | |
 | ArduinoJson | https://github.com/bblanchon/ArduinoJson | https://github.com/bblanchon/ArduinoJson/archive/v5.13.5.zip|
 | AsyncMqttClient | https://github.com/marvinroger/async-mqtt-client | https://github.com/marvinroger/async-mqtt-client/archive/v0.8.1.zip|
 | ESPAsyncTCP | https://github.com/me-no-dev/ESPAsyncTCP | https://github.com/me-no-dev/ESPAsyncTCP/archive/7e9ed22.zip|
 | ESPAsyncWebServer | https://github.com/me-no-dev/ESPAsyncWebServer | https://github.com/me-no-dev/ESPAsyncWebServer/archive/b0c6144.zip|
 | EEPROM_Rotate | https://github.com/xoseperez/eeprom_rotate | https://github.com/xoseperez/eeprom_rotate/archive/0.9.2.zip|
 | JustWifi | https://github.com/mcspr/justwifi | https://github.com/mcspr/justwifi/archive/2cb9e769.zip|
-| Optional | | |
+| **Optional** | | |
 | arduino-mqtt | https://github.com/256dpi/arduino-mqtt | https://github.com/256dpi/arduino-mqtt/archive/196556b6.zip|
 | pubsubclient | https://github.com/knolleary/pubsubclient | https://github.com/knolleary/pubsubclient/archive/v2.8.zip|
 | Brzo I2C | https://github.com/pasko-zh/brzo_i2c | https://github.com/pasko-zh/brzo_i2c/archive/1.3.3.zip |
@@ -144,7 +144,7 @@ First you will have to choose the right board and memory map. Here you have a li
 
 |Board type|Board names|Flash size|Flash mode|IwIP|
 |-|-|-|-|-|
-|ESP-12 based modules|Wemos D1 & D1 mini, NodeMCU, Electrodragon, OpenEnergyMonitor MQTT Relay Board,... |4M (3M SPIFFS)|DOUT|LWIP v2|
+|ESP-12 based modules|Wemos D1 & D1 mini, NodeMCU, Electrodragon, OpenEnergyMonitor MQTT Relay Board,... |4M (1M SPIFFS)|DOUT|LWIP v2|
 |Generic ESP8285 module|Sonoff 4CH, Sonoff 4CH Pro, Sonoff Touch, Sonoff B1, Sonoff T1, AI-Thinker Wifi Light|1M (no SPIFFS)*|DOUT|LWIP v2|
 |Generic ESP8266 module|All the rest|1M (no SPIFFS)*|DOUT|LWIPv2|
 

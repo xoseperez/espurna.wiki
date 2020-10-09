@@ -35,6 +35,7 @@ board = ${common.board_1m}
 
 build_flags = ${common.build_flags_1m0m} -DYT_E002`
 
-The plug is equipped with a real ESP8266 with external flash on a module soldered 90° angle to the mainboard. Pictures will follow.
+The plug is equipped with a real ESP8266 with external flash on a module soldered 90° angle to the mainboard.
 
+You can find the pictures on Pinterest now [click here](https://www.pinterest.de/tita7095/elektronik-pinnwand/yt-e002/).
 

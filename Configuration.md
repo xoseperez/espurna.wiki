@@ -30,7 +30,7 @@ You can use "/config" endpoint to directly view or replace device configuration.
 For example, using "curl" command:
 
 ```shell
-$ curl -u admin:fibonacci http://192.168.4.1/config
+$ curl --digest -u admin:fibonacci http://192.168.4.1/config
 {
   "app": "ESPURNA",
   "version": "1.13.3",
@@ -40,8 +40,8 @@ $ curl -u admin:fibonacci http://192.168.4.1/config
 }
 $ cat my-settings.json
 {"app": "ESPURNA","hostname": "SONOFF-BASIC","password":"mynewpassword","ssid0": "NewWiFi","pass0": "12345678"}
-$ curl -F "file=@my-settings.json" -u admin:fibonacci http://192.168.4.1/config
-$ curl -u admin:mynewpassword http://192.168.4.1/config
+$ curl -F "file=@my-settings.json" --digest -u admin:fibonacci http://192.168.4.1/config
+$ curl --digest -u admin:mynewpassword http://192.168.4.1/config
 {
   "app": "ESPURNA",
   "version": "1.13.3",
@@ -55,7 +55,7 @@ $ curl -u admin:mynewpassword http://192.168.4.1/config
 
 By adding `type=...` form field, it is possible to send json data without using the file:
 ```
-$ curl -F "data={\"app\":\"ESPURNA\",\"mycfg\":\"myvalue\"};type=application/json" -u admin:fibonacci http://192.168.4.1/config
+$ curl -F "data={\"app\":\"ESPURNA\",\"mycfg\":\"myvalue\"};type=application/json" --digest -u admin:fibonacci http://192.168.4.1/config
 ```
 
 > Note: "backup" key equal to 1 will **erase** existing configuration, replacing it with the one from the request.

@@ -1,6 +1,6 @@
 **Unbranded Double Wifi Plug YT-E002**
 
-Modifications to the hardware.h
+_Modifications to the hardware.h_
 
 `#elif defined(YT_E002)
 
@@ -27,12 +27,10 @@ Modifications to the hardware.h
     #define LED1_PIN_INVERSE            1
     #define LED1_MODE                   LED_MODE_WIFI`
 
-Modifications to the platformio.ini
+_Modifications to the platformio.ini_
 
 `[env:yt-e002]
-
 board = ${common.board_1m}
-
 build_flags = ${common.build_flags_1m0m} -DYT_E002`
 
 The plug is equipped with a real ESP8266 with external flash on a module soldered 90° angle to the mainboard.

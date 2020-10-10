@@ -27,7 +27,7 @@ To build with the most recent PlatformIO release:
 Also, to build with the current ESP8266 Arduino Core git master version:
 - esp8266-{1,2,4}m-git-base
 
-> NOTE: previously named: esp8266-1m-ota, esp8266-2m-ota and esp8266-4m-ota
+> NOTE: before the version 1.15.0, named: esp8266-1m-ota, esp8266-2m-ota and esp8266-4m-ota
 
 And example of use is:
 ```bash
@@ -45,33 +45,6 @@ $ env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_S
 > `export ESPURNA_AUTH='123456x$@'` => `export ESPURNA_AUTH=\''password$@'\'`
 
 See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `-D<BOARD>` values.
-
-## Using -ota environments (legacy)
-
-> NOTE: -ota suffix is no longer required, any env: will accept ESPURNA\_... environment variables
-
-Once you have flashed your board with the ESPurna firmware you can flash it again over-the-air using PlatformIO and the ```-ota``` environment:
-
-```bash
-$ pio run -t upload -e itead-sonoff-basic-ota
-```
-
-See `code/platformio_ota.ini` for the current list.
-
-When using OTA environment it defaults to the IP address `192.168.4.1` (device IP in SoftAP mode) and `fibonacci` as password. If you want to flash it when connected to your home network or use different password, you must set `ESPURNA_IP` and `ESPRUNA_AUTH` environment variables:
-
-```bash
-$ export ESPURNA_IP=192.168.1.11
-$ export ESPURNA_AUTH=somepassword
-$ pio run -t upload -e itead-sonoff-basic-ota
-```
-
-Or, on Windows:
-```cmd
-C:\espurna\code> set ESPURNA_IP=192.168.1.11
-C:\espurna\code> set ESPURNA_AUTH=somepassword
-C:\espurna\code> pio run -t upload -e itead-sonoff-basic-ota
-```
 
 ### Troubleshooting
 
@@ -100,7 +73,7 @@ You can directly upload the firmware file (.bin extension) to the device using t
 
 ## Updating from the Terminal
 
-From version 1.12.4, ESPurna includes an 'ota' command in the terminal that allows you to update the firmware in the device passing the URL of a binary as an argument. The URL can be in the local network or the internet, but the device has to have direct access to that resource (no redirects). HTTPS is not supported at the moment.
+Since version 1.12.4, ESPurna includes an 'ota' command in the terminal that allows you to update the firmware in the device passing the URL of a binary as an argument. The URL can be in the local network or the internet, but the device has to have direct access to that resource (no redirects). HTTPS is not supported at the moment.
 
 Simply open a telnet session to the device and request an OTA update passing the URL:
 
@@ -128,7 +101,7 @@ You will have to replace `<password>`, `<path_to_binary>` and `<ip_device>` with
 ```bash
 $ curl -XPOST --digest -uadmin:fibonacci \
   -H "Content-Type: multipart/form-data" \
-  -F "filename=@.pioenvs/esp8266-1m-ota/firmware.bin" \
+  -F "filename=@.pio/build/esp8266-1m-base/firmware.bin" \
   http://192.168.4.1/upgrade
 ```
 

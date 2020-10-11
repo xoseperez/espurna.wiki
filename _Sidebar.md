@@ -28,10 +28,11 @@
 
 ### Configuration
 * [Initial](Configuration)
-* Default values
-* Web interface
+* [Default values](DefaultValues)
+* [Web interface](WebInterface)
 * [Telnet](Telnet)
-* Scheduler
+* [Scheduler](Scheduler)
+* [Sensors](SensorsConfiguration)
 * [Terminal](Terminal)
 * [Custom IR Codes](Adding-Custom-IR-Codes)
 ### Integrations

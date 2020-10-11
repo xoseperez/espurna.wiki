@@ -55,8 +55,6 @@ Some modules implement their own terminal commands:
 | --- | --- |
 |**OTA**||
 |**ota** &lt;url&gt;|Downloads a firmware image from the give URL and updates the board|
-|**SENSOR**||
-|**magnitudes**|Lists sensor magnitudes available|
 |**LIGHT**||
 |**brightness** &lt;value&gt;|Sets RGB brightness (only for lights)|
 |**channel** &lt;id&gt; &lt;value&gt;|Sets value for channel #id (only for lights)|
@@ -76,17 +74,10 @@ Some modules implement their own terminal commands:
 |**forget** &lt;id&gt;|Forget previously learned RF code|
 |**NOFUSS**||
 |**nofuss**|Forces a check against NoFUSS server|
-|**I2C**||
-|**i2c.scan**|Lists available i2c devices|
-|**i2c.clear**|Recovers i2c bus from failure|
 |**HOME ASSISTANT**||
 |**ha.clear**|Clear retained message for MQTT Discovery in Home Assistant|
 |**ha.config**|Output Home Assistant configuration code|
 |**ha.send**|Send message for MQTT Discovery in Home Assistant|
-|**PZEM004T**||
-|**pz.address** &lt;address&gt;|Set address string (use `pzemAddress` setting to permanently set it)|
-|**pz.reset** &lt;index&gt;|Reset energy total for device|
-|**pz.value** &lt;index&gt;|Show sensor values (only PZEM004T v1)|
 |**LIGHTFOX**||
 |**lightfox.learn**|Start learning RF code|
 |**lightfox.clear**|Forget previously learned RF code|
@@ -129,11 +120,6 @@ This is a list of current settings with description and default values. '#' mean
 |**HOME ASSISTANT**||||
 |haEnabled|Home Assistant MQTT discovery feature enabled|0 (no) or 1 (yes)|1 (yes)|
 |haPrefix|Home Assistant MQTT prefix|A string|homeassistant|
-|**I2C**||||
-|i2cCST|I2C Clock Stretch Time in milliseconds (only for I2C_Brzo library)|A positive number|200|
-|i2cFreq|I2C SCL frequency (only for I2C_Brzo library)|A positive number|1000|
-|i2cSCL|SCL GPIO|A valid digital GPIO|5|
-|i2cSDA|SDA GPIO|A valid digital GPIO|4|
 |**INFLUXDB**||||
 |idbDatabase|InfluxDB database name|A string||
 |idbEnabled|Enable sending data to InfluxDB|0 (no) or 1 (yes)|0 (no)|
@@ -197,17 +183,6 @@ This is a list of current settings with description and default values. '#' mean
 |schMinute#|Time (minute) at which the n-th schedule action should take place|0 to 59|0|
 |schSwitch#|Switch to perform the action of the n-th schedule|0 to number of relays (0-based)|0|
 |schWDs#|Weekdays at which the n-th schedule action should take place. Encoded as string of numbers where Monday is 1|A string|1234567 (Every day)|
-|**SENSORS**||||
-|energyUnit|Energy unit to use|0 (Joules) or 1 (KWh)|0 (Joules)|
-|pwrRatioC|Ratio for current value|(will depend on the actual sensor)|(will depend on the actual sensor)|
-|pwrRatioP|Ratio for power value|(will depend on the actual sensor)|(will depend on the actual sensor)|
-|pwrRatioV|Ratio for voltage value|(will depend on the actual sensor)|(will depend on the actual sensor)|
-|pwrUnits|Power unit to use|0 (Watt) or 1 (Kilowatt)|0 (Watt)|
-|pwrVoltage|Nominal RMS mains voltage|125, 220, 230... depends on country|230|
-|snsRead|Sensor read interval in seconds|A positive number greater than 2|6|
-|snsReport|Sensor report every N reads|A positive number greater than 0|10|
-|tmpUnits|Temperature unit to use|0 (Celsius) or 1 (Fahrenheit)|0 (Celsius)|
-|tmpCorrection|Temperature correction in C or F degrees|Any number|0|
 |**TELNET**||||
 |telnetSTA|Enable telnet when connected to a router (STAtion mode)|0 (no) or 1 (yes)|0 (no)|
 |telnetAuth|Ask for admin password|0 (no) or 1 (yes)|1 (yes)|

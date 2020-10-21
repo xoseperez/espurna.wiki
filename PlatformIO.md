@@ -12,9 +12,9 @@ For example, to build a binary for Sonoff Basic:
 
 ```bash
 $ pio run -e sonoff-basic
-``
+```
 
-The built `.bin` file can be found at `.pio/build/sonoff-basic/firmware.bin`
+The resulting `.bin` file can be found at `.pio/build/sonoff-basic/firmware.bin`
 
 Or, using special generic environment:
 

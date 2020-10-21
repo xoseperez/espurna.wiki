@@ -4,7 +4,11 @@
 
 > **NOTICE:** Python 3.6 is the minimum supported version.
 
-You can check the [getting started](http://platformio.org/get-started) page in the PlatformIO site to know how to setup the environment for your platform. There are also some videos on YouTube about it. 
+Refer to the latest platformio-core documentation and follow the instructions for your platform:
+https://docs.platformio.org/en/latest/core/installation.html
+
+By default, PlatformIO does not add `pio` / `platformio` command to the system PATH variable:
+https://docs.platformio.org/en/latest/core/installation.html#piocore-install-shell-commands
 
 ## Building
 

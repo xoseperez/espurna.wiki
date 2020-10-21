@@ -6,7 +6,41 @@
 
 You can check the [getting started](http://platformio.org/get-started) page in the PlatformIO site to know how to setup the environment for your platform. There are also some videos on YouTube about it. 
 
-## Installing dependencies & building the firmware
+## Building
+
+For example, to build a binary for Sonoff Basic:
+
+```bash
+$ pio run -e sonoff-basic
+``
+
+The built `.bin` file can be found at `.pio/build/sonoff-basic/firmware.bin`
+
+Or, using special generic environment:
+
+```bash
+$ env ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC" pio run -e esp8266-1m-base
+```
+
+(including any other flags / environment variables, depending on the board you are working with)
+
+For Window's cmd.exe, syntax is a bit different:
+
+```cmd
+> cmd /V /C "set ESPURNA_FLAGS=-DITEAD_SONOFF_BASIC && pio run -e esp8266-1m-base"
+```
+
+## Flash your board
+
+> **Notice** This describes serial upload, [see OTA page for information about wireless upload](OTA) and [PlatformIO documentation](https://docs.platformio.org/en/latest/platforms/espressif8266.html#over-the-air-ota-update)
+
+Wire your board (check the [Hardware page](Hardware)) and flash the firmware (with ```upload```):
+
+```bash
+$ env ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC" pio run -e esp8266-1m-base -t upload
+```
+
+## Libraries
 
 PlatformIO will take care of the library dependencies. The first time you run the build process it will fetch and install all the libraries required by ESPurna in the specified versions.
 
@@ -53,27 +87,6 @@ These libraries are automatically installed once you first try to build the proj
 ```bash
 > pio lib update
 ```
-Once you have all the code, you can check if it's working by:
-
-```bash
-> env ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC" pio run -e esp8266-1m-base
-```
-
-If it compiles you are ready to flash the firmware.
-
-The built `.bin` file can be found at `.pio/build/esp8266-1m-base/firmware.bin`
-
-## Flash your board
-
-> **Notice** This describes serial upload, [see OTA page for information about wireless upload](OTA) and [PlatformIO documentation](https://docs.platformio.org/en/latest/platforms/espressif8266.html#over-the-air-ota-update)
-
-Wire your board (check the [Hardware page](Hardware)) and flash the firmware (with ```upload```):
-
-```bash
-> env ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC" pio run -e esp8266-1m-base -t upload
-```
-
-(or any other flags / environment, depending on the board you are working with).
 
 ## Customize build settings
 

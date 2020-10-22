@@ -195,11 +195,11 @@ Notice "release" and "click" events are actually the same. Some devices will rep
 
 ### LEDs
 
-When the LED mode in the General tab is set to "MQTT Managed", the first LED will accept a command to change its state. Valid values are the same as for a relay (0, 1, 2, 'on', 'off' or 'toggle'). The specific message topic will always end with a 0-based index (first LED is index 0).
+When the LED mode is set to "MQTT Managed", it will accept a command to change current state. Valid values are the same as for a relay (0, 1, 2, 'on', 'off' or 'toggle'). The specific message topic will always end with a 0-based index (meaning, the first LED is index 0).
 
 Command topic            | Example payload | Notes
 ------------------------ | --------------- | -----------------
-`{root topic}/led/0/set` | `2`             | toggle LED status
+`{root topic}/led/{index}/set` | `2`             | toggle LED status
 
 ### Sonoff RF Bridge
 

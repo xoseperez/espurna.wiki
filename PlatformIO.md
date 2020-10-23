@@ -84,13 +84,7 @@ At last, legacy libraries for Core 2.3.0 (deprecated, only matters when building
 
 * German Martin's [NtpCLientLib](https://github.com/gmag11/NtpClient)
 * Fork of Michael Maregolis & Paul Stoffregen's [Time](https://github.com/xoseperez/Time)
-* Peter Lerup's [ESPSoftwareSerial, pinned to the version 3.4.1](https://github.com/plerup/espsoftwareserial/tree/3.4.1)>
-
-These libraries are automatically installed once you first try to build the project. But if you are updating to a newer version it's always a good idea to **force them to update**:
-
-```bash
-> pio lib update
-```
+* Peter Lerup's [ESPSoftwareSerial, pinned to the version 3.4.1](https://github.com/plerup/espsoftwareserial/tree/3.4.1)
 
 ## Customize build settings
 

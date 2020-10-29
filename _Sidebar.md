@@ -20,7 +20,8 @@
 ### Supported hardware and options
 * [Devices](Hardware)
 * General
-* [Buttons, switches, relays and LEDs](Buttons-and-switches)
+* [LEDs](LED)
+* [Buttons, switches and LEDs](Buttons-and-switches)
 * [Lights](Lights)
 * [Sensors](Sensors)
 * [Software features](Software-features)

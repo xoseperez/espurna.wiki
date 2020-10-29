@@ -20,28 +20,61 @@ Usual configurations are:
 
 ## MQTT
 
-State topic               | Example payload | Notes
-------------------------- | --------------- | -------------------------------------
-`{root topic}/rgb`        | `#FF0000`       | if "Use CSS style" / `useCSS` setting is enabled
-`{root topic}/rgb`        | `255,0,0`       | if "Use CSS style" / `useCSS` setting is disabled
-`{root topic}/hsv`        | `300,100,100`   | see note below
-`{root topic}/brightness` | `35`            | from 0 to 255
-`{root topic}/channel/{number}`  | `128`           | from 0 to 255, see note 1 below
+By default, topics are configured as:
 
-Command topic                 | Example payload | Notes
------------------------------ | --------------- | -------------------------------------
-`{root topic}/rgb/set`        | `#FF0000`       | in CSS format (3)
-`{root topic}/rgb/set`        | `255,0,0`       | or CSV (comma-separated-values) (4)
-`{root topic}/hsv/set`        | `300,100,100`   | see note 2 below
-`{root topic}/brightness/set` | `35`            | from 0 to 255
-`{root topic}/channel/{number}/set`  | `128`           | for each channel, from 0 to 255
-`{root topic}/mired/set`      | `320`           | color temperature in Mired
-`{root topic}/kelvin/set`     | `6000`          | color temperature in Kelvin
+- `{root topic}/{state topic}`
+- `{root topic}/{command topic}/set` (ref. MQTT_SETTER build flag)
 
-(1) Channel topic will end with a 0-based index of the channel. In particular, for an RGB bulb, red channel is index 0, green is index 1 and blue is index 2.  
-(2) Hue value ranges from 0 to 360. Saturation and Value from 0 to 100.
-(3) #RRGGBBAA values are interpreted like RGB + brightness
-(4) if more than 3 channel: `ch0,ch1,ch2,ch3,...`. ch0->R, ch1->G, ch2->B, ch3->(white or WW, or ...)
+We support the following state & command topics:
+- `brightness`
+- `channel/{number}` (refer to the channels assigment above)
+- `rgb`
+- `hsv`
+- `mired`
+- `kelvin` (note: only command topic)
+
+### Common
+
+State topic               | Example payload
+------------------------- | ---------------
+`{root topic}/brightness` | `35` <sup><a href="note1">1</a></sup>
+`{root topic}/channel/{number}`  | `128`
+
+Command topic                 | Example payload
+----------------------------- | ---------------
+`{root topic}/brightness/set` | `200` <sup><a href="note1">1</a></sup>
+`{root topic}/channel/{number}/set`  | `0`
+
+<sup id="note1">(1)</sup>
+Value ranges from 0 to 255 (ref. LIGHT_{MIN,MAX}_BRIGHTNESS build flag).  
+
+### Color
+
+State topic               | Example payload
+------------------------- | ---------------
+`{root topic}/rgb`        | `#FF0000` or `255,0,0` <sup><a href="note2">2</a></sup>
+`{root topic}/hsv`        | `300,100,100` <sup><a href="note3">3</a></sup>
+`{root topic}/mired`      | `320` <sup><a href="note5">5</a></sup>
+
+Command topic                 | Example payload
+----------------------------- | ---------------
+`{root topic}/rgb/set`        | `#FFFFFF` or `255,255,255` <sup><a href="note2">2</a></sup> <sup><a href="note3">3</a></sup> <sup><a href="note4">4</a></sup>
+`{root topic}/hsv/set`        | `200,50,25` <sup><a href="note3">3</a></sup>
+`{root topic}/mired/set`      | `400` <sup><a href="note5">5</a></sup>
+`{root topic}/kelvin/set`     | `6000`
+
+
+<sup id="note2>(2)</sup>
+HEX color prefixed with `#` if "Use CSS style" / `useCSS` setting is enabled, comma-separated values otherwise.  
+
+<sup id="note3">(3)</sup>
+\#RRGGBBAA values are interpreted like RGB + brightness.  
+
+<sup id="note4">(4)</sup>
+If more than 3 channels are configured: `ch0,ch1,ch2,ch3,...`. ch0->R, ch1->G, ch2->B, ch3->(white or WW, or ...)  
+
+<sup id="note5">(5)</sup>
+Value ranges from 153 to 500 (ref. [LIGHT_{COLD,WARM}WHITE_MIRED build flag](#Build--time-configuration) and / or [light{Cold,Warm}Mired setting](#Settings)).  
 
 ### openHAB
 
@@ -54,24 +87,6 @@ Type dimmer : dimmer "Dimmer" [stateTopic = "{root topic}/brightness", commandTo
 The min/max will cause the binding to scale the value of 0-100 to match that of the ESPurna's min-max.
 
 (ref. **[#1460](https://github.com/xoseperez/espurna/issues/1460)**, thanks to **[@CrispinP](https://github.com/CrispinP)** for clarification)
-
-## Build-time configuration
-
-| **Option** | **Note** | 
-| --- | --- | 
-| `LIGHT_MIN_VALUE={0..255}` | |
-| `LIGHT_MAX_VALUE={0..255}` | |
-| `LIGHT_MIN_BRIGHTNESS={0..255}` | |
-| `LIGHT_MAX_BRIGHTNESS={0..255}` | |
-| `LIGHT_COLDWHITE_MIRED=153` | Default value should be changed if the light has different limits! |
-| `LIGHT_WARMWHITE_MIRED=500` | Default value should be changed if the light has different limits! |
-| `LIGHT_USE_WHITE={0,1}` | Use 4th channel independently (`0`) or include it in brightness calculation (`1`) |
-| `LIGHT_USE_CCT={0,1}` | Use both white channels. Depends on `USE_WHITE` |
-| `LIGHT_USE_GAMMA={0,1}` | Use gamma table instead of using RGB channel values directly |
-| `LIGHT_USE_TRANSITIONS={0,1}` | Gradually scale channel value instead of changing it right away |
-| `LIGHT_TRANSITION_STEP=10` | (ms) |
-| `LIGHT_TRANSITION_TIME=500` | (ms) |
-| `LIGHT_STEP=...` | How much to scale channel value with each "step" of the transition |
 
 ## Terminal
 
@@ -96,10 +111,31 @@ The min/max will cause the binding to scale the value of 0-100 to match that of 
 |useCSS|Use CSS (#FF0000) or comma separated values (255,0,0) for color reporting|0 (CSV) or 1 (CSS)|1 (CSS)|
 |useRGB|Use first three channels as color channels (only if light has at least 3 ch)|0 (no) or 1 (yes)|1 (yes)|
 |useTransitions|Use color transitions|0 (no) or 1 (yes)|1 (yes)|
+|lightColdMired|153..500|LIGHT_COLDWHITE_MIRED=153|
+|lightWarmMired|153..500|LIGHT_WARMWHITE_MIRED=500|
 
 ---
 
-## Providers
+## Build-time configuration
+
+| **Option** | **Note** | 
+| --- | --- | 
+| `LIGHT_MIN_VALUE={0..255}` | |
+| `LIGHT_MAX_VALUE={0..255}` | |
+| `LIGHT_MIN_BRIGHTNESS={0..255}` | |
+| `LIGHT_MAX_BRIGHTNESS={0..255}` | |
+| `LIGHT_COLDWHITE_MIRED=153` | Default value should be changed if the light has different limits! |
+| `LIGHT_WARMWHITE_MIRED=500` | Default value should be changed if the light has different limits! |
+| `LIGHT_USE_WHITE={0,1}` | Use 4th channel independently (`0`) or include it in brightness calculation (`1`) |
+| `LIGHT_USE_CCT={0,1}` | Use both white channels. Depends on `USE_WHITE` |
+| `LIGHT_USE_GAMMA={0,1}` | Use gamma table instead of using RGB channel values directly |
+| `LIGHT_USE_TRANSITIONS={0,1}` | Gradually scale channel value instead of changing it right away |
+| `LIGHT_TRANSITION_STEP=10` | (ms) |
+| `LIGHT_TRANSITION_TIME=500` | (ms) |
+| `LIGHT_STEP=...` | How much to scale channel value with each "step" of the transition |
+
+
+### Providers
 
 To change the current provider, set the `LIGHT_PROVIDER` flag.
 
@@ -109,7 +145,7 @@ To change the current provider, set the `LIGHT_PROVIDER` flag.
 | [Basic dimmer](#dimmer) | `LIGHT_PROVIDER_DIMMER` (default) | 
 | [my92xx](#my92xx) | `LIGHT_PROVIDER_MY92XX` | 
 
-## Dimmer
+#### Dimmer
 
 This will enable support for basic dimmer, where each channel is controlled via PWM on specified GPIO pins. Current channel value (ranging from `0` to `255`) will be scaled to the appropriate PWM frequency (`MIN_PWM` and `MAX_PWM`).
 
@@ -126,7 +162,7 @@ This will enable support for basic dimmer, where each channel is controlled via 
 
 ---
 
-## my92xx
+#### my92xx
 
 Enable support of MY9291 and MY9231. Options are taken from the [my92xx library](https://github.com/xoseperez/my92xx), please reference it's documentation.
 

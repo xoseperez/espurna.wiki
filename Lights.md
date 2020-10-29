@@ -18,7 +18,44 @@ Usual configurations are:
 | **4** | RGBW |
 | **5** | RGBWW |
 
-## General options
+## MQTT
+
+State topic               | Example payload | Notes
+------------------------- | --------------- | -------------------------------------
+`{root topic}/rgb`        | `#FF0000`       | if "Use CSS style" / `useCSS` setting is enabled
+`{root topic}/rgb`        | `255,0,0`       | if "Use CSS style" / `useCSS` setting is disabled
+`{root topic}/hsv`        | `300,100,100`   | see note below
+`{root topic}/brightness` | `35`            | from 0 to 255
+`{root topic}/channel/{number}`  | `128`           | from 0 to 255, see note 1 below
+
+Command topic                 | Example payload | Notes
+----------------------------- | --------------- | -------------------------------------
+`{root topic}/rgb/set`        | `#FF0000`       | in CSS format (3)
+`{root topic}/rgb/set`        | `255,0,0`       | or CSV (comma-separated-values) (4)
+`{root topic}/hsv/set`        | `300,100,100`   | see note 2 below
+`{root topic}/brightness/set` | `35`            | from 0 to 255
+`{root topic}/channel/{number}/set`  | `128`           | for each channel, from 0 to 255
+`{root topic}/mired/set`      | `320`           | color temperature in Mired
+`{root topic}/kelvin/set`     | `6000`          | color temperature in Kelvin
+
+(1) Channel topic will end with a 0-based index of the channel. In particular, for an RGB bulb, red channel is index 0, green is index 1 and blue is index 2.  
+(2) Hue value ranges from 0 to 360. Saturation and Value from 0 to 100.
+(3) #RRGGBBAA values are interpreted like RGB + brightness
+(4) if more than 3 channel: `ch0,ch1,ch2,ch3,...`. ch0->R, ch1->G, ch2->B, ch3->(white or WW, or ...)
+
+### openHAB
+
+Dimmer should be configured as:
+
+```
+Type dimmer : dimmer "Dimmer" [stateTopic = "{root topic}/brightness", commandTopic = "{root topic}/brightness/set", min=0, max=255 ]
+```
+
+The min/max will cause the binding to scale the value of 0-100 to match that of the ESPurna's min-max.
+
+(ref. **[#1460](https://github.com/xoseperez/espurna/issues/1460)**, thanks to **[@CrispinP](https://github.com/CrispinP)** for clarification)
+
+## Build-time configuration
 
 | **Option** | **Note** | 
 | --- | --- | 

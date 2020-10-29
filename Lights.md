@@ -61,7 +61,7 @@ Command topic                 | Example payload
 `{root topic}/rgb/set`        | `#FFFFFF` or `255,255,255` <sup><a href="#note2">2</a></sup> <sup><a href="#note3">3</a></sup> <sup><a href="#note4">4</a></sup>
 `{root topic}/hsv/set`        | `200,50,25` <sup><a href="#note3">3</a></sup>
 `{root topic}/mired/set`      | `400` <sup><a href="#note5">5</a></sup>
-`{root topic}/kelvin/set`     | `6000`
+`{root topic}/kelvin/set`     | `4000`
 
 
 <sup id="note2">(2)</sup>
@@ -92,7 +92,6 @@ The min/max will cause the binding to scale the value of 0-100 to match that of 
 
 | Command | description |
 | --- | --- |
-|**LIGHT**||
 |**brightness** &lt;value&gt;|Sets RGB brightness (only for lights)|
 |**channel** &lt;id&gt; &lt;value&gt;|Sets value for channel #id (only for lights)|
 |**color** &lt;value&gt;|Sets RGB color (only for lights)|
@@ -147,10 +146,11 @@ To change the current provider, set the `LIGHT_PROVIDER` flag.
 
 #### Dimmer
 
-This will enable support for basic dimmer, where each channel is controlled via PWM on specified GPIO pins. Current channel value (ranging from `0` to `255`) will be scaled to the appropriate PWM frequency (`MIN_PWM` and `MAX_PWM`).
+This will enable support for generic dimmer, where each channel is controlled via PWM on specified GPIO pins. Current channel value (ranging from `0` to `255`) will be scaled to the appropriate PWM frequency (`MIN_PWM` and `MAX_PWM`).
 
 | **Option** | **Note** | 
 | --- | --- | 
+| `LIGHT_CH#_PIN` | |
 | `LIGHT_MIN_PWM={0..10000}` | |
 | `LIGHT_MAX_PWM={0..10000}` | |
 | `LIGHT_LIMIT_PWM=LIGHT_MAX_PWM` | |

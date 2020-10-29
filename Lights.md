@@ -37,12 +37,12 @@ We support the following state & command topics:
 
 State topic               | Example payload
 ------------------------- | ---------------
-`{root topic}/brightness` | `35` <sup><a href="note1">1</a></sup>
+`{root topic}/brightness` | `35` <sup><a href="#note1">1</a></sup>
 `{root topic}/channel/{number}`  | `128`
 
 Command topic                 | Example payload
 ----------------------------- | ---------------
-`{root topic}/brightness/set` | `200` <sup><a href="note1">1</a></sup>
+`{root topic}/brightness/set` | `200` <sup><a href="#note1">1</a></sup>
 `{root topic}/channel/{number}/set`  | `0`
 
 <sup id="note1">(1)</sup>
@@ -52,19 +52,19 @@ Value ranges from 0 to 255 (ref. LIGHT_{MIN,MAX}_BRIGHTNESS build flag).
 
 State topic               | Example payload
 ------------------------- | ---------------
-`{root topic}/rgb`        | `#FF0000` or `255,0,0` <sup><a href="note2">2</a></sup>
-`{root topic}/hsv`        | `300,100,100` <sup><a href="note3">3</a></sup>
-`{root topic}/mired`      | `320` <sup><a href="note5">5</a></sup>
+`{root topic}/rgb`        | `#FF0000` or `255,0,0` <sup><a href="#note2">2</a></sup>
+`{root topic}/hsv`        | `300,100,100` <sup><a href="#note3">3</a></sup>
+`{root topic}/mired`      | `320` <sup><a href="#note5">5</a></sup>
 
 Command topic                 | Example payload
 ----------------------------- | ---------------
-`{root topic}/rgb/set`        | `#FFFFFF` or `255,255,255` <sup><a href="note2">2</a></sup> <sup><a href="note3">3</a></sup> <sup><a href="note4">4</a></sup>
-`{root topic}/hsv/set`        | `200,50,25` <sup><a href="note3">3</a></sup>
-`{root topic}/mired/set`      | `400` <sup><a href="note5">5</a></sup>
+`{root topic}/rgb/set`        | `#FFFFFF` or `255,255,255` <sup><a href="#note2">2</a></sup> <sup><a href="#note3">3</a></sup> <sup><a href="#note4">4</a></sup>
+`{root topic}/hsv/set`        | `200,50,25` <sup><a href="#note3">3</a></sup>
+`{root topic}/mired/set`      | `400` <sup><a href="#note5">5</a></sup>
 `{root topic}/kelvin/set`     | `6000`
 
 
-<sup id="note2>(2)</sup>
+<sup id="note2">(2)</sup>
 HEX color prefixed with `#` if "Use CSS style" / `useCSS` setting is enabled, comma-separated values otherwise.  
 
 <sup id="note3">(3)</sup>
@@ -74,7 +74,7 @@ HEX color prefixed with `#` if "Use CSS style" / `useCSS` setting is enabled, co
 If more than 3 channels are configured: `ch0,ch1,ch2,ch3,...`. ch0->R, ch1->G, ch2->B, ch3->(white or WW, or ...)  
 
 <sup id="note5">(5)</sup>
-Value ranges from 153 to 500 (ref. [LIGHT_{COLD,WARM}WHITE_MIRED build flag](#Build--time-configuration) and / or [light{Cold,Warm}Mired setting](#Settings)).  
+Value ranges from 153 to 500 (ref. [LIGHT_{COLD,WARM}WHITE_MIRED build flag](#Build-time-configuration) and / or [light{Cold,Warm}Mired setting](#Settings)).  
 
 ### openHAB
 

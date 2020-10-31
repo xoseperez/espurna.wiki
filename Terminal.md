@@ -127,8 +127,6 @@ This is a list of current settings with description and default values. '#' mean
 |idbPassword|InfluxDB database password|A string||
 |idbPort|InfluxDB database port|An integer|8086|
 |idbUsername|InfluxDB database username|A string||
-|**LED**||||
-|ledMode#|Behavior for the n-th LED (currently only supported for the first LED)|One of the LED modes defined in general.h|1 (LED_MODE_WIFI)|
 |**MQTT**||||
 |mqttClientID|MQTT client ID|A string|Same as default hostname|
 |mqttEnabled|Enable sending MQTT messages|0 (no) or 1(yes)|1 (yes)|

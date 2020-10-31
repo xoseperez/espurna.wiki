@@ -99,27 +99,95 @@ State topic            | Example payload | Notes
 
 Command topic              | Example payload | Notes
 -------------------------- | --------------- | ---------------------------
-`{root topic}/relay/0/set` | `2` or `toggle` | see note 1 and 2 below
+`{root topic}/relay/0/set` | `2` or `toggle` | see note 1
 
 Command topic              | Example payload | Notes
 -------------------------- | --------------- | ---------------------------
-`{root topic}/pulse/0/set` | `0.5`           | see note 3 below
+`{root topic}/pulse/0/set` | `0.5`           | see note 2
 
 (1) Relay command payloads accept both numbers (`0` for off, `1` for on and `2` for toggle) or words (`on`, `off`, `toggle` or `query`; case insensitive). Accepted and sent payload strings are configured by the `relayPayloadOn`, `relayPayloadOff` and `relayPayloadToggle` settings and `RELAY_MQTT_ON`, `RELAY_MQTT_OFF`, `RELAY_MQTT_TOGGLE` string definitions. 
 
-(2) The special `query` payload does not change the relay state but triggers a state topic message.
+(2) Pulse command will toggle the relay status and will schedule another toggle after a specified time in seconds.
 
-(3) Pulse command will toggle the relay status and will schedule another toggle after a specified time in seconds.
+### Lights
+
+By default, topics are configured as:
+
+- `{root topic}/{state topic}`
+- `{root topic}/{command topic}/set` (ref. MQTT_SETTER build flag)
+
+We support the following state & command topics:
+- `brightness`
+- `channel/{number}` (refer to the [channels assigment table on the Lights page](Lights#Channels))
+- `rgb`
+- `hsv`
+- `mired`
+- `kelvin` (note: only command topic)
+
+#### Common
+
+State topic               | Example payload
+------------------------- | ---------------
+`{root topic}/brightness` | `35` <sup><a href="#lights-note1">1</a></sup>
+`{root topic}/channel/{number}`  | `128`
+
+Command topic                 | Example payload
+----------------------------- | ---------------
+`{root topic}/brightness/set` | `200` <sup><a href="#lights-note1">1</a></sup>
+`{root topic}/channel/{number}/set`  | `0`
+
+<sup id="lights-note1">(1)</sup>
+Value ranges from 0 to 255 (ref. LIGHT_{MIN,MAX}_BRIGHTNESS build flag).  
+
+#### Color
+
+State topic               | Example payload
+------------------------- | ---------------
+`{root topic}/rgb`        | `#FF0000` or `255,0,0` <sup><a href="#lights-note2">2</a></sup>
+`{root topic}/hsv`        | `300,100,100` <sup><a href="#lights-note3">3</a></sup>
+`{root topic}/mired`      | `320` <sup><a href="#lights-note5">5</a></sup>
+
+Command topic                 | Example payload
+----------------------------- | ---------------
+`{root topic}/rgb/set`        | `#FFFFFF` or `255,255,255` <sup><a href="#lights-note2">2</a></sup> <sup><a href="#lights-note3">3</a></sup> <sup><a href="#lights-note4">4</a></sup>
+`{root topic}/hsv/set`        | `200,50,25` <sup><a href="#lights-note3">3</a></sup>
+`{root topic}/mired/set`      | `400` <sup><a href="#lights-note5">5</a></sup>
+`{root topic}/kelvin/set`     | `4000`
+
+
+<sup id="lights-note2">(2)</sup>
+HEX color prefixed with `#` if "Use CSS style" / `useCSS` setting is enabled, comma-separated values otherwise.  
+
+<sup id="lights-note3">(3)</sup>
+\#RRGGBBAA values are interpreted like RGB + brightness.  
+
+<sup id="lights-note4">(4)</sup>
+If more than 3 channels are configured: `ch0,ch1,ch2,ch3,...`. ch0->R, ch1->G, ch2->B, ch3->(white or WW, or ...)  
+
+<sup id="lights-note5">(5)</sup>
+Value ranges from 153 to 500 (ref. [LIGHT_{COLD,WARM}WHITE_MIRED build flag](#Build-time-configuration) and / or [light{Cold,Warm}Mired setting](#Settings)).  
+
+#### openHAB
+
+Dimmer should be configured as:
+
+```
+Type dimmer : dimmer "Dimmer" [stateTopic = "{root topic}/brightness", commandTopic = "{root topic}/brightness/set", min=0, max=255 ]
+```
+
+The min/max will cause the binding to scale the value of 0-100 to match that of the ESPurna's min-max.
+
+(ref. **[#1460](https://github.com/xoseperez/espurna/issues/1460)**, thanks to **[@CrispinP](https://github.com/CrispinP)** for clarification)
 
 ### Sensors
 
-The sensors module (sensors.ino) provides a common interface with the rest of the firmware for all sensor defined in the sensors folder. See [Sensors](Sensors) for more info about the available sensors.
+The sensors module (see [Sensors Configuration](SensorsConfiguration)) provides a common interface with the rest of the firmware for all sensor defined in the sensors folder. See [Sensors](Sensors) for more info about the available sensors.
 
 Sensors publish magnitudes (temperature, power, current, co2,...). If there is more than one magnitude of the same type and index will be added to the magnitude topic (0-based). Available magnitude topics will depend on the available sensors. At the moment they are:
 
 State topic                 | Example payload | Notes
 ----------------------------| --------------- | ---------------------------
-`{root topic}/temperature`  | `18.3`          | in C or F, see note 1 below
+`{root topic}/temperature`  | `18.3`          | in Celcius or Farenheit
 `{root topic}/humidity`     | `65`            | in % 
 `{root topic}/pressure`     | `1018.52`       | in hPa
 `{root topic}/current`      | `0.35`          | in A
@@ -128,8 +196,8 @@ State topic                 | Example payload | Notes
 `{root topic}/apparent`     | `320`           | apparent power, in W
 `{root topic}/reactive`     | `100`           | reactive power, in W
 `{root topic}/factor`       | `95`            | power factor, in %
-`{root topic}/energy`       | `253654`        | aggregated, in J or Wh or kWh, see note 1 below
-`{root topic}/energy_delta` | `60`            | since last report, in J or Wh or kWh, see note 1 below
+`{root topic}/energy`       | `253654`        | aggregated, in Ws (J) or kWh
+`{root topic}/energy_delta` | `60`            | since last report, in Ws (J) or kWh
 `{root topic}/analog`       | `780`           | from 0 to 1023
 `{root topic}/digital`      | `1`             | 0 (low) or 1 (high)
 `{root topic}/event`        | `18`            | since last report, count
@@ -144,7 +212,7 @@ State topic                 | Example payload | Notes
 `{root topic}/ldr_uSvh`     | `0.108`         | in microsievert
 `{root topic}/count`        | `12`            | events
 
-(1) Temperature and energy units are defined in the Sensors tab in the web UI.
+Reported values can configured in the Sensors tab of the web UI or [by manually setting the corresponding settings keys](SensorsConfiguration) in the Debug tab.
 
 ### Buttons
 

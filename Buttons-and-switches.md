@@ -10,22 +10,37 @@ For example, when modifying boot mode for the first relay - in headers it is def
 
 ## Buttons
 
+> **NOTICE!**: Since version 1.15.0 `BUTTON[1-8]_CONFIG` is used instead of `BUTTON[1-8]_MODE`
+
 ESPurna supports up to 8 buttons connected to various GPIO pins. These buttons are defined using C preprocessor flag `BUTTONx_PIN` (x being a number from 1 to 8). Some buttons might be onboard, and you might have the option of connecting some additional, depending on the board you are using.
 
-Each button can operate in number of different modes, configured using `BUTTONx_CONFIG` flag:
-- `BUTTON_PUSHBUTTON` - connected button is of push-button type, possible events are: `pressed`, `released`, `double clicked`, `long clicked` and `long-long clicked`).
-- `BUTTON_SWITCH` - connected button is actually a flip-switch, reports eithr `pressed` or `released`, depending on the `BUTTON_DEFAULT_...` flag.
+Each button can operate in number of different modes, configured using `BUTTONx_CONFIG` bitmask.
 
-> **NOTICE!**: Since version 1.14.2 `BUTTON[1-8]_CONFIG` is used instead of `BUTTON[1-8]_MODE`
-
-In addition, each button can have additional options that are logically `ORed` with type of button.
+- Button type results in a different events set:
+    - `BUTTON_PUSHBUTTON` - connected button is of push-button type, possible events are: `pressed`, `released`, `double clicked`, `long clicked` and `long-long clicked`).
+    - `BUTTON_SWITCH` - connected button is actually a flip-switch, reports eithr `pressed` or `released`, depending on the `BUTTON_DEFAULT_...` flag for the default pin state.
 - Default state of the button, used to determine whether it's pressed or released:
-`BUTTON_DEFAULT_HIGH`, `BUTTON_DEFAULT_LOW` or `BUTTON_DEFAULT_BOOT`. When not specified, `BUTTON_DEFAULT_LOW` is used.
--  Additional GPIO configuration: `BUTTON_SET_PULLUP` or `BUTTON_SET_PULLDOWN`. When not specified, pin is left floating. NOTICE that GPIO16 is the only one that supports PULLDOWN setting and does not have a PULLUP.
+    - `BUTTON_DEFAULT_LOW` (default)
+    - `BUTTON_DEFAULT_HIGH`
+    - `BUTTON_DEFAULT_BOOT` (read at firmware startup)
+-  Internal pull-up / pull-down resistors. When not specified, pin is left floating.
+    - `BUTTON_SET_PULLUP`
+    - `BUTTON_SET_PULLDOWN` (**WARNING!** ESP8266 only supports pull-down on GPIO16, which in turn does not support pull-up)
 
-For example, adding this to the PIO environment:
-`src_build_flags = -DBUTTON3_PIN=2 -DBUTTON3_CONFIG='BUTTON_PUSHBUTTON | BUTTON_DEFAULT_LOW'`
+For example, using the following build flags:
+```
+#define BUTTON3_PIN 2
+#define BUTTON3_CONFIG BUTTON_PUSHBUTTON | BUTTON_DEFAULT_LOW
+```
 Will set up a pushbutton on GPIO2 (externally pulled-down), which will be pressed when it is connected to the VCC.
+
+Or, using the following flags we will set up a switch on GPIO5 (with internal pull-up), which will read the current pin status on boot. Doing that allows us to leave the external switch in any position. In case firmware reboots, we don't trigger the pressed / released event.
+```
+#define BUTTON1_PIN 5
+#define BUTTON1_CONFIG BUTTON_SWITCH | BUTTON_SET_PULLUP | BUTTON_DEFAULT_BOOT
+#define BUTTON1_PRESS BUTTON_ACTION_TOGGLE
+#define BUTTON1_RELEASE BUTTON_ACTION_TOGGLE
+```
 
 ### Providers
 
@@ -64,7 +79,6 @@ To every button event an action can be assigned by setting the corresponding val
 #define BUTTONx_LNGCLICK
 #define BUTTONx_LNGLNGCLICK
 ```
-> NOTE: When button is configured as `BUTTON_SWITCH`, only the click event is available.
 
 To every event, one of the following actions can be assigned:
 
@@ -100,24 +114,6 @@ Button 1 has the following defaults:
 
 Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while every other event is set to ``BUTTON_ACTION_NONE``.
 
-## LEDs
-
-ESPurna supports up to 8 connected LEDs to various GPIO pins. These LEDs are defined using C preprocessor flag `LEDx_PIN` (x being a number from 1 to 8). Some LEDs might be onboard, and you might have the option of connecting some additional, depending on the board you are using.
-
-Each LED can be bound to a relay state (see below), or operate in one of following modes, defined by `LED_MODE`:
-- `LED_MODE_MANUAL`: LED will be managed from MQTT (OFF by default)
-- `LED_MODE_WIFI`: LED will blink according to the WIFI status
-- `LED_MODE_FOLLOW`: LED will follow the state of the linked relay (check `RELAY#_LED`)
-- `LED_MODE_FOLLOW_INVERSE`: LED will follow the opposite state of the linked relay (check `RELAY#_LED`)
-- `LED_MODE_FINDME`: LED will be ON if all relays are OFF
-- `LED_MODE_FINDME_WIFI`: A mixture of WIFI and FINDME
-- `LED_MODE_ON`: LED always ON
-- `LED_MODE_OFF`: LED always OFF
-- `LED_MODE_RELAY`: If any relay is ON, LED will be ON, otherwise OFF
-- `LED_MODE_RELAY_WIFI`: A mixture of WIFI and RELAY, the reverse of FINDME_WIFI
-
-You can invert the LED status by set `LEDx_PIN_INVERSE` to `1`
-
 # Relays
 
 ESPurna supports up to 8 connected relays to various GPIO pins. These relays are defined using C preprocessor flag `RELAYx_PIN` (x being a number from 1 to 8).
@@ -140,7 +136,14 @@ ON and OFF actions can be delayed for a specified time in milliseconds:
 - `RELAYx_DELAY_ON`
 - `RELAYx_DELAY_OFF`
 
-## Tasmota templates
+# LEDs
+
+ESPurna supports up to 8 connected LEDs to various GPIO pins. These LEDs are defined using C preprocessor flag `LEDx_PIN` (x being a number from 1 to 8). Some LEDs might be onboard, and you might have the option of connecting some additional, depending on the board you are using.
+
+See [LED Configuration & Modes](LED).
+
+
+# Tasmota templates
 
 As we cannot use templates directly, we need to translate names given by the [Tasmota Device Templates Repository](http://blakadder.github.io/templates/) (see top right) into something ESPurna configuration can understand.
 
@@ -152,7 +155,7 @@ As we cannot use templates directly, we need to translate names given by the [Ta
 | `<pin> Led#i` | `LED#_PIN <pin>`, `LED#_PIN_INVERSE 1` | |
 | `<pin> Button#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP \| BUTTON_DEFAULT_HIGH` | |
 | `<pin> Button#i` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SET_PULLUP` | (implicit default `LOW`) |
-| `<pin> Button#in` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` **without** `BUTTON_SET_PULLUP` | (implicit default `LOW`) |
+| `<pin> Button#in` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` **without** `BUTTON_SET_PULLUP` (i.e. floating pin) | (implicit default `LOW`) |
 | `<pin> Switch#` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` with `BUTTON_SWITCH \| BUTTON_SET_PULLUP \| BUTTON_DEFAULT_HIGH` | |
 | `<pin> Switch#n` | `BUTTON#_PIN <pin>`, `BUTTON#_CONFIG` **without** `BUTTON_SET_PULLUP` | |
 
@@ -160,7 +163,7 @@ Note that not every configuration option is 1-to-1. For more information, see:
 - [Tasmota Hardware Components list](https://tasmota.github.io/docs/Components/#components-list))
 - [Component ID <-> Names (html page source of the GPIO table)](https://github.com/blakadder/templates/blob/5445a2d8cb3c7d231aa9c514c881fa0cd0305977/_includes/gpios.html)
 
-## Binding buttons, relays and LEDs
+# Binding buttons, relays and LEDs
 
 ESPurna has ability to change relay state based on the event coming from a button and set a LED status accordingly.
 

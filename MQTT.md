@@ -342,6 +342,8 @@ The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you c
 MQTT over SSL / TLS is avaiable through custom build flags.
 
 ```
+#define SECURE_CLIENT   SECURE_CLIENT_BEARSSL
+#define MQTT_LIBRARY    MQTT_LIBRARY_ARDUINOMQTT
 #define MQTT_SECURE_CLIENT_CHECK    SECURE_CLIENT_CHECK_CA
 #define MQTT_SECURE_CLIENT_MFLN     1024
 #define MQTT_SECURE_CLIENT_INCLUDE_CA   1
@@ -349,5 +351,14 @@ MQTT over SSL / TLS is avaiable through custom build flags.
 
 Note that TLS encryption requires a **lot** of both ROM and RAM space, so it's not available in the default binaries. This feature is experimental.
 
-In case `INCLUDE_CA` flag is enabled, you will need to provide a custom CA certificate in .pem format in the `code/espurna/static/mqtt_client_trusted_root_ca.h' defined as a PROGMEM C string. For example, see `letsencrypt_isrgroot_pem.h` in the same directory. By default we include Let's Encrypt ISRG X3 certificate.
+In case `INCLUDE_CA` flag is enabled, you will need to provide a custom CA certificate in .pem format in the `code/espurna/static/mqtt_client_trusted_root_ca.h' defined as a PROGMEM C string:
+```cpp
+const char PROGMEM _mqtt_client_trusted_root_ca[] = R"EOF(
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+)EOF";
+```
+
+See `letsencrypt_isrgroot_pem.h` in the same directory. By default we include Let's Encrypt ISRG X3 certificate.
 

@@ -6,10 +6,9 @@ In most of the cases, just setting a build flag to `1` will do the trick - most 
 
 For example, to create a custom 1M board with DHT sensor support on GPIO14, you should set: 
 ```ini 
-[env:your-board-name]
+[env:sonoff-basic-dht]
 extends = env:esp8266-1m-base
-src_build_flags = -DDHT_SUPPORT=1 -DDHT_PIN=14
-...
+src_build_flags = -DSONOFF_BASIC -DDHT_SUPPORT=1 -DDHT_PIN=14
 ```
 
 > When setting GPIO assignments, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient. Although, most sensor implementations provide sanity checks so this does not happen.

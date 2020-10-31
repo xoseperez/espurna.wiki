@@ -219,7 +219,7 @@ Reported values can configured in the Sensors tab of the web UI or [by manually 
 
 ### Buttons
 
-The button module publishes button events. The specific message topic will always end with a 0-based index (first button is index 0).
+The button module publishes button events (ref. [Buttons & Switches page](Buttons-and-switches)). The specific message topic will always end with a 0-based index (first button is index 0).
 
 State topic             | Example payload | Notes
 ----------------------- | --------------- | ---------------
@@ -239,7 +239,7 @@ Button will send different event types, depending on whether button is configure
 
 ### LEDs
 
-When the LED mode is set to "MQTT Managed", it will accept a command to change current state. Valid values are the same as for a relay (0, 1, 2, 'on', 'off' or 'toggle'). The specific message topic will always end with a 0-based index (meaning, the first LED is index 0).
+When the LED mode is set to "MQTT Managed", it will accept a command to change current state (ref. [LEDs](LED)). Valid values are the same as for a relay (0, 1, 2, 'on', 'off' or 'toggle'). The specific message topic will always end with a 0-based index (meaning, the first LED is index 0).
 
 Command topic            | Example payload | Notes
 ------------------------ | --------------- | -----------------

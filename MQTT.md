@@ -175,9 +175,11 @@ Command topic            | Example payload | Notes
 ------------------------ | --------------- | -----------------
 `{root topic}/led/{index}/set` | `2`             | toggle LED status
 
+Since version 1.15.0, we also support setting a repeating pattern via the `ledPattern#` key. When key is present and is a valid pattern, instead of just turning the LED ON it will be used instead.
+
 ### Sonoff RF Bridge
 
-The Sonoff RF Bridge has a dedicated module (rfbridge.ino) that provides an MQTT to RF bridge functionality via the `rfin` and `rfout` topics.
+The Sonoff RF Bridge has a dedicated module (see [RFBRIDGE](RFBRIDGE)) that provides an MQTT to RF bridge functionality via the `rfin` and `rfout` topics.
 
 State topic         | Example payload      | Notes
 --------------------| -------------------- | -----------------

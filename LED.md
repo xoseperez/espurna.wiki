@@ -1,5 +1,7 @@
 # LED #
 
+ESPurna build-time configuration supports up to 8 connected LEDs to various GPIO pins. These LEDs are defined using C preprocessor flag `LEDx_PIN` (x being a number from 1 to 8). Some LEDs might be onboard, and you might have the option of connecting some additional, depending on the board you are using.
+
 ## Configuration
 
 |Key|Description|Possible values|Default value|
@@ -11,6 +13,8 @@
 |ledPattern#|Pattern to use when LED is ON|See below|Not set|
 
 ## Modes
+
+Each LED can be bound to a relay state (see below), or operate in one of the following modes, defined by `LED#_MODE`
 
 As defined in the [code/espurna/config/types.h](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/types.h):
 

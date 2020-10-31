@@ -89,6 +89,8 @@ An ESPurna device will subscribe to some generic topics listening for different 
 Command topic              | Payload         | Notes
 -------------------------- | --------------- | ---------------------------
 `{root topic}/action/set`  | `reboot`        | Reboots the device
+`{root topic}/action/set`  | `heartbeat`        | Force the device to send heartbeat messages
+`{root topic}/action/set`  | `factory_reset`        | Erase device's runtime settings storage
 
 ### Relays
 

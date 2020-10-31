@@ -337,19 +337,17 @@ The PubSubClient library requires a little modification in order to work with lo
 ```
 The Arduino-MQTT library also uses `#define MQTT_MAX_PACKET_SIZE ...`, but you can specify it in "code/espurna/config/arduino.h" instead of modifying library source code.
 
-## SSL support
+## Secure connection
 
-MQTT over SSL is available for Arduino Core version 2.4.0+. But TLS encryption requires a lot of memory so it's not available in the default binaries. You will have to build your own binary with SSL support and the following recommended configuration to reduce memory footprint:
-
-```
-#define ASYNC_TCP_SSL_ENABLED  1
-#define MQTT_USE_ASYNC         1
-#define WEB_SUPPORT            0
-```
-
-You will need the fingerprint for your MQTT server, example for CloudMQTT:
+MQTT over SSL / TLS is avaiable through custom build flags.
 
 ```
-echo -n | openssl s_client -connect m11.cloudmqtt.com:24055 > cloudmqtt.pem
-openssl x509 -noout -in cloudmqtt.pem -fingerprint -sha1
+#define MQTT_SECURE_CLIENT_CHECK    SECURE_CLIENT_CHECK_CA
+#define MQTT_SECURE_CLIENT_MFLN     1024
+#define MQTT_SECURE_CLIENT_INCLUDE_CA   1
 ```
+
+Note that TLS encryption requires a **lot** of both ROM and RAM space, so it's not available in the default binaries. This feature is experimental.
+
+In case `INCLUDE_CA` flag is enabled, you will need to provide a custom CA certificate in .pem format in the `code/espurna/static/mqtt_client_trusted_root_ca.h' defined as a PROGMEM C string. For example, see `letsencrypt_isrgroot_pem.h` in the same directory. By default we include Let's Encrypt ISRG X3 certificate.
+

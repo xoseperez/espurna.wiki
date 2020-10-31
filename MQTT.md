@@ -223,18 +223,17 @@ State topic             | Example payload | Notes
 ----------------------- | --------------- | ---------------
 `{root topic}/button/0` | `3`             | see table below
 
-The payload value is the one defined by the BUTTON\_EVENT\_* settings. 
+The payload value is the one defined by the BUTTON\_EVENT\_* settings and will be sent as text. See [buttons configuration page](Buttons-and-switches#Buttons) for more info.
 
-Button event    | Value
---------------- | -----
-Press           | 1
-Release         | 2
-Click           | 2
-Double click    | 3
-Long click      | 4
-Long-long click | 5
+- `pressed`
+- `released`
+- `click`
+- `double-click`
+- `long-click`
+- `looong-click`
+- `triple-click`
 
-Notice "release" and "click" events are actually the same. Some devices will report both the pressed and the released events whilst other might only report click events. In either case a value of `2` will mean something has happened and an action can be taken.
+Button will send different event types, depending on whether button is configured as switch or pushbutton.
 
 ### LEDs
 

@@ -28,14 +28,14 @@ Each button can operate in number of different modes, configured using `BUTTONx_
     - `BUTTON_SET_PULLDOWN` (**WARNING!** ESP8266 only supports pull-down on GPIO16, which in turn does not support pull-up)
 
 For example, using the following build flags:
-```
+```cpp
 #define BUTTON3_PIN 2
 #define BUTTON3_CONFIG BUTTON_PUSHBUTTON | BUTTON_DEFAULT_LOW
 ```
 Will set up a pushbutton on GPIO2 (externally pulled-down), which will be pressed when it is connected to the VCC.
 
 Or, using the following flags we will set up a switch on GPIO5 (with internal pull-up), which will read the current pin status on boot. Doing that allows us to leave the external switch in any position. In case firmware reboots, we don't trigger the pressed / released event.
-```
+```cpp
 #define BUTTON1_PIN 5
 #define BUTTON1_CONFIG BUTTON_SWITCH | BUTTON_SET_PULLUP | BUTTON_DEFAULT_BOOT
 #define BUTTON1_PRESS BUTTON_ACTION_TOGGLE
@@ -71,7 +71,7 @@ enum class button_event_t {
 };
 ```
 To every button event an action can be assigned by setting the corresponding value to the button event define. The following button events are available
-```
+```cpp
 #define BUTTONx_PRESS
 #define BUTTONx_RELEASE   (specific to switch)
 #define BUTTONx_CLICK
@@ -98,7 +98,7 @@ To every event, one of the following actions can be assigned:
 |BUTTON\_ACTION\_DISPLAY_ON | Thermostat: toggle display|
 
 Button 1 has the following defaults:
-```
+```cpp
 #define BUTTONx_PRESS           BUTTON_ACTION_NONE
 #define BUTTONx_RELEASE         BUTTON_ACTION_NONE
 #define BUTTONx_CLICK           BUTTON_ACTION_TOGGLE
@@ -120,7 +120,7 @@ ESPurna supports up to 8 connected relays to various GPIO pins. These relays are
 
 For example, relay 1 is connected to GPIO4:
 
-```
+```cpp
 #define RELAY1_PIN        4
 ```
 

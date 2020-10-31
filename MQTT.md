@@ -71,6 +71,7 @@ State topic             | Example payload       | Notes
 `{root topic}/app`      | `ESPURNA`             |
 `{root topic}/version`  | `1.12.3`              |
 `{root topic}/hostname` | `MINI`                |
+`{root topic}/desc`     | `Kitchen floor light` | empty by default
 `{root topic}/ip`       | `192.168.1.105`       |
 `{root topic}/mac`      | `00:11:22:33:44:55`   |
 `{root topic}/uptime`   | `3215`                | seconds

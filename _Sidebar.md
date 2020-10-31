@@ -19,12 +19,12 @@
 
 ### Supported hardware and options
 * [Devices](Hardware)
-* General
+* [Software features](Software-features)
 * [LEDs](LED)
-* [Buttons, switches and LEDs](Buttons-and-switches)
+* [Buttons and switches](Buttons-and-switches)
 * [Lights](Lights)
 * [Sensors](Sensors)
-* [Software features](Software-features)
+* [RPN Rules](RPN-Rules)
 * [Other Devices](Other-Devices-Unsupported)
 
 ### Configuration
@@ -36,6 +36,7 @@
 * [Sensors](SensorsConfiguration)
 * [Terminal](Terminal)
 * [Custom IR Codes](Adding-Custom-IR-Codes)
+
 ### Integrations
 * [MQTT](MQTT)
 * [REST API](RESTAPI)

@@ -76,4 +76,4 @@ Some users have had issue with old versions of Node.js. Check you have at least 
 
 ## Flashing it
 
-Once you have the 'code/espurna/static/index.html.gz.h' file, it is included from the 'code/espurna/web.ino' file and compiled with the firmware image. Read the sections related to building the firmware using [PlatformIO](PlatformIO) or [Arduino IDE](ArduinoIDE).
+Once you have the 'code/espurna/static/index.html.gz.h' file, it is included from the 'code/espurna/web.cpp' file and compiled with the firmware image. Read the sections related to building the firmware using [PlatformIO](PlatformIO) or [Arduino IDE](ArduinoIDE).

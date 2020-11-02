@@ -24,7 +24,7 @@
 ## I2C
 
 | Configuration key | Description |
-| --- | --- | --- |
+| --- | --- |
 |i2cSCL|SCL pin, defaults to 5|
 |i2cSDA|SDA pin, defaults to 4|
 |i2cCST|I2C Clock Stretch Time in milliseconds (only for I2C_Brzo library). A positive number, defaults to 200|

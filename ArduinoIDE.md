@@ -52,7 +52,7 @@ In case the library is missing from the Library Manager, you would need to manua
 * Hristo Gochkov's [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
 * Hristo Gochkov's [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer)
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
-* Fork of Xose Pérez's [JustWifi](https://github.com/mcspr/justwifi.git)
+* Maxim Prokhorov's fork of Xose Pérez's [JustWifi](https://github.com/mcspr/justwifi.git)
 
 Button management and settings storage inspired by:
 

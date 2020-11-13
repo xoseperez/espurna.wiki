@@ -57,7 +57,7 @@ Core libraries:
 * Hristo Gochkov's [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
 * Hristo Gochkov's [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer)
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
-* Fork of Xose Pérez's [JustWifi](https://bitbucket.org/mcspr/justwifi.git)
+* Maxim Prokhorov's fork of Xose Pérez's [JustWifi](https://github.com/mcspr/justwifi)
 
 Optional libraries, depending on specific ...\_SUPPORT flags:
 

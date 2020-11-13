@@ -16,7 +16,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 
 ### Legacy options
 
-These only apply to Core version 2.3.0 (current release .bin and custom build with platformio.ini with default settings):
+These only apply to Core version 2.3.0 (releases before 1.15.0):
 
 | Configuration key | Build flag | Description |
 | --- | --- | --- |

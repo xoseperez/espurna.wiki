@@ -124,7 +124,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [Kogan Smarter Home]() | `KOGAN_SMARTER_HOME_PLUG_W_POW` | Power plug w/ power metering |
 | [Litesun LA WF3](Hardware-Litesun-LA-WF3) | `LITESUN_LA_WF3` | Power plug |
 | [Litesun LQ-2-W3](Hardware-Litesun-LQ-2-W3) | `LITESUN_LA_WF3` | Power plug |
-| [Litesun LA WF7]() | `BLITZWOLF_BWSHPX_V23` | Power plug w/ power metering (see [#2281](https://github.com/xoseperez/espurna/issues/2281)) |
+| [Litesun LA WF7](Hardware-Litesun-LA-WF7) | `BLITZWOLF_BWSHPX_V23` | Power plug w/ power metering (see [#2281](https://github.com/xoseperez/espurna/issues/2281)) |
 | [Oukitel Power Plug]() | `OUKITEL_P1` | |
 | [PSH Plug]() | `PSH_WIFI_PLUG` <br> `PSH_WIFI_SENSOR` | Power plug |
 | [Smartlife Mini Smart Socket]() | `SMARTLIFE_MINI_SMART_SOCKET` | Power plug w/ power metering |

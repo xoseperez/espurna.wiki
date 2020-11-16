@@ -5,6 +5,7 @@
 |Manufacturer|[Litesun](https://linksprite.com)|
 |Product page|[CE Smart Home Wi-Fi Smart Plug with Energy Monitoring, 2-pack sold by Costco in Canada for $20](https://www.costco.ca/ce-smart-home-wi-fi-smart-plug-with-energy-monitoring%2C-2-pack.product.100476838.html)|
 |Wiki page||
+|ESPurna issue|[#2281](https://github.com/xoseperez/espurna/issues/2281)|
 |Build flag|`BLITZWOLF_BWSHPX_V23`|
 
 Thanks to **[@zuberio](https://github.com/zuberio)** for the guide!

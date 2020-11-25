@@ -80,6 +80,8 @@ To every button event an action can be assigned by setting the corresponding val
 #define BUTTONx_LNGLNGCLICK
 ```
 
+### Actions
+
 To every event, one of the following actions can be assigned:
 
 |Flag|Description|
@@ -113,6 +115,43 @@ Button 1 has the following defaults:
 > NOTE: Since version 1.14.2 `BUTTON_ACTION_` is used instead of `BUTTON_MODE_`
 
 Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while every other event is set to ``BUTTON_ACTION_NONE``.
+
+### Settings
+
+| Settings key | Possible values | Description |
+| --- | --- | --- |
+| `btnProv#` | Provider ID, see [Providers](#Providers) | |
+| `btnGPIO#` | `0` ... `16` | GPIO for the specified provider |
+| `btnPress#` | Action ID, see [Actions](#Actions)) | What happens after 'Pressed' event |
+| `btnRlse#` |〃| 'Released' event |
+| `btnClick#` |〃| 'Click' event |
+| `btnDclk#` |〃| 'Double-click' event |
+| `btnLclk#` |〃| 'Long-click' event |
+| `btnLLclk#` |〃| 'Looong-click' event |
+| `btnTclk#` |〃| 'Triple-click' event |
+| `btnDebDel#` | Number of milliseconds | Timeout between checking the GPIO value |
+| `btnRepDel#` | Number of milliseconds | Timeout between repeated presses (used for Double-click and Triple-click) |
+| `btnLclkDel#` | Number of milliseconds | Timeout between 'Pressed' and 'Released' to trigger 'Long-click' event |
+| `btnLLclkDel#` | Number of milliseconds | Timeout between 'Pressed' and 'Released' to trigger 'Looong-click' event |
+
+#### MQTT
+
+By default, MQTT client will report the button event *only* when it has an associated action. The following configuration keys control this behaviour:
+
+| Settings key | Possible values | Description |
+| --- | --- | --- |
+| `btnMqttSendAll#` | `0` or `1` | Always send button events |
+| `btnMqttRetain#` | `0` or `1` | Set 'Retain' flag for the MQTT button event message |
+
+Or, by using the following build flags:
+
+| Build flag | Description |
+| --- | --- |
+| BUTTON**#**\_MQTT\_SEND\_ALL\_EVENTS | |
+| BUTTON\_MQTT\_SEND\_ALL\_EVENTS | Global setting for every button (unless, overriden by the BUTTON**#** flag) |
+| BUTTON**#**\_MQTT\_RETAIN | |
+| BUTTON\_MQTT\_RETAIN | Global setting for every button (unless, overriden by the BUTTON**#** flag) |
+
 
 # Relays
 

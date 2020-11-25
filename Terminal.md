@@ -102,8 +102,6 @@ This is a list of current settings with description and default values. '#' mean
 |apiEnabled|Should REST API be enabled?|0 (no) or 1 (yes)|0 (no)|
 |apiKey|API Key required for all REST API requests|HEX string|(auto-generated when saving from WebUI for the first time)|
 |apiRealTime|Should the API should respond with real time values or filtered ones?|0 (no) or 1 (yes)|0 (no)|
-|**BUTTONS**||||
-|btnDelay|Double click delay in milliseconds|an integer|500|
 |**DOMOTICZ**||||
 |dczEnabled|Should Domoticz be enabled?|0 (no) or 1 (yes)|1 (yes)|
 |dczTopicIn|Topic to send values to Domoticz||domoticz/in|

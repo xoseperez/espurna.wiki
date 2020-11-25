@@ -122,7 +122,7 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 | --- | --- | --- |
 | `btnProv#` | Provider ID, see [Providers](#Providers) | |
 | `btnGPIO#` | `0` ... `16` | GPIO for the specified provider |
-| `btnPress#` | Action ID, see [Actions](#Actions)) | What happens after 'Pressed' event |
+| `btnPress#` | Action ID, see [Actions](#Actions) | What happens after the 'Pressed' event |
 | `btnRlse#` |〃| 'Released' event |
 | `btnClick#` |〃| 'Click' event |
 | `btnDclk#` |〃| 'Double-click' event |
@@ -134,24 +134,25 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 | `btnLclkDel#` | Number of milliseconds | Timeout between 'Pressed' and 'Released' to trigger 'Long-click' event |
 | `btnLLclkDel#` | Number of milliseconds | Timeout between 'Pressed' and 'Released' to trigger 'Looong-click' event |
 
+Settings are loaded on the firmware boot.
+
 #### MQTT
 
-By default, MQTT client will report the button event *only* when it has an associated action. The following configuration keys control this behaviour:
-
-| Settings key | Possible values | Description |
-| --- | --- | --- |
-| `btnMqttSendAll#` | `0` or `1` | Always send button events |
-| `btnMqttRetain#` | `0` or `1` | Set 'Retain' flag for the MQTT button event message |
-
-Or, by using the following build flags:
+By default, MQTT client will report the button event *only* when it has an associated action. The following build flags control this behaviour:
 
 | Build flag | Description |
 | --- | --- |
-| BUTTON**#**\_MQTT\_SEND\_ALL\_EVENTS | |
-| BUTTON\_MQTT\_SEND\_ALL\_EVENTS | Global setting for every button (unless, overriden by the BUTTON**#** flag) |
-| BUTTON**#**\_MQTT\_RETAIN | |
-| BUTTON\_MQTT\_RETAIN | Global setting for every button (unless, overriden by the BUTTON**#** flag) |
+| BUTTONx\_MQTT\_SEND\_ALL\_EVENTS | |
+| BUTTON\_MQTT\_SEND\_ALL\_EVENTS | Global setting for every button (unless, overriden by the BUTTONx flag) |
+| BUTTONx\_MQTT\_RETAIN | |
+| BUTTON\_MQTT\_RETAIN | Global setting for every button (unless, overriden by the BUTTONx flag) |
 
+Or, to control this at runtime:
+
+| Settings key | Possible values | Description |
+| --- | --- | --- |
+| `btnMqttSendAll#` | `0` or `1` (default `0`) | Always send button events |
+| `btnMqttRetain#` | `0` or `1` (default `0`) | Set 'Retain' flag for the MQTT button event message |
 
 # Relays
 

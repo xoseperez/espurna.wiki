@@ -17,42 +17,24 @@ Of course, it's not as easy as it is doing a single flash, but I think it's wort
 
 ## Procedure
 
-Well, as the name says, you will have to flash over-the-air your device twice. The first time with the `espurna-X.X.X-espurna-core.bin` image and the second one with the specific image for your device. You can do the first OTA upgrade using Arduino OTA or via the web interface, just like you do now.
+Well, as the name says, you will have to flash over-the-air your device twice. The first time with the `espurna-X.X.X-core.bin` image and the second one with the specific image for your device. You can do the first OTA upgrade using any of the OTA methods.
 
-But for the second upgrade (from the core image to the final device image) only the Arduino OTA procedure is available at the moment. From the Arduino IDE you can build the image and flash it selecting the proper "Network Port" that points to your device (under "Tools > Port > Network ports").
+The actual .bin can only be flashed by:
+- [Manually, using the espota.py script](https://github.com/xoseperez/espurna/wiki/OTA#using-espotapy)
+- [Connecting via the telnet and typing `ota http://$local_http_server/firmware.bin`. Only plain HTTP is supported.](https://github.com/xoseperez/espurna/wiki/OTA#updating-from-the-terminal)
+- [Using WebUI (**only** when using -core-webui)](https://github.com/xoseperez/espurna/wiki/OTA#updating-via-http)
+- Running `env ESPURNA_IP=192.168.1.115 ESPURNA_AUTH=your_password pio run -e ... -t upload`
+- Selecting the proper "Network Port" in the Arduino IDE (under "Tools > Port > Network ports")
+<img src="images/arduino/arduino-ota.jpg" width="25%"/>
 
-![Arduino OTA](images/arduino/arduino-ota.jpg)
-
-If you are using PlatformIO you can build and flash the image providing the IP of the device as the Upload Port:
-
-```bash
-env ESPURNA_IP=192.168.1.115 ESPURNA_AUTH=password platformio run -e itead-sonoff-basic -t upload
-```
-
-Finally, if you are using PlatformIO, you can also use the ESPurna OTA Manager (still a beta feature) that will guide you through the process...
-
-Starting from 1.12.4 you can also upgrade de firmware from the Terminal providing the URL of an image. Check [Updating from the Terminal](https://github.com/xoseperez/espurna/wiki/OTA#updating-from-the-terminal).
+If you are using PlatformIO to build the firmware, you can also try using the [ESPurna OTA Manager (still a beta feature)](https://github.com/xoseperez/espurna/wiki/Espurna-OTA-Manager) that will guide you through the process...
 
 ## About ESPurna Core
 
-The ESPurna core image is basically a stripped-off version of the ESPurna firmware without several features that usually come bundled in. So, aside from the features that are not enabled by default, you don't have either:
+The ESPurna core image is basically a stripped-off version of the ESPurna firmware without several features that usually come bundled in. Currently, there are 4 variants:
+- `-core` with every module disabled, but: mDNS server, Telnet (no debug logs), Terminal commands, ArduinoOTA and WiFi
+- `-core-webui` with stock web server, to also allow [HTTP updates](https://github.com/xoseperez/espurna/wiki/OTA#updating-via-http)
+- `-core-smartconfig` to be used on initial setup, when device does not yet have WiFi credentials configured. This method requires a phone or PC that is connected to the 2.4Ghz network and a special Smartconfig provisioning app. 
+- `-core-wps` to be used on initial setup, when the device does not yet have WiFi credentials configured. This method requires WiFi router to support WPS feature.
 
-* Alexa support
-* Domoticz support
-* Home Assistant auto-discover
-* I2C support
-* MQTT
-* NTP sync
-* Web interface
-* HTTP API
-* Sensors
-* Scheduler
-* Thinkspeak support
-
-But you do have: 
-
-* mDNS
-* OTA
-* Telnet
-* Terminal
-* WiFi
+-

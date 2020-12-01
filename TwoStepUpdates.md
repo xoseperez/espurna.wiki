@@ -37,4 +37,4 @@ The ESPurna core image is basically a stripped-off version of the ESPurna firmwa
 - `-core-smartconfig` to be used on initial setup, when device does not yet have WiFi credentials configured. This method requires a phone or PC that is connected to the 2.4Ghz network and a special Smartconfig provisioning app. 
 - `-core-wps` to be used on initial setup, when the device does not yet have WiFi credentials configured. This method requires WiFi router to support WPS feature.
 
--
+---

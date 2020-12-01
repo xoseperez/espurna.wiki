@@ -22,7 +22,7 @@ Well, as the name says, you will have to flash over-the-air your device twice. T
 The actual .bin can only be flashed by:
 - [Manually, using the espota.py script](https://github.com/xoseperez/espurna/wiki/OTA#using-espotapy)
 - [Connecting via the telnet and typing `ota http://$local_http_server/firmware.bin`. Only plain HTTP is supported.](https://github.com/xoseperez/espurna/wiki/OTA#updating-from-the-terminal)
-- [Using WebUI (**only** when using -core-webui)](https://github.com/xoseperez/espurna/wiki/OTA#updating-via-http)
+- [Using WebUI or HTTP endpoint (**only** when using -core-webui)](https://github.com/xoseperez/espurna/wiki/OTA#updating-via-http)
 - Running `env ESPURNA_IP=192.168.1.115 ESPURNA_AUTH=your_password pio run -e ... -t upload`
 - Selecting the proper "Network Port" in the Arduino IDE (under "Tools > Port > Network ports")
 <img src="images/arduino/arduino-ota.jpg" width="25%"/>

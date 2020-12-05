@@ -501,12 +501,12 @@ void extraSetup() {
 ```cpp
 #if API_SUPPORT
     apiRegister("endpoint",
-        [](char * buffer, size_t len) {
+        [](ApiRequest& request) {
             DEBUG_MSG_P(PSTR("[PLUGIN] received GET request at "/api/endpoint"\n"));
-            snprintf_P(buffer, len, PSTR("%d"), someFunction()); // buffer contents will be sent back
+            request.send(someFunction()); // String'ified contents will be sent back
         },
-        [](const char * payload) {
-            DEBUG_MSG_P(PSTR("[PLUGIN] Wrong payload (%s)\n"), payload);
+        [](ApiRequest& request) {
+            DEBUG_MSG_P(PSTR("[PLUGIN] PUT request received form-data - value=%s)\n"), request.param(F("value")).c_str());
         }
     );
 #endif // API_SUPPORT == 1

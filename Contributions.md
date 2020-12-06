@@ -1,6 +1,6 @@
 This page gathers third party tools and procedures related to ESPurna (alphabetic order).
 
-* [Contol Sonoff with ESPurna from NR](https://flows.nodered.org/flow/09a82d9f7d1bddb22141e783c3067f82): Node-RED flow.
+* [Control Sonoff with ESPurna from NR](https://flows.nodered.org/flow/09a82d9f7d1bddb22141e783c3067f82): Node-RED flow.
 * [EspBuddy](https://github.com/soif/EspBuddy): Wrapper to easily upload (OTA or Serial), backup, batch query, monitor ESP8266 boards using Esptool.py, Espota.py and Platformio 
 * [espota-server](https://gitlab.com/stavros/espota-server): NoFUSS server to automatically upgrade ESPurna devices, without having to push firmware to each one separately.
 * [Espressif2Arduino](https://github.com/khcnz/Espressif2Arduino): Custom bootloader for ESP8266 devices (used within SonOTA)

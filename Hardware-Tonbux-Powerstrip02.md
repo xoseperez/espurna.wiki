@@ -27,6 +27,9 @@ It seems it has support for HLW8012, but it's unpopulated.
 
 ![Tonbux PowerStrip02 board](images/flashing/tonbux-powerstrip02-flash.jpg)
 
+### Notes
+Flashing the board by hand cannot be performed easily with a RPi (50mA) or Bus Pirate's (150mA) onboard power supply. If you have a spare AdaFruit Huzzah or similar laying around, the AP2112 outputs a constant 600mA, which allows sufficient power to enable flashing of the chip. This will then require you to connect the GND of your programmer to the common GND provided by your power supply. Also connect the CS / GPIO0 to the GND to enable programming.
+
 ## Issues
 
 *TODO*

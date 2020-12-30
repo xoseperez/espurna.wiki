@@ -21,20 +21,19 @@ The entry points are the URLs you can get or send values from/to. The represent 
 To know what API entry points you can use there is a special URL that summarizes them:
 
 ```
-$ curl http://192.168.1.108/apis?apikey=C62ED7BE7593B658
-relay0 -> /api/relay/0
-relay1 -> /api/relay/1
-temperature -> /api/temperature
-humidity -> /api/humidity
+$ curl -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/list
+/api/relay/+
+/api/temperature
+/api/humidity
 ```
 
-You can also enter this URL in the web browser (http://192.168.1.108/apis?apikey=C62ED7BE7593B658).
+You can also enter this URL in the web browser (http://192.168.1.108/apis?apikey=C62ED7BE7593B658), but it is not recommended.
 
-Also, you can specify you want the output in JSON format (to use it from a web app, for instance):
+Some APIs support JSON output when "Accept" header is set to "application/json". For instance:
 
 ```
-$ curl -H "Accept: application/json" http://192.168.1.108/apis?apikey=C62ED7BE7593B658
-{ "relay0":"/api/relay/0","temperature":"/api/temperature","humidity":"/api/humidity"}
+$ curl -H "Api-Key: C62ED7BE7593B658" -H "Accept: application/json" http://192.168.1.108/api/relay
+{"relayStatus":[0,0]}
 ```
 
 ## Relay management
@@ -42,26 +41,26 @@ $ curl -H "Accept: application/json" http://192.168.1.108/apis?apikey=C62ED7BE75
 You can query or set the relay status using the REST API. To query the relay status you have to issue a GET request like the previous one to the relay entry point:
 
 ```
-$ curl -H "Accept: application/json" http://192.168.1.108/api/relay/0?apikey=C62ED7BE7593B658
-{ "relay0": 1}
+$ curl -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/relay/0
+1
 ```
 
 To change the relay status you have to send a PUT request with the new value in the "value" parameter. This new value can be 0 to turn it off, 1 to turn it on or 2 to toggle it:
 
 ```
-$ curl -X PUT -H "Accept: application/json" http://192.168.1.108/api/relay/0 --data "apikey=C62ED7BE7593B658&value=2"
-{ "relay0": 0}
-$ curl -X PUT -H "Accept: application/json" http://192.168.1.108/api/relay/0 --data "apikey=C62ED7BE7593B658&value=2"
-{ "relay0": 1}
+$ curl -X PUT -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/relay/0 --data "value=toggle"
+0
+$ curl -X PUT -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/relay/0 --data "value=toggle"
+1
 ```
 
 You can also change the relay status via a GET request, when "Restful API" setting is OFF:
 
 ```
+$ curl -H "Api-Key: C62ED7BE7593B658" "http://192.168.1.108/api/relay/0?value=2"
+0
 $ curl "http://192.168.1.108/api/relay/0?apikey=C62ED7BE7593B658&value=2"
-relay0 => 0
-$ curl "http://192.168.1.108/api/relay/0?apikey=C62ED7BE7593B658&value=2"
-relay0 => 1
+1
 ```
 
 ## Color changing
@@ -69,8 +68,8 @@ relay0 => 1
 From version 1.7.0 if your device has an RGB light source you can control the color via API too (both GET and PUT, "%23" is the URL encoded value for '#'):
 
 ```
-$ curl -X PUT -H "Accept: application/json" http://192.168.1.108/api/rgb --data "apikey=C62ED7BE7593B658&value=%23FF0000"
-{ "rgb": "#FF0000" }
+$ curl -X PUT -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/rgb --data "value=%23FFEFFE"
+#FFEFFE
 $ curl "http://192.168.1.108/api/rgb?apikey=C62ED7BE7593B658&value=%23FF0000"
 #FF0000
 ```
@@ -82,9 +81,9 @@ You can also change the color using the `hsv`, `kelvin` and `mired` entry points
 You can set individual channel values using the `channel` entry point:
 
 ```
-$ curl -X PUT -H "Accept: application/json" http://192.168.1.108/api/channel/0 --data "apikey=C62ED7BE7593B658&value=128"
-{ "channel/0": "#FF0000" }
-$ curl "http://192.168.1.108/api/channel/0?apikey=C62ED7BE7593B658&value=128"
+$ curl -X PUT -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/channel/0 --data "value=128"
+#FF0000
+$ curl -H "Api-Key: C62ED7BE7593B658" "http://192.168.1.108/api/channel/0?value=128"
 128
 ```
 
@@ -93,8 +92,8 @@ $ curl "http://192.168.1.108/api/channel/0?apikey=C62ED7BE7593B658&value=128"
 Sensor values can be queried in the same fashion using GET requests:
 
 ```
-$ curl -H "Accept: application/json" http://192.168.1.108/api/temperature?apikey=C62ED7BE7593B658
-{ "temperature": 21.5 }
+$ curl -H "Api-Key: C62ED7BE7593B658" http://192.168.1.108/api/temperature
+21.5
 ```
 
 ## Examples using Postman
@@ -117,8 +116,6 @@ $key= 'apikey=F7DDDA33EEAFGB'
 # depending on your device you can add more relays or sensors
 $request = 'api/relay/0'
 $headers = New-Object 'System.Collections.Generic.Dictionary[[string],[string]]'
-# I like to get a JSON result, so that we can use the returned objects immediately
-$headers.Add('Accept','application/json')
 
 # build the string we will use to query the device
 $uri = $base+$request+ '?' + $key

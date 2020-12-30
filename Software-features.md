@@ -3,7 +3,7 @@ This page describes software features of ESPurna.
 ## Enabling features
 
 You can enable or disable some of the features by using C preprocessor build flags (`-D`), during build time ie: `-DMQTT_SUPPORT=0` will not include MQTT support, as per below tables.  
-Similar effect can be achieved by editing `code/espurna/config/custom.h` and adding `#define MQTT_SUPPORT=0`.
+Similar effect can be achieved by editing `code/espurna/config/custom.h` and adding `#define MQTT_SUPPORT 0`.
 
 > Tables list all options that can be supplied during runtime. Some are not documented well - feel free to enhance this page.
 

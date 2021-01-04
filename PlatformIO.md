@@ -2,7 +2,7 @@
 
 ## Installing PlatformIO
 
-> **NOTICE:** Python 3.6 is the minimum supported version.
+> **NOTICE:** Python 3.7 is the minimum supported version.
 
 Refer to the latest platformio-core documentation and follow the instructions for your platform:
 https://docs.platformio.org/en/latest/core/installation.html

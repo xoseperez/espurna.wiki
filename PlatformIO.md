@@ -44,6 +44,17 @@ Wire your board (check the [Hardware page](Hardware)) and flash the firmware (wi
 $ env ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC" pio run -e esp8266-1m-base -t upload
 ```
 
+### macOS Big Sur
+
+> **Notice:** Only affected version is esptool==2.8, ref. https://github.com/espressif/esptool/issues/540
+
+Either use an additional setting for the env:
+```
+platform_packages =
+    platformio/tool-esptoolpy @ ~1.30000.0
+ ```
+Or, install [esptool>=3.0](https://pypi.org/project/esptool/) via pip and manually call the updated version.
+
 ## Libraries
 
 PlatformIO will take care of the library dependencies. The first time you run the build process it will fetch and install all the libraries required by ESPurna in the specified versions.

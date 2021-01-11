@@ -12,9 +12,14 @@ Of course, you will also need a binary image of the ESPurna firmware. Pre-built 
 __If you haven't already, consider backing up your stock firmware!__
 __[Backup the stock firmware](https://github.com/xoseperez/espurna/wiki/Backup)__
 
-To flash the image you will need to boot your board in flash mode. The procedure is exactly the same as when you are getting ready to flash a new image and it will depend on your device. Check the [supported hardware page](https://github.com/xoseperez/espurna/wiki/Hardware) for instructions.
+To flash the image you will need to start your board in bootloader mode. The procedure is exactly the same as when you are getting ready to flash a new image and it will depend on your device. Check the [supported hardware page](https://github.com/xoseperez/espurna/wiki/Hardware) for instructions.
 
-esptool will hard reset after each operation so unless GPIO0 is still connected to ground you will need reenter boot mode manually every time you want to do backup, erase or write flash.
+You will need to connect GPIO0 with the GND, power the device ON and disconnect the GPIO0. After that, the device should be ready to flash. However, in case you are using a development board like the NodeMCU or Wemos, esptool.py will be able to automatically put the board in the bootloader mode when issuing any command and there is no need to wire GPIO0 manually.
+
+Note that esptool.py will hard reset after each operation and the device needs to be reset to enter the bootloader mode again.
+
+Refer to ESP8266 Arduino Core documentation for more info about the serial connection:
+- https://arduino-esp8266.readthedocs.io/en/stable/boards.html
 
 ## Erase the flash
 

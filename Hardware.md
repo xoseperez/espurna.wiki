@@ -12,7 +12,9 @@ This is the official list of supported hardware for the ESPurna firmware. The ha
 
 ## Generic hardware
 
-- Check out the [Configuration guide](Buttons-and-switches)
+- [Set up the device for flashing](Binaries#set-up-your-device)
+
+- [Check out the configuration guide](Buttons-and-switches)
 
 - Make sure to search for hardware configuration in the `hardware.h`!  
 https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h

@@ -46,13 +46,27 @@ Or, using the following flags we will set up a switch on GPIO5 (with internal pu
 
 > Available since version 1.15.0
 
-By default, buttons can only use ESP8266 GPIOs. However, we support additional 'providers' by setting `BUTTONx_PROVIDER` build flag or changing `btnProvx`, replacing `x` with the correct button index and setting it at runtime with the corresponding integer value of the provider:
+By default, buttons can only use ESP8266 GPIOs. However, we support additional 'providers' by setting `BUTTONx_PROVIDER` build flag or changing `btnProvX`, replacing `x` with the correct button index and setting it at runtime with the corresponding integer value of the provider:
 
-| Build flag | Description |
-| --- | --- |
-| BUTTON\_PROVIDER\_GENERIC | Generic GPIO (value: `0`) |
-| BUTTON\_PROVIDER\_MCP23S08 | MCP23S08 - SPI-driven GPIO expander (value: `1`). Requires `MCP23S08_SUPPORT=1`. |
-| BUTTON\_PROVIDER\_ANALOG | Resistor ladder support. For more info, see **[#2357](https://github.com/xoseperez/espurna/pull/2357/files)** (value: `2`). Specific `analogRead()` value that will trigger the button press can be configured via `BUTTON#_ANALOG_LEVEL` |
+| Build flag | Settings key | Description |
+| --- | --- | --- |
+| BUTTONx\_PROVIDER | btnProvX | |
+
+#### Provider types
+
+| Build flag | Settings key | Description |
+| --- | --- | --- |
+| BUTTON\_PROVIDER\_NONE | | No-op provider type |
+| BUTTON\_PROVIDER\_GPIO | | Generic GPIO (value: `1`) |
+
+| BUTTON\_PROVIDER\_ANALOG | | Resistor ladder support. For more info, see **[#2357](https://github.com/xoseperez/espurna/pull/2357/files)** (value: `2`). Specific `analogRead()` value that will trigger the button press can be configured via `BUTTON#_ANALOG_LEVEL` |
+
+
+#### GPIO provider
+
+| Build flag | Settings key | Description |
+| --- | --- | --- |
+| BUTTONx\_PIN\_TYPE | btnGPIOType | One of the GPIO\_TYPE\_x flags (default: `GPIO_TYPE_HARDWARE`) |
 
 ### Events
 

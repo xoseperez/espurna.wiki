@@ -50,17 +50,15 @@ By default, buttons can only use ESP8266 GPIOs. However, we support additional '
 
 | Build flag | Settings key | Description |
 | --- | --- | --- |
-| BUTTONx\_PROVIDER | btnProvX | |
+| BUTTONx\_PROVIDER | btnProvX | (default: `BUTTON_PROVIDER_GPIO`) |
 
 #### Provider types
 
-| Build flag | Settings key | Description |
+| Build flag | Settings value | Description |
 | --- | --- | --- |
-| BUTTON\_PROVIDER\_NONE | | No-op provider type |
-| BUTTON\_PROVIDER\_GPIO | | Generic GPIO (value: `1`) |
-
-| BUTTON\_PROVIDER\_ANALOG | | Resistor ladder support. For more info, see **[#2357](https://github.com/xoseperez/espurna/pull/2357/files)** (value: `2`). Specific `analogRead()` value that will trigger the button press can be configured via `BUTTON#_ANALOG_LEVEL` |
-
+| BUTTON\_PROVIDER\_NONE | `0` | No-op provider type |
+| BUTTON\_PROVIDER\_GPIO | `1` | Generic GPIO |
+| BUTTON\_PROVIDER\_ANALOG `2` | Resistor ladder support. For more info, see **[#2357](https://github.com/xoseperez/espurna/pull/2357/files)**. Specific `analogRead()` value that will trigger the button press can be configured via `BUTTON#_ANALOG_LEVEL` |
 
 #### GPIO provider
 

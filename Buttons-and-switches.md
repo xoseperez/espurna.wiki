@@ -108,10 +108,11 @@ To every event, one of the following actions can be assigned:
 |BUTTON\_ACTION\_RESET | Reboot the device|
 |BUTTON\_ACTION\_FACTORY | Erase settings and reboot|
 |BUTTON\_ACTION\_WPS | Save new WiFi connection settings via WPS|
-|BUTTON\_ACTION\_SMART_CONFIG | Save new WiFi connection settings via SmartConfig|
-|BUTTON\_ACTION\_DIM_UP | Lights: increase brightness|
-|BUTTON\_ACTION\_DIM_DOWN | Lights: decrease brightness|
-|BUTTON\_ACTION\_DISPLAY_ON | Thermostat: toggle display|
+|BUTTON\_ACTION\_SMART\_CONFIG | Save new WiFi connection settings via SmartConfig|
+|BUTTON\_ACTION\_DIM\_UP | Lights: increase brightness|
+|BUTTON\_ACTION\_DIM\_DOWN | Lights: decrease brightness|
+|BUTTON\_ACTION\_DISPLAY\_ON | Thermostat: toggle display|
+|BUTTON\_ACTION\_CUSTOM | Custom action (must be implemented by the module / user) |
 
 Button 1 has the following defaults:
 ```cpp
@@ -136,6 +137,7 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 | --- | --- | --- |
 | `btnProv#` | Provider ID, see [Providers](#Providers) | |
 | `btnGPIO#` | `0` ... `16` | GPIO for the specified provider |
+| `btnGPIOType#` | `0` ... `2` | GPIO type, when btnProv# is set to GPIO provider |
 | `btnMode#` | `0` for Pushbutton or `1` for Switch (Pushbutton by default) | |
 | `btnDefVal#` | `0` for LOW, `1` for HIGH or `2` to set the value at boot from the current reading | |
 | `btnPinMode#` | `0` for INPUT, `1` for INPUT_PULLUP or `2` INPUT_PULLDOWN | |
@@ -192,6 +194,24 @@ Each relay can operate in one of the following modes defined by `RELAYx_TYPE`:
 ON and OFF actions can be delayed for a specified time in milliseconds:
 - `RELAYx_DELAY_ON`
 - `RELAYx_DELAY_OFF`
+
+## Settings
+
+| Settings key | Possible values | Description |
+| --- | --- | --- |
+| `relayProv#` | Provider ID, see [Providers](#Providers) | |
+| `relayName#` | String | Name that will be displayed in the WebUI |
+| `relayType#` | `0` ... `3` | Relay type, one of `RELAY_TYPE_NORMAL`, `RELAY_TYPE_INVERSE`, `RELAY_TYPE_LATCHED` or `RELAY_TYPE_LATCHED_INVERSE` |
+| `relayGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |
+| `relayResetGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider and relay type is `LATCHED` |
+| `relayGPIOType#` | `0` ... `2` | GPIO type, when relayProv# is set to GPIO provider |
+| `relayPulse#` | `0` ... `2` | RELAY\_PULSE\_NONE, RELAY\_PULSE\_OFF or RELAY\_PULSE\_ON |
+| `relayTime#` | Time (ms) | Time after which relay switch back to the 'normal' mode |
+| `relayPulse#` | String | Name that will be displayed in the WebUI |
+| `relayDummy` | `0` ... `32` | Number of virtual / dummy relays without any provider attached |
+| `relayDelayInterlock` | Time (ms) | When relay is in SYNC mode, wait for the specified time until the next relay changes status (default: `0`) |
+| `relayFloodTime` | Time (seconds) | Window for when relay may change it's status (default: `3.0`) |
+| `relayFloodChanges` | Number | Maximum amount of relay status changes that may happen during the 'flood window' (default: `5`) |
 
 # LEDs
 

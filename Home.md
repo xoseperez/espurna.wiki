@@ -13,7 +13,7 @@ It uses the Arduino Core for ESP8266 framework and a number of 3rd party librari
 <br />
 [![gitter](https://img.shields.io/gitter/room/tinkermant-cat/espurna.svg)](https://gitter.im/tinkerman-cat/espurna)
 [![twitter](https://img.shields.io/twitter/follow/xoseperez.svg?style=social)](https://twitter.com/intent/follow?screen_name=xoseperez)
-[![github](https://img.shields.io/github/followers/mcspr?label=mcspr&style=social)](https://github.com/mcspr)
+[![github](https://img.shields.io/github/followers/mcspr?label=%40mcspr&style=social)](https://github.com/mcspr)
 
 ---
 

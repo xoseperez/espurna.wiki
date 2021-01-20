@@ -190,8 +190,12 @@ Each relay can operate in one of the following modes defined by `RELAYx_TYPE`:
 ``#define RELAY1_TYPE       RELAY_TYPE_NORMAL`` defines that relay 1 is RELAY_TYPE_NORMAL
 
 ON and OFF actions can be delayed for a specified time in milliseconds:
-- `RELAYx_DELAY_ON`
-- `RELAYx_DELAY_OFF`
+- `RELAYx_DELAY_ON` (defaults to 0)
+- `RELAYx_DELAY_OFF` (defaults to 0)
+
+Pulse mode and time can also be set at build time:
+- `RELAYx_PULSE_MODE` (defaults to `RELAY_PULSE_MODE`)
+- `RELAYx_PULSE_TIME` (float, time in seconds. defaults to 0.0)
 
 ## Settings
 
@@ -203,9 +207,9 @@ ON and OFF actions can be delayed for a specified time in milliseconds:
 | `relayGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |
 | `relayResetGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider and relay type is `LATCHED` |
 | `relayGPIOType#` | `0` ... `2` | GPIO type, when relayProv# is set to GPIO provider |
-| `relayPulse#` | `0` ... `2` | RELAY\_PULSE\_NONE, RELAY\_PULSE\_OFF or RELAY\_PULSE\_ON |
-| `relayTime#` | Time (ms) | Time after which relay switch back to the 'normal' mode |
-| `relayPulse#` | String | Name that will be displayed in the WebUI |
+| `relayPulse#` | `0` ... `2` or strings `none`, `off` or `on` | RELAY\_PULSE\_NONE, RELAY\_PULSE\_OFF or RELAY\_PULSE\_ON |
+| `relayTime#` | Time (seconds) | Time after which relay switch back to the 'normal' mode |
+| `relayName#` | String | Name that will be displayed in the WebUI |
 | `relayDummy` | `0` ... `32` | Number of virtual / dummy relays without any provider attached |
 | `relayDelayInterlock` | Time (ms) | When relay is in SYNC mode, wait for the specified time until the next relay changes status (default: `0`) |
 | `relayFloodTime` | Time (seconds) | Window for when relay may change it's status (default: `3.0`) |

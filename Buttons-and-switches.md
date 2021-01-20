@@ -207,8 +207,8 @@ Pulse mode and time can also be set at build time:
 | `relayGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |
 | `relayResetGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider and relay type is `LATCHED` |
 | `relayGPIOType#` | `0` ... `2` | GPIO type, when relayProv# is set to GPIO provider |
-| `relayPulse#` | `0` ... `2` or strings `none`, `off` or `on` | RELAY\_PULSE\_NONE, RELAY\_PULSE\_OFF or RELAY\_PULSE\_ON |
-| `relayTime#` | Time (seconds) | Time after which relay switch back to the 'normal' mode |
+| `relayPulse#` | `0`, `1` or `2` <br/> `none`, `off` or `on` | `0` / `none` disables pulse mode. Otherwise, set normal mode to either `off` or `on` |
+| `relayTime#` | Time (seconds) | Time after which the relay will switch back to the 'normal' mode |
 | `relayName#` | String | Name that will be displayed in the WebUI |
 | `relayDummy` | `0` ... `32` | Number of virtual / dummy relays without any provider attached |
 | `relayDelayInterlock` | Time (ms) | When relay is in SYNC mode, wait for the specified time until the next relay changes status (default: `0`) |

@@ -18,6 +18,8 @@ Once the ESPurna powered device is connected to your MQTT broker of choice, it's
 | --- | --- | --- |
 | `HOMEASSISTANT_SUPPORT` | Enable Home Assistant module | `MQTT_SUPPORT` |
 | `HOMEASSISTANT_ENABLED` | Send MQTT discovery message | `0` (off) |
+| `HOMEASSISTANT_PREFIX` | MQTT topic prefix for the configuration messages | `homeassistant` |
+| `HOMEASSISTANT_RETAIN` | Perist configuration message in the broker | `1` (on) |
 
 ### Home Assistant
 

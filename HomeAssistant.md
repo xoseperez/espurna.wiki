@@ -8,7 +8,7 @@ Once the ESPurna powered device is connected to your MQTT broker of choice, it's
 
 > Note: Integration with Home Assistant is done using "MQTT platform", not "MQTT-JSON platform". Each message is sent to it's own topic. This means you should **disable "JSON payload"** in the ESPurna MQTT tab to make it work.
 
-> Note: If [Discovery](https://www.home-assistant.io/components/discovery/) component is configured and Alexa emulation is enabled on the device, Home Assistant will discover ESPurna as WeMo switch / light.
+> Note: If [Discovery](https://www.home-assistant.io/integrations/discovery/) integration is configured and Alexa emulation is enabled on the device, Home Assistant will discover ESPurna as WeMo switch / light.
 
 ## Basic configuration
 
@@ -23,7 +23,7 @@ Once the ESPurna powered device is connected to your MQTT broker of choice, it's
 
 ### Home Assistant
 
-First make sure your Home Assistant instance connects to the same broker you connected the ESPurna device. You can read the [Home Assistant MQTT](https://home-assistant.io/components/mqtt/) page for a full explanation of the process but you will basically have to add these lines to your configuration.yaml file:
+First make sure your Home Assistant instance connects to the same broker you connected the ESPurna device. You can read the [Home Assistant MQTT](https://home-assistant.io/integrations/mqtt/) page for a full explanation of the process but you will basically have to add these lines to your configuration.yaml file:
 
 ```yaml
 mqtt:
@@ -66,11 +66,11 @@ Discovery topic has the following format:
 > {**haPrefix**}/{**switch** or **light**}/{**hostname**}\_{**switch** or **light** index}/config
 
 For example:
-> homeassistant/switch/ESPURNA-820501_0/config
+> homeassistant/switch/espurna\_820501\_relay\_0/config
 
-Discovery topic is sent to the MQTT broker with `retained` flag enabled. To disable discovery manually, send empty message with `retained` flag to the discovery topic.
+If discovery message is sent to the MQTT broker with the `retained` flag enabled, the subscriber will receive the message even when the ESPurna device is offline. To disable discovery manually, simply send an empty message with `retained` flag to the discovery topic.
 
-Home Assistant will keep discovered devices until the next restart.
+Home Assistant will keep discovered devices that were configured with using an entity registry.
 
 ## Manual configuration 
 

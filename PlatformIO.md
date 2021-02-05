@@ -4,11 +4,14 @@
 
 > **NOTICE:** Python 3.7 is the minimum supported version.
 
-Refer to the latest platformio-core documentation and follow the instructions for your platform:
+Refer to the latest platformio-core documentation and follow the instructions for your platform:  
 https://docs.platformio.org/en/latest/core/installation.html
 
-By default, PlatformIO does not add `pio` / `platformio` command to the system PATH variable:
+By default, PlatformIO does not add `pio` / `platformio` command to the system PATH variable:  
 https://docs.platformio.org/en/latest/core/installation.html#piocore-install-shell-commands
+
+But, it is possible to use [Python's venv](https://docs.python.org/3/library/venv.html) 'activate' scripts (depends on the platform) to allow the use of `pio` command in the shell:  
+https://docs.python.org/3/library/venv.html#creating-virtual-environments
 
 ## Building
 

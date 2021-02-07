@@ -49,14 +49,21 @@ $ env ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC" pio run -e esp8266-1m-base -t upload
 
 ### macOS Big Sur
 
-> **Notice:** Only affected version is esptool==2.8, ref. https://github.com/espressif/esptool/issues/540
+PlatformIO's compatibility issues are fixed since espressif8266 version 2.6.3:
+```
+platform =
+    platformio/espressif8266 @ >=2.6.3
+```
 
-Either use an additional setting for the env:
+As an alternative, it is possible to override an older version of the tool-esptoolpy:
 ```
 platform_packages =
     platformio/tool-esptoolpy @ ~1.30000.0
  ```
-Or, install [esptool>=3.0](https://pypi.org/project/esptool/) via pip and manually call the updated version.
+
+Or, install [esptool>=3.0](https://pypi.org/project/esptool/) via `pip` and manually call the updated version.
+
+For more information, see https://github.com/espressif/esptool/issues/540
 
 ## Libraries
 

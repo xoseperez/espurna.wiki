@@ -108,7 +108,7 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 | | `DEBUG_PORT` | (default: `Serial`), can also be set to `Serial1` to enable Output-only mode on `GPIO2` to free up `GPIO1` and `GPIO3` for other use. |
 | Serial port speed | `SERIAL_BAUDRATE` | (default: `115200`) |
 | Add timestamp to debug messages?| `DEBUG_ADD_TIMESTAMP` | (default: `1` - on) |
-| | `SERIAL_RX_BAUDRATE` | (default: `115200` |
+| | `SERIAL_RX_BAUDRATE` | (default: `115200`) |
 | Debug over UDP (Syslog)| `DEBUG_UDP_SUPPORT` | Enable debugging mode over UDP (default: `0` - off) |
 | Debug over Telnet | `DEBUG_TELNET_SUPPORT` | Use Telnet output for debugging (default: same as `TELNET_SUPPORT`) |
 | Debug panel in WebUI | `DEBUG_WEB_SUPPPORT` | Use ws connection for debugging (default: same as `WEB_SUPPORT`) |
@@ -127,8 +127,8 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-| IR Receiver GPIO | `IR_RX_PIN` | #define IR_RX_PIN 4 |
-| IR Transmit GPIO | `IR_TX_PIN` | #define IR_RX_PIN 5 |
+| IR Receiver GPIO | `IR_RX_PIN` | `#define IR_RX_PIN 4` |
+| IR Transmit GPIO | `IR_TX_PIN` | `#define IR_TX_PIN 5` |
 | | `IR_BUTTON_SET` | Which of the predefined IR button sets to use. One of: <br> - `1` - Original MagicLed controller (default) <br>  - `2` - Alternative controller shipped with another variant of MagicLed controllers  |
 
 ## MQTT settings

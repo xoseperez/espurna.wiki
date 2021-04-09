@@ -78,14 +78,12 @@ Core libraries:
 * Hristo Gochkov's [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
 * Hristo Gochkov's [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer)
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
-* Maxim Prokhorov's fork of Xose Pérez's [JustWifi](https://github.com/mcspr/justwifi)
 
 Optional libraries, depending on specific ...\_SUPPORT flags:
 
 * Joël Gähwiler's [Arduino MQTT](https://github.com/256dpi/arduino-mqtt) <sup> [[1]](#footnote1)</sup>
 * Nick O'Leary's [PubSubClient](https://github.com/knolleary/pubsubclient) <sup> [[1]](#footnote1)</sup>
 * Pascal Kurtansky's [Brzo I2C](https://github.com/pasko-zh/brzo_i2c) <sup> [[2]](#footnote2)</sup>
-* Xose Pérez's [FauxmoESP](https://bitbucket.org/xoseperez/fauxmoesp.git)
 * Xose Pérez's [HLW8012](https://bitbucket.org/xoseperez/hlw8012.git) <sup> [[3]](#footnote3)</sup>
 * Xose Pérez's [my92xx](https://github.com/xoseperez/my92xx) <sup> [[4]](#footnote4)</sup>
 * Xose Pérez's [NoFUSS](https://bitbucket.org/xoseperez/nofuss.git)
@@ -96,9 +94,10 @@ Optional libraries, depending on specific ...\_SUPPORT flags:
 * Maxim Prokhorov's fork of Xose Pérez's [RPNLib](https://github.com/mcspr/rpnlib) <sup> [[5]](#footnote5)</sup>
 * [@1technophile](https://github.com/1technophile) fork of Suat Özgür's [RCSwitch](https://github.com/1technophile/rc-switch) <sup> [[6]](#footnote6)</sup>
 
-Button management and settings storage inspired by:
+Button management, WiFi control and settings storage inspired by:
 
 * Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git)
+* Xose Pérez's [JustWifi](https://github.com/xoseperez/justwifi.git)
 * The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis)
 
 At last, legacy libraries for Core 2.3.0 (deprecated, only matters when building using `platform = espressif8266@1.5.0`):

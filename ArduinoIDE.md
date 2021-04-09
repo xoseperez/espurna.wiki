@@ -52,11 +52,11 @@ In case the library is missing from the Library Manager, you would need to manua
 * Hristo Gochkov's [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
 * Hristo Gochkov's [ESPAsyncWebServer](https://github.com/me-no-dev/ESPAsyncWebServer)
 * Xose Pérez's [EEPROM Rotate](https://github.com/xoseperez/eeprom_rotate/)
-* Maxim Prokhorov's fork of Xose Pérez's [JustWifi](https://github.com/mcspr/justwifi.git)
 
-Button management and settings storage inspired by:
+Button management, WiFi control and settings storage inspired by:
 
 * Xose Pérez's [DebounceEvent](https://bitbucket.org/xoseperez/debounceevent.git) (**Notice!** No need to install)
+* Xose Pérez's [JustWifi](https://github.com/xoseperez/justwifi.git) (**Notice!** No need to install)
 * The PatternAgents (et al.) [Embedis](https://github.com/thingSoC/embedis) (**Notice!** No need to install)
 
 #### Optional libraries, depending on specific ...\_SUPPORT flags ####

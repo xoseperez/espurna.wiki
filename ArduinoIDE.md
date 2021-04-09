@@ -98,7 +98,7 @@ Depending on your level of GIT confidence you can check out the repositories for
 | arduino-mqtt | https://github.com/256dpi/arduino-mqtt | https://github.com/256dpi/arduino-mqtt/archive/196556b6.zip|
 | pubsubclient | https://github.com/knolleary/pubsubclient | https://github.com/knolleary/pubsubclient/archive/v2.8.zip|
 | Brzo I2C | https://github.com/pasko-zh/brzo_i2c | https://github.com/pasko-zh/brzo_i2c/archive/1.3.3.zip |
-| fauxmo ESP | https://bitbucket.org/xoseperez/fauxmoesp | https://bitbucket.org/xoseperez/fauxmoesp/get/3.1.1.zip|
+| fauxmo ESP | https://github.com/vintlabs/fauxmoESP | https://github.com/vintlabs/fauxmoESP/archive/refs/tags/3.4.zip |
 | HLW8012 | https://github.com/xoseperez/hlw8012 | https://github.com/xoseperez/hlw8012/archive/1.1.0.zip|
 | my92xx | https://github.com/xoseperez/my92xx | https://github.com/xoseperez/my92xx/archive/3.0.1.zip|
 | nofuss | https://bitbucket.org/xoseperez/nofuss | https://bitbucket.org/xoseperez/nofuss/get/0.3.0.zip|

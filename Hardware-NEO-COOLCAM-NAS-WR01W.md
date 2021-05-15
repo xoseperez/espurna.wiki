@@ -29,6 +29,9 @@ So the best option you have is to remove the top layer by desolder the 6 pads th
 
 ![NEO COOLCAM - Pads](images/flashing/neo-coolcam-nas-wr01w-pads.jpg)
 
+Thanks to **[@ilker-aktuna](https://github.com/ilker-aktuna)** for suggesting a video walkthrough of the process:  
+https://www.youtube.com/watch?v=CV8Y61gEQpQ ([#2450](https://github.com/xoseperez/espurna/issues/2450))
+
 ## Connectivity and build flags
 Use an UART board for serial connection and flashing. 
 Connect wires as follows:

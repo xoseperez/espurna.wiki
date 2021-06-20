@@ -2,6 +2,10 @@
 
 ## Prerequisites
 
+> **NOTICE:** Python 3.7 is the minimum supported version  
+
+> **NOTICE:** PlatformIO installer might not always use the system Python 
+
 ### Installing git
 
 `git` is used to manage library dependencies:  
@@ -9,16 +13,16 @@ https://git-scm.com/downloads
 
 ### Installing PlatformIO
 
-> **NOTICE:** Python 3.7 is the minimum supported version   
-
 Refer to the latest platformio-core documentation and follow the instructions for your platform:  
 https://docs.platformio.org/en/latest/core/installation.html
 
-By default, PlatformIO does not add `pio` / `platformio` command to the system PATH variable:  
+By default, PlatformIO does not add `pio` / `platformio` command to the system PATH variable ([but, it is a recommended option for Windows installations](https://docs.platformio.org/en/latest/faq.html#faq-install-python)):  
 https://docs.platformio.org/en/latest/core/installation.html#piocore-install-shell-commands
 
-But, it is possible to use [Python's venv](https://docs.python.org/3/library/venv.html) 'activate' scripts (depends on the platform) to allow the use of `pio` command in the shell:  
+Otherwise, it is possible to use [Python's venv](https://docs.python.org/3/library/venv.html) 'activate' / 'activate.bat' / 'activate.ps1' scripts (depends on the platform) to allow the use of `python` and `pio` commands in the shell:  
 https://docs.python.org/3/library/venv.html#creating-virtual-environments
+
+Common location of the platformio installation is `~/.platformio/penv/Scripts/`
 
 ## Building
 

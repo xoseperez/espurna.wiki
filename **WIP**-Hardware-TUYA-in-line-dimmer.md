@@ -37,7 +37,7 @@ To flash, the fourth pin 'Flash' needs to be held at GND before power applied an
 ![Data pins](https://user-images.githubusercontent.com/3661426/69183265-9d02b400-0b0a-11ea-8d4a-f00c26a046bb.jpg)
 
 ## Mods
-
+With reference to https://github.com/xoseperez/espurna/issues/2422#issuecomment-862749055
 
 ```
     // Buttons

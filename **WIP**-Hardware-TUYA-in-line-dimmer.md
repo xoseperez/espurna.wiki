@@ -37,7 +37,7 @@ To flash, the fourth pin 'Flash' needs to be held at GND before power applied an
 ![Data pins](https://user-images.githubusercontent.com/3661426/69183265-9d02b400-0b0a-11ea-8d4a-f00c26a046bb.jpg)
 
 ## Mods
-With reference to https://github.com/xoseperez/espurna/issues/2422#issuecomment-862749055
+With reference to [#2422](https://github.com/xoseperez/espurna/issues/2422#issuecomment-862749055) the built-in hardware button can be re-configured to allow local ON/OFF and dimming. But cutting the track on the back, you'll lose the ability to flash directly at the TX/RX pins, but you can run a wire from the switch to `GPIO0` on the TYWE3S. Using the definition below, a 3-10 second long press will toggle the output, double click will dim and triple click will brighten. I disabled `click` and `press` so it didn't accidentally toggle during a double/triple click event.   
 
 ```
     // Buttons

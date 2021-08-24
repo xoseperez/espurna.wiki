@@ -98,7 +98,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [Tonbux Powerstrip02](Hardware-Tonbux-Powerstrip02) | `TONBUX_POWERSTRIP02` | 4 AC Outlets + 4 USB Charging Ports |
 | [Teckin SP10](Hardware-Teckin-SP10) | `TECKIN_S21` | Power plug |
 | [Teckin SP20](Hardware-Teckin-SP20) | `TECKIN_SP20` | Power plug w/ power metering |
-| [Teckin SP21](Hardware-Teckin-SP21) | `TECKIN_S21` | Power plug |
+| [Teckin SP21](Hardware-Teckin-SP21) | `TECKIN_S21` | Power plug, newer versions do not have a ESP8266 thus they are not compatible with ESPurna |
 | [Teckin SP22 (v1.4)](Hardware-Teckin-SP22_V14) | `TECKIN_SP22_V14` | Power plug w/ power metering |
 | [Teckin SP23 (v1.3)](Hardware-Teckin-SP23_V13) | `TECKIN_SP23_V13` | Power plug w/ power metering |
 | [Gosund WS1](Hardware-Gosund-WS1) | `GOSUND_WS1` | Power plug |

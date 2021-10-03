@@ -68,8 +68,7 @@ Button management, WiFi control and settings storage inspired by:
 * Xose Pérez's [HLW8012](https://bitbucket.org/xoseperez/hlw8012.git) <sup> [[3]](#footnote3)</sup>
 * Xose Pérez's [my92xx](https://github.com/xoseperez/my92xx) <sup> [[4]](#footnote4)</sup>
 * Xose Pérez's [NoFUSS](https://bitbucket.org/xoseperez/nofuss.git)
-* Mark Szabo (et al.) [IrRemoteES8266](https://github.com/markszabo/IRremoteESP8266)
-* Paul Stoffregen (et al.) [OneWire](https://github.com/PaulStoffregen/OneWire)
+* David Conran's, Mark Szabo (et al.) [IrRemoteES8266](hhttps://github.com/crankyoldgit/IRremoteESP8266)* Paul Stoffregen (et al.) [OneWire](https://github.com/PaulStoffregen/OneWire)
 * Mariusz Kacki's [PMS](https://github.com/fu-hsi/PMS) <sup> [[4]](#footnote1)</sup>
 * Randy Simons' [RemoteSwitch](https://github.com/jccprj/RemoteSwitch-arduino-library)
 * Maxim Prokhorov's fork of Xose Pérez's [RPNLib](https://github.com/mcspr/rpnlib) <sup> [[5]](#footnote5)</sup>

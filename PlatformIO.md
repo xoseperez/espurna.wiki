@@ -99,7 +99,7 @@ Optional libraries, depending on specific ...\_SUPPORT flags:
 * Xose Pérez's [my92xx](https://github.com/xoseperez/my92xx) <sup> [[4]](#footnote4)</sup>
 * Xose Pérez's [NoFUSS](https://bitbucket.org/xoseperez/nofuss.git)
 * Paul Vint's, Xose Pérez's (et al.) [fauxmo ESP](https://github.com/vintlabs/fauxmoESP)
-* Mark Szabo (et al.) [IrRemoteES8266](https://github.com/markszabo/IRremoteESP8266)
+* David Conran's, Mark Szabo (et al.) [IrRemoteES8266](hhttps://github.com/crankyoldgit/IRremoteESP8266)
 * Paul Stoffregen (et al.) [OneWire](https://github.com/PaulStoffregen/OneWire)
 * Mariusz Kacki's [PMS](https://github.com/fu-hsi/PMS) <sup> [[4]](#footnote1)</sup>
 * Randy Simons' [RemoteSwitch](https://github.com/jccprj/RemoteSwitch-arduino-library)

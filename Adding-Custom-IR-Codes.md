@@ -1,6 +1,7 @@
-1. Open `general.h` in your favourite text editor
-2. make a copy of any IR code set and paste it, iterating the parameter `IR_BUTTON_SET`
-3. Use [IRrecvDumpV2](https://github.com/markszabo/IRremoteESP8266/tree/master/examples/IRrecvDumpV2) to get IR Codes , You'd get something like this :
+1. Open `code/espurna/ir.cpp` in your favourite text editor
+1. Find the presets location, currently inside of the `::ir::terminal::build::preset()` function
+1. Make a copy of any IR code set, to allow us to modify it. Update the `IR_RX_PRESET` index as well. 
+1. Use [IRrecvDumpV2](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/examples/IRrecvDumpV2) or [IRrecvDumpV3](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/examples/IRrecvDumpV3) to get IR Codes. You'd get something like this:
 ```
 Timestamp : 002222.937
 Encoding : NEC
@@ -24,15 +25,9 @@ uint32_t command = 0x7;
 uint64_t data = 0xFFE01F;
 ```
 
-the **uint64_t data** value is useful to us. 
-5. Change `IR_BUTTON_COUNT` to number of buttons defined
-4. replace the codes inside the new IR codes set you created 
+> **TODO:** code example
 
-![Screenshot](https://preview.ibb.co/gwR5dn/Screenshot_from_2018_05_02_13_49_28.png)
-
-5. change the `IR_BUTTON_SET' of the board of your choice in `hardware.h` 
-
-![Screenshot](https://preview.ibb.co/dpw5dn/Screenshot_from_2018_05_02_13_49_59.png)
-
-6. Done! 
+The **`uint64_t data`** value is useful to us. 
+1. Update the code(s) from the received data
+1. Don't forget to change the `IR_RX_PRESET' value in the build flags or for the board of your choice in `code/espurna/hardware.h` 
 

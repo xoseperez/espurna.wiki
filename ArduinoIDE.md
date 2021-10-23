@@ -105,7 +105,7 @@ Depending on your level of GIT confidence you can check out the repositories for
 | OneWire | https://github.com/PaulStoffregen/OneWire | https://github.com/PaulStoffregen/OneWire/archive/2.3.5.zip|
 | NewPing | https://bitbucket.org/teckel12/arduino-new-ping | https://bitbucket.org/teckel12/arduino-new-ping/get/1.9.1.zip|
 | Adafruit SI1145 | https://github.com/adafruit/Adafruit_SI1145_Library | https://github.com/adafruit/Adafruit_SI1145_Library/archive/1.1.1.zip|
-| IRRemoteESP8266 | https://github.com/crankyoldgit/IRremoteESP8266 | https://github.com/crankyoldgit/IRremoteESP8266/archive/2.7.4.zip|
+| IRremoteESP8266 | https://github.com/crankyoldgit/IRremoteESP8266 | https://github.com/crankyoldgit/IRremoteESP8266/archive/2.7.20.zip|
 | RCSwitch | https://github.com/1technophile/rc-switch | https://github.com/1technophile/rc-switch/archive/11402652.zip|
 | RFM69 | https://github.com/LowPowerLab/RFM69 | https://github.com/LowPowerLab/RFM69/archive/7008d57a.zip|
 | RPNLib | https://github.com/mcspr/rpnlib | https://github.com/mcspr/rpnlib/archive/0.24.1.zip|

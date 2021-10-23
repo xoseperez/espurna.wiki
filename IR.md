@@ -1,6 +1,6 @@
 # IR
 
-[IR Receiver & Transmitter](https://en.wikipedia.org/wiki/Consumer_IR) support, based on the [IRRemoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266)
+[IR Receiver & Transmitter](https://en.wikipedia.org/wiki/Consumer_IR) support, based on the [IRremoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266)
 
 ## Configuration
 

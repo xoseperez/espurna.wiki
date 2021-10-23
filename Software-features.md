@@ -13,7 +13,7 @@ Similar effect can be achieved by editing `code/espurna/config/custom.h` and add
 - [System features](#system-features)
 - [Debugging support](#debugging-support)
 - [InfluxDB settings](#influxdb-settings)
-- [InfraRed - IR](#infrared---ir)
+- [IR](IR)
 - [mDNS](mDNS)
 - [MQTT settings](#mqtt-settings)
 - [NoFUSS](#nofuss)
@@ -122,14 +122,6 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 || `INFLUXDB_PASSWORD` ||
 || `INFLUXDB_PORT` ||
 || `INFLUXDB_USERNAME` ||
-
-## Infrared - IR
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-| IR Receiver GPIO | `IR_RX_PIN` | `#define IR_RX_PIN 4` |
-| IR Transmit GPIO | `IR_TX_PIN` | `#define IR_TX_PIN 5` |
-| | `IR_BUTTON_SET` | Which of the predefined IR button sets to use. One of: <br> - `1` - Original MagicLed controller (default) <br>  - `2` - Alternative controller shipped with another variant of MagicLed controllers  |
 
 ## MQTT settings
 

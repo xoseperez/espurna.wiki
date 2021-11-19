@@ -2,17 +2,76 @@
 
 ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 
-* [PlatformIO](#using-generic-environments) (using commandline or VSCode extension)
-* [Using espota.py](#using-espotapy) (for PlatformIO or Arduino IDE)
 * [Web interface updates](#web-interface-updates) (uploading a binary image from the web UI)
-* [Terminal updates](#updating-from-the-terminal) (connecting via serial or telnet and providing a URL of an image)
 * [HTTP updates](#updating-via-http) (POSTing a binary image to the device)
-* [Automatic OTA updates](#automatic-ota-updates) (using the NoFUSS library, not supported by default)
+* [Using espota.py](#using-espotapy) (for PlatformIO or Arduino IDE installations)
+* [Terminal updates](#updating-from-the-terminal) (from anywhere terminal commands are available - serial, web, telnet, http api or mqtt)
+* [PlatformIO](#using-generic-environments) (using command line tools or a PlatformIO IDE)
+* [Automatic OTA updates](#automatic-ota-updates) (using the [NoFUSS](NoFUSS) library, not enabled by default)
 
 > **NOTICE:** Starting with ESPurna version **1.14.1**, when using Arduino Core 2.7.0+ it is possible to upload .bin file compressed with gzip:  
 > https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
 
 > **NOTICE:** [Current development builds](https://github.com/mcspr/espurna-nightly-builder/releases) are made using Arduino Core 2.7.4
+
+## Web interface updates
+
+You can directly upload the firmware file (.bin extension) to the device using the "Upgrade" option in the "Admin" tab of the web interface. You can find the latest firmware images for your device in the [releases page](https://github.com/xoseperez/espurna/releases/).
+
+## Updating via HTTP
+
+You can use the "/upgrade" endpoint to automate upgrades via HTTP using cURL or similar tools. This is the same endpoint that uses the web interface upgrade utility so you will need a device with ESPurna compiled with WEB_SUPPORT (this is the default).
+
+```bash
+$ curl -XPOST --digest -uadmin:<password> \
+  -H "Content-Type: multipart/form-data" \
+  -F "filename=@<path_to_binary>" \
+  http://<ip_device>/upgrade
+```
+
+You will have to replace `<password>`, `<path_to_binary>` and `<ip_device>` with proper values for your device. For instance:
+
+```bash
+$ curl -XPOST --digest -uadmin:fibonacci \
+  -H "Content-Type: multipart/form-data" \
+  -F "filename=@.pio/build/esp8266-1m-base/firmware.bin" \
+  http://192.168.4.1/upgrade
+```
+
+Please note the '@' before the path to the binary file. The path can be relative to the current directory. The backslashes in a bash console mean that the command continues in the next line, you can write the full curl command in a single line if you want.
+
+Thanks to [FlorianSW](https://github.com/FlorianSW) for this tip, check the [#745](https://github.com/xoseperez/espurna/issues/745) for the original suggestion.
+
+## Using espota.py
+
+If platformio was used at least once to build and upload ESPurna, espota.py can be found inside .platformio packages directory:
+```
+~/.platformio/packages/tool-espotapy/espota.py
+```
+It is also can be found inside Arduino framework directory:
+```
+~/.platformio/packages/framework-arduinoespressif8266/tools/espota.py
+```
+*or* [latest OTA script version](https://raw.githubusercontent.com/esp8266/Arduino/master/tools/espota.py) can be fetched directly.
+
+It does require existing firmware .bin file. Example using file from **Releases**:
+```bash
+$ python espota.py --progress --ip 192.168.4.1 --auth fibonacci --file espurna-<version>-itead-sonoff-basic.bin
+```
+
+## Updating from the Terminal
+
+Since version 1.12.4, ESPurna includes an 'ota' command in the terminal that allows you to update the firmware in the device passing the URL of a binary as an argument. The URL can be in the local network or the internet, but the device has to have direct access to that resource (no redirects). HTTPS is not supported at the moment.
+
+Simply open a telnet session to the device and request an OTA update passing the URL:
+
+```
+$ telnet 192.168.1.15
+ota http://192.168.1.11/espurna-1.12.4a-wemos-d1mini-relayshield.bin
+[038771] +OK
+[038771] [OTA] Downloading from 'http://192.168.1.11/espurna-1.12.4a-wemos-d1mini-relayshield.bin'
+[053298] [OTA] Done, restarting...
+```
 
 ## Using generic environments
 
@@ -49,65 +108,6 @@ See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/bl
 ### Troubleshooting
 
 Sometimes OTA updates fail. It happens. It's not a problem since the firmware does not get overwritten if the upload fails. But if you cannot update the device firmware even after several attempts, you might try to check if you have a firewall and disable it.
-
-## Using espota.py
-
-If platformio was used at least once to build and upload ESPurna, espota.py can be found inside .platformio packages directory:
-```
-~/.platformio/packages/tool-espotapy/espota.py
-```
-It is also can be found inside Arduino framework directory:
-```
-~/.platformio/packages/framework-arduinoespressif8266/tools/espota.py
-```
-*or* [latest OTA script version](https://raw.githubusercontent.com/esp8266/Arduino/master/tools/espota.py) can be fetched directly.
-
-It does require existing firmware .bin file. Example using file from **Releases**:
-```bash
-$ python espota.py --progress --ip 192.168.4.1 --auth fibonacci --file espurna-<version>-itead-sonoff-basic.bin
-```
-
-## Web interface updates
-
-You can directly upload the firmware file (.bin extension) to the device using the "Upgrade" option in the "Admin" tab of the web interface. You can find the latest firmware images for your device in the [releases page](https://github.com/xoseperez/espurna/releases/).
-
-## Updating from the Terminal
-
-Since version 1.12.4, ESPurna includes an 'ota' command in the terminal that allows you to update the firmware in the device passing the URL of a binary as an argument. The URL can be in the local network or the internet, but the device has to have direct access to that resource (no redirects). HTTPS is not supported at the moment.
-
-Simply open a telnet session to the device and request an OTA update passing the URL:
-
-```
-$ telnet 192.168.1.15
-ota http://192.168.1.11/espurna-1.12.4a-wemos-d1mini-relayshield.bin
-[038771] +OK
-[038771] [OTA] Downloading from 'http://192.168.1.11/espurna-1.12.4a-wemos-d1mini-relayshield.bin'
-[053298] [OTA] Done, restarting...
-```
-
-## Updating via HTTP
-
-You can use the "/upgrade" endpoint to automate upgrades via HTTP using cURL or similar tools. This is the same endpoint that uses the web interface upgrade utility so you will need a device with ESPurna compiled with WEB_SUPPORT (this is the default).
-
-```bash
-$ curl -XPOST --digest -uadmin:<password> \
-  -H "Content-Type: multipart/form-data" \
-  -F "filename=@<path_to_binary>" \
-  http://<ip_device>/upgrade
-```
-
-You will have to replace `<password>`, `<path_to_binary>` and `<ip_device>` with proper values for your device. For instance:
-
-```bash
-$ curl -XPOST --digest -uadmin:fibonacci \
-  -H "Content-Type: multipart/form-data" \
-  -F "filename=@.pio/build/esp8266-1m-base/firmware.bin" \
-  http://192.168.4.1/upgrade
-```
-
-Please note the '@' before the path to the binary file. The path can be relative to the current directory. The backslashes in a bash console mean that the command continues in the next line, you can write the full curl command in a single line if you want.
-
-Thanks to [FlorianSW](https://github.com/FlorianSW) for this tip, check the [#745](https://github.com/xoseperez/espurna/issues/745) for the original suggestion.
 
 ## Automatic OTA updates
 

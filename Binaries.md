@@ -30,7 +30,7 @@ Erasing a flash is not dangerous, you can always boot into flash mode and flash 
 If the device becomes unstable or you want a fresh install you will have to first erase the flash image using this command:
 
 ```
-esptool.py --port /dev/ttyUSB0 erase_flash
+esptool.py --chip esp8266 --port /dev/ttyUSB0 erase_flash
 ```
 
 ## Flash the binary
@@ -38,7 +38,7 @@ esptool.py --port /dev/ttyUSB0 erase_flash
 To flash the binary into your device go into flash mode and run the next command replacing `firmware.bin` with the path (relative or absolute) to the pre-built image you previously downloaded.
 
 ```
-esptool.py --port /dev/ttyUSB0 write_flash --flash_size 1MB --flash_mode dout 0x00000 firmware.bin
+esptool.py --chip esp8266 --port /dev/ttyUSB0 write_flash --flash_size 1MB --flash_mode dout 0x00000 firmware.bin
 ```
 
 Flash size is set to 1 megabyte - it is the standard size for most of Sonoff devices. If you are using a 4 megabyte module you might want to change this value to "4MB" (this maybe important as extra space will be used by SPIFFS and you'll larger storage. this maybe crucial, e.g if you want to add some SPIFFS based logging system). DOUT flash mode should work for all devices.
@@ -46,5 +46,5 @@ Flash size is set to 1 megabyte - it is the standard size for most of Sonoff dev
 You can also let esptool autodetect the flash size based on SPI flash ID by using `--flash_size detect` or omitting the switch altogether. If esptool fails to detect to size, it will show a warning and use default value of 4MB (4 megabytes).
 
 ```
-esptool.py --port /dev/ttyUSB0 write_flash --flash_mode dout 0x00000 firmware.bin
+esptool.py --chip8266 --port /dev/ttyUSB0 write_flash --flash_mode dout 0x00000 firmware.bin
 ```

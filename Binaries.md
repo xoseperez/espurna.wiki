@@ -16,7 +16,7 @@ To flash the image you will need to start your board in bootloader mode. The pro
 
 You will need to connect GPIO0 with the GND, power the device ON and disconnect the GPIO0. After that, the device should be ready to flash. However, in case you are using a development board like the NodeMCU or Wemos, esptool.py will be able to automatically put the board in the bootloader mode when issuing any command and there is no need to wire GPIO0 manually.
 
-Note that esptool.py will hard reset after each operation and the device needs to be reset to enter the bootloader mode again.
+Note that esptool.py will hard reset after each operation and the device needs to be reset to enter the bootloader mode again. To disable this behaviour, add `--after no_reset` to the arguments list.
 
 Refer to ESP8266 Arduino Core documentation for more info about the serial connection:
 - https://arduino-esp8266.readthedocs.io/en/stable/boards.html

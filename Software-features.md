@@ -39,21 +39,18 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Feature | Build flag | Description |
 | --- | --- | --- |
 | Amazon Alexa | `ALEXA_SUPPORT` | Enable [Alexa](https://en.wikipedia.org/wiki/Amazon_Alexa) discovery and support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
-| Broker | `BROKER_SUPPORT` | |
 | Domoticz | `DOMOTICZ_SUPPORT` | Enable [Domoticz](http://domoticz.com)-specific layout of MQTT topics (default: same as `MQTT_SUPPORT`) |
 | Home Assistant | `HOMEASSISTANT_SUPPORT` | Enable [Home Assistant](https://home-assistant.io)-specific support (default: same as `MQTT_SUPPORT`) |
 | InfluxDB | `INFLUXDB_SUPPORT` | Enable [InfluxDB](https://en.wikipedia.org/wiki/InfluxDB) HTTP interface (default: `0` - off) <Br> Uses ESPAsyncTCP library (see below) |
 | IR Rx/Tx | `IR_SUPPORT` | Enable [IR Receiver](https://en.wikipedia.org/wiki/Consumer_IR) support (default: `0` - off) |
 | LLMNR | `LLMNR_SUPPORT` | Support for [Link-Local Multicast Name Resolution](https://en.wikipedia.org/wiki/Link-Local_Multicast_Name_Resolution) (default: `0` - off) |
-| mDNS discovery | `MDNS_CLIENT_SUPPORT` | Use [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) to discover endpoints (like MQTT or InfluxDB) (default: `0` - off) |
 | mDNS announcements | `MDNS_SERVER_SUPPORT` | Announce device via [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) (default: `1` - on) |
 | MQTT | `MQTT_SUPPORT` | Enable [MQTT](https://en.wikipedia.org/wiki/MQTT) client (default: `1` - on) |
 | NetBIOS | `NETBIOS_SUPPORT` | [NetBIOS](https://en.wikipedia.org/wiki/NetBIOS) (default: `0` - off) |
-| Nofuss | `NOFUSS_SUPPORT` | |
-| NTP | `NTP_SUPPORT` | |
+| Nofuss | `NOFUSS_SUPPORT` | Enable auto-updates using [NOFUSS server](https://github.com/mcspr/nofuss) (default: `0` - off) |
+| NTP | `NTP_SUPPORT` | Enable network time sync (default: `1` - on) |
 | RF | `RFB_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
 | Scheduler | `SCHEDULER_SUPPORT` | |
-| SPIFFS | `SPIFFS_SUPPORT` |(**Note: not implemented!**)|
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |
 | Telnet | `TELNET_SUPPORT` | Enable [Telnet](https://en.wikipedia.org/wiki/Telnet) support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | Thingspeak | `THINGSPEAK_SUPPORT` | [ThingSpeak](https://en.wikipedia.org/wiki/ThingSpeak) (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
@@ -208,7 +205,7 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 
 | Feature | Build flag                     | Description                                                  |
 | ------- | ------------------------------ | ------------------------------------------------------------ |
-|         | `OTA_ARDUINOOTA_SUPPORT`       | (default:`0`) <Br> Enable OTA announcements and UDP OTA server. Used by both ArduinoIDE and PlatformIO OTA mechanisms. Depends on `MDNS_SERVER_SUPPORT`. |
+|         | `OTA_ARDUINOOTA_SUPPORT`       | (default:`0`) <Br> Enable mDNS OTA announcements and the Arduino IDE OTA server. Used by both Arduino IDE (remote port) and PlatformIO OTA (-t upload). Depends on `MDNS_SERVER_SUPPORT`. |
 |         | `OTA_MQTT_SUPPORT`             | (default: `0`) <Br> Enable `<root>/ota` topic that accepts any http / https url to  a proper firmware .bin file. Depends on the `OTA_CLIENT` |
 |         | `OTA_CLIENT`                   | (default: `OTA_CLIENT_ASYNCTCP`, other option is `OTA_CLIENT_HTTPUPDATE`) <Br> Add support for `ota <url>` Terminal command and provide support for the `OTA_MQTT_SUPPORT` |
 |         | `OTA_SECURE_CLIENT_CHECK`      | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA`. <Br> Depends on the `OTA_CLIENT` supporting `SECURE_CLIENT` configuration options. At the time of this writing, the only such client is `OTA_CLIENT_HTTUPDATE`. |
@@ -233,10 +230,10 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 | Feature | Build flag | Description |
 | --- | --- | --- |
 || `WEB_EMBEDDED` |(default: `1`) Include pre-built index.html with the web interface. The resulting firmware size increases by about 40 or 60KB|
-|| `WEB_FORCE_PASS_CHANGE` |(default: `1`) Force the user to change `ADMIN_PASS` to something else when accessing WebUI.|
+|| `WEB_FORCE_PASS_CHANGE` |(default: `1`) Force the user to change default `ADMIN_PASS` when accessing WebUI.|
 || `WEB_PORT` |(default: `80`)|
 || `WEB_SSL_ENABLED` |(default: `0`)|
-|| `WEB_USERNAME` |(default: `admin`) <Br> HTTP Digest Auth Username|
+|| `WEB_USERNAME` |(default: `admin`)|
 
 
 # Button configuration

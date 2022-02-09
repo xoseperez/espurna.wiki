@@ -11,8 +11,7 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 
 > **NOTICE:** [Current development builds](https://github.com/mcspr/espurna-nightly-builder/releases) are built using Arduino Core 2.7.4
 
-> **NOTICE:** Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, it is possible to upload .bin file compressed with gzip:  
-> - https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
+> **NOTICE:** Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, [it is possible to upload .bin file compressed with gzip](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression)
 
 > **NOTICE:** Make sure to **only** perform OTA upgrade with a properly powered device. Attempting to flash and / or use an normally AC powered device (like a Sonoff) instead powered through 3v3 may result in unexpected issues with the firmware.
 

@@ -9,10 +9,12 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 * [PlatformIO](#using-generic-environments) (using command line tools or a PlatformIO IDE)
 * [Automatic OTA updates](#automatic-ota-updates) (using the [NoFUSS](NoFUSS) library, not enabled by default)
 
-> **NOTICE:** Starting with ESPurna version **1.14.1**, when using Arduino Core 2.7.0+ it is possible to upload .bin file compressed with gzip:  
-> https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
+> **NOTICE:** [Current development builds](https://github.com/mcspr/espurna-nightly-builder/releases) are built using Arduino Core 2.7.4
 
-> **NOTICE:** [Current development builds](https://github.com/mcspr/espurna-nightly-builder/releases) are made using Arduino Core 2.7.4
+> **NOTICE:** Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, it is possible to upload .bin file compressed with gzip:  
+> - https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression
+
+> **NOTICE:** Make sure to **only** perform OTA upgrade with a properly powered device. Attempting to flash and / or use an normally AC powered device (like a Sonoff) instead powered through 3v3 may result in unexpected issues with the firmware.
 
 ## Web interface updates
 

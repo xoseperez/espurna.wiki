@@ -5,7 +5,7 @@ Espurna comes with a built in OTA management script located at `code/ota.py`. Th
 ## Setup (using virtualenv)
 
 ```
-cd ~/code
+cd ./code
 virtualenv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

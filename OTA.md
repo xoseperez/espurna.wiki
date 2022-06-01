@@ -19,6 +19,9 @@ Make sure to **only** perform OTA upgrade with a properly powered device. Attemp
 
 Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, [it is possible to upload .bin file compressed with gzip](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression)
 
+On Linux or macOS, compression could be performed using `gzip -9 ...`.
+On all platforms, [7-zip](https://www.7-zip.org/) with the maximum compression ratio setting.
+
 # OTA methods
 
 ## Web interface updates

@@ -4,10 +4,10 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 
 * [Web interface updates](#web-interface-updates) (uploading a binary image from the web UI)
 * [HTTP updates](#updating-via-http) (POSTing a binary image to the device)
-* [Using espota.py](#using-espotapy) (for PlatformIO or Arduino IDE installations)
-* [Terminal updates](#updating-from-the-terminal) (from anywhere terminal commands are available - serial, web, telnet, http api or mqtt)
-* [PlatformIO](#using-generic-environments) (using command line tools or a PlatformIO IDE)
-* [Automatic OTA updates](#automatic-ota-updates) (using the [NoFUSS](NoFUSS) library, not enabled by default)
+* [Using espota.py](#using-espotapy) (for PlatformIO CLI  or IDE, or Arduino IDE installations)
+* [Terminal updates](#updating-from-the-terminal) (from anywhere terminal commands are available - serial, WebUI, Telnet, HTTP API or MQTT)
+* [PlatformIO](#using-generic-environments) (using command line tools or PlatformIO IDE)
+* [Automatic OTA updates](#automatic-ota-updates) (using the [NoFUSS](NoFUSS) library, **not** enabled by default)
 
 # IMPORTANT NOTICE
 

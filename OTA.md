@@ -51,11 +51,11 @@ Thanks to [FlorianSW](https://github.com/FlorianSW) for this tip, check the [#74
 
 ## Using espota.py
 
-If platformio was used at least once to build and upload ESPurna, espota.py can be found inside .platformio packages directory:
+If platformio was used at least once to build and upload ESPurna, espota.py can be found inside .platformio packages directory
 ```
 ~/.platformio/packages/tool-espotapy/espota.py
 ```
-It is also can be found inside Arduino framework directory:
+It can also be found inside of Arduino framework directory
 ```
 ~/.platformio/packages/framework-arduinoespressif8266/tools/espota.py
 ```
@@ -63,16 +63,16 @@ It is also can be found inside Arduino framework directory:
 
 It does require existing firmware .bin file. Example using file from **Releases**:
 ```bash
-$ python espota.py --progress --ip 192.168.4.1 --auth fibonacci --file espurna-<version>-itead-sonoff-basic.bin
+$ python espota.py --progress --ip 192.168.4.1 --auth fibonacci --file firmware.bin
 ```
 
 ## Updating from the Terminal
 
-Since version 1.12.4, ESPurna includes an 'ota' command in the terminal that allows you to update the firmware in the device passing the URL of a binary as an argument. The URL can be in the local network or the internet, but the device has to have direct access to that resource (no redirects). HTTPS is not supported at the moment.
+Since version 1.12.4, ESPurna includes an 'ota' command in the terminal that allows you to update the firmware in the device passing the URL of a binary as an argument. The URL can be in the local network or the internet, but the device has to have direct access to that resource (no redirects). HTTPS is only available in a custom build using `SECURE_CLIENT`.
 
 Simply open a telnet session to the device and request an OTA update passing the URL:
 
-```
+```bash
 $ telnet 192.168.1.15
 ota http://192.168.1.11/espurna-1.12.4a-wemos-d1mini-relayshield.bin
 [038771] +OK
@@ -93,24 +93,38 @@ To build with the most recent PlatformIO release:
 Also, to build with the current ESP8266 Arduino Core git master version:
 - esp8266-{1,2,4}m-git-base
 
-> NOTE: before the version 1.15.0, named: esp8266-1m-ota, esp8266-2m-ota and esp8266-4m-ota
+Use `env` tool to a command in a modified environment
+```bash
+$ env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -t upload -e esp8266-1m-base
+```
 
-And example of use is:
+Or, `export` environment variables so that they are available for the current session
 ```bash
 $ export ESPURNA_IP=192.168.1.11
 $ export ESPURNA_AUTH=somepassword
 $ export ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1"
 $ pio run -t upload -e esp8266-1m-base
 ```
-You can also prepend envirionment variables instead of exporting them:
+
+**NOTICE** that `$ESPURNA_AUTH` will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498  
 ```bash
-$ env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -t upload -e esp8266-1m-base
+export ESPURNA_AUTH='123456x$@' # incorrect
 ```
 
-> **NOTE:** $ESPURNA_AUTH will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498  
-> `export ESPURNA_AUTH='123456x$@'` => `export ESPURNA_AUTH=\''password$@'\'`
+```bash
+export ESPURNA_AUTH=\''password$@'\' # correct
+```
 
-See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for possible `-D<BOARD>` values.
+See **[`code/espurna/config/hardware.h`](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h)** for all of the possible `-D<BOARD>` values.
+
+#### Backwards compatibility
+
+ Before version 1.15.0, these were exclusively OTA environments:
+ - esp8266-1m-ota
+ - esp8266-2m-ota
+ - esp8266-4m-ota
+
+ `-ota` suffix remains for backwards compatibility, but it **should not be used** when running current version. Environments will be removed in the future, please do not use them to build the firmware.
 
 ### Troubleshooting
 

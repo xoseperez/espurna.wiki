@@ -9,11 +9,17 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 * [PlatformIO](#using-generic-environments) (using command line tools or a PlatformIO IDE)
 * [Automatic OTA updates](#automatic-ota-updates) (using the [NoFUSS](NoFUSS) library, not enabled by default)
 
-> **NOTICE:** [Current development builds](https://github.com/mcspr/espurna-nightly-builder/releases) are built using Arduino Core 2.7.4
+# IMPORTANT NOTICE
 
-> **NOTICE:** Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, [it is possible to upload .bin file compressed with gzip](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression)
+When updating from 1.14.1 make sure **there is enough available space on the device** (usually, "available space" rounded to the nearest 4096 byte increment) to perform the OTA upgrade. Telnet and direct HTTP upgrades with an .bin too big **could** result in a bricked device. espota.py and Web Interface upgrades will issue a warning.
 
-> **NOTICE:** Make sure to **only** perform OTA upgrade with a properly powered device. Attempting to flash and / or use an normally AC powered device (like a Sonoff) instead powered through 3v3 may result in unexpected issues with the firmware.
+Make sure to **only** perform OTA upgrade with a properly powered device. Attempting to flash and / or use an normally AC powered device (like a Sonoff) instead powered through 3v3 **may** result in unexpected issues with the firmware.
+
+# Compressed OTA
+
+Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, [it is possible to upload .bin file compressed with gzip](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression)
+
+# OTA methods
 
 ## Web interface updates
 

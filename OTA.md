@@ -99,7 +99,7 @@ Also, to build with the current ESP8266 Arduino Core git master version:
 PlatformIO OTA updates are using special `upload` build target. Configuration happens either through the usual means, by editing `platformio.ini` or supplying command line flags to the `pio` tool. `espota.py` is used internally to perform network discovery and upload to the device, ESPurna must be built with `OTA_ARDUINOOTA_SUPPORT=1`.
 
 Possible platformio.ini
-```
+```ini
 [env:myenv]
 extends = env:esp8266-4m-git-base
 build_flags_src = -DNODEMCU_LOLIN -DDHT_SUPPORT=1
@@ -110,7 +110,7 @@ upload_flags =
 ```
 
 Build and upload
-```
+```bash
 > pio run -t upload -e myenv
 ```
 

@@ -96,33 +96,33 @@ To build with the most recent PlatformIO release:
 Also, to build with the current ESP8266 Arduino Core git master version:
 - esp8266-{1,2,4}m-git-base
 
-PlatformIO OTA updates are using special `upload` build target. Configuration happens either through the usual means, by editing `platformio.ini` or supplying command line flags to the `pio` tool. `espota.py` is used internally to perform network discovery and upload to the device, ESPurna must be built with `OTA_ARDUINOOTA_SUPPORT=1`.
+PlatformIO OTA updates are using special `upload` build target. Configuration happens either through the usual means, by editing `platformio.ini` or supplying command line flags to the `pio` tool. `espota.py` is used internally to perform network discovery and upload to the device, ESPurna must be built with `OTA_ARDUINOOTA_SUPPORT=1`. `--file=<FIRMWARE BIN>` is provided automatically.
 
-Possible platformio.ini
+Possible environment configuration
 ```ini
 [env:myenv]
-extends = env:esp8266-4m-git-base
-build_flags_src = -DNODEMCU_LOLIN -DDHT_SUPPORT=1
+extends = env:esp8266-1m-git-base
+build_src_flags = -DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1
 upload_protocol = espota
 upload_flags =
-  --ip=<DEVICE IP>
+  --ip=<DEVICE HOSTNAME OR IP>
   --auth=<DEVICE PASSWORD>
 ```
 
 Build and upload
 ```bash
-> pio run -t upload -e myenv
+> pio run -e myenv -t upload
 ```
 
 Use `env` to run `pio` with upload environment variables
 ```bash
-> env PLATFORMIO_UPLOAD_PORT=<IP ADDRESS> PLATFORMIO_UPLOAD_ARGS="--auth=<DEVICE PASSWORD> --ip=<DEVICE IP>"
+> env PLATFORMIO_UPLOAD_PORT=<IP ADDRESS> PLATFORMIO_UPLOAD_ARGS="--auth=<DEVICE PASSWORD> --ip=<DEVICE IP>" PLATFORMIO_BUILD_SRC_FLAGS="-DITEAD_SONOFF_BASIC" pio run -t esp8266-1m-base -t upload
 ```
 For more information, see [espressif8266 platform documentation](https://docs.platformio.org/en/latest/platforms/espressif8266.html#over-the-air-ota-update)
 
-Or, alternatively, using our custom environment settings
+Or, alternatively, using our custom environment configuration variables
 ```bash
-> env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -t upload -e esp8266-1m-base
+> env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -e esp8266-1m-base -t upload
 ```
 (support of these these *may* be removed in the future)
 

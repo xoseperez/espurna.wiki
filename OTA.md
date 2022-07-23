@@ -96,20 +96,47 @@ To build with the most recent PlatformIO release:
 Also, to build with the current ESP8266 Arduino Core git master version:
 - esp8266-{1,2,4}m-git-base
 
-Use `env` tool to a command in a modified environment
-```bash
-$ env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -t upload -e esp8266-1m-base
+PlatformIO OTA updates are using special `upload` build target. Configuration happens either through the usual means, by editing `platformio.ini` or supplying command line flags to the `pio` tool. `espota.py` is used internally to perform network discovery and upload to the device, ESPurna must be built with `OTA_ARDUINOOTA_SUPPORT=1`.
+
+Possible platformio.ini
 ```
+[env:myenv]
+extends = env:esp8266-4m-git-base
+build_flags_src = -DNODEMCU_LOLIN -DDHT_SUPPORT=1
+upload_protocol = espota
+upload_flags =
+  --ip=<DEVICE IP>
+  --auth=<DEVICE PASSWORD>
+```
+
+Build and upload
+```
+> pio run -t upload -e myenv
+```
+
+Use `env` to run `pio` with upload environment variables
+```bash
+> env PLATFORMIO_UPLOAD_PORT=<IP ADDRESS> PLATFORMIO_UPLOAD_ARGS="--auth=<DEVICE PASSWORD> --ip=<DEVICE IP>"
+```
+For more information, see [espressif8266 platform documentation](https://docs.platformio.org/en/latest/platforms/espressif8266.html#over-the-air-ota-update)
+
+Or, alternatively, using our custom environment settings
+```bash
+> env ESPURNA_IP=192.168.1.11 ESPURNA_AUTH=somepassword ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1" pio run -t upload -e esp8266-1m-base
+```
+(support of these these *may* be removed in the future)
 
 Or, `export` environment variables so that they are available for the current session
 ```bash
-$ export ESPURNA_IP=192.168.1.11
-$ export ESPURNA_AUTH=somepassword
-$ export ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1"
-$ pio run -t upload -e esp8266-1m-base
+> export ESPURNA_IP=192.168.1.11
+> export ESPURNA_AUTH=somepassword
+> export ESPURNA_FLAGS="-DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1"
+> pio run -t upload -e esp8266-1m-base
 ```
 
-**NOTICE** that `$ESPURNA_AUTH` will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498  
+#### Properly quoting command line
+
+**NOTICE** that environment variables like `$PLATFORMIO_UPLOAD_FLAGS` or `$ESPURNA_AUTH` will be expanded by shell, unless it is properly quoted. See https://github.com/xoseperez/espurna/issues/1498  
 ```bash
 export ESPURNA_AUTH='123456x$@' # incorrect
 ```

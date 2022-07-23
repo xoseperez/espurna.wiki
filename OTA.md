@@ -6,7 +6,7 @@ ESPurna offers several ways to upgrade an ESPurna device over-the-air:
 * [HTTP updates](#updating-via-http) (POSTing a binary image to the device)
 * [Using espota.py](#using-espotapy) (for PlatformIO CLI  or IDE, or Arduino IDE installations)
 * [Terminal updates](#updating-from-the-terminal) (from anywhere terminal commands are available - serial, WebUI, Telnet, HTTP API or MQTT)
-* [PlatformIO](#using-generic-environments) (using command line tools or PlatformIO IDE)
+* [PlatformIO](#using-platformio) (using command line tools or PlatformIO IDE)
 * [Automatic OTA updates](#automatic-ota-updates) (using the [NoFUSS](NoFUSS) library, **not** enabled by default)
 
 # IMPORTANT NOTICE
@@ -83,7 +83,7 @@ ota http://192.168.1.11/espurna-1.12.4a-wemos-d1mini-relayshield.bin
 [053298] [OTA] Done, restarting...
 ```
 
-## Using generic environments
+## Using PlatformIO
 
 platformio.ini file defines following environments for custom builds, including support for OTA updates:
 - esp8266-1m-base
@@ -113,6 +113,7 @@ Build and upload
 ```bash
 > pio run -e myenv -t upload
 ```
+(or, by selecting it in the IDE)
 
 Use `env` to run `pio` with upload environment variables
 ```bash

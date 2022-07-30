@@ -21,19 +21,19 @@ Currently, there are two ways to overcome this limitation and they are listed be
 ## Modifications
 
 ESPurna supports two hacked variants of the Sonoff RFBridge:
-* [Custom EFM8BB1 firmware](https://github.com/Portisch/RF-Bridge-EFM8BB1), which replaces the original SONOFF one.
-  Integration with ESPurna is done through the support of **RAW** mode with larger message encoding support.
+* [Custom EFM8BB1 firmware by **@Portisch**](https://github.com/Portisch/RF-Bridge-EFM8BB1), which replaces the original SONOFF one.  
   Key points:
   * More protocols supported out of the box
-  * Types of hardware recognized: check on [RF-Bridge-EFM8BB1 project page](https://github.com/Portisch/RF-Bridge-EFM8BB1).
-  * No need to solder or cut traces on the board.
-  * You need an Arduino or something alike to program the auxiliary controller.
+  * New IN and OUT message format known as RAW, allowing ad-hoc protocol development
+  * Types of hardware recognized: check on [RF-Bridge-EFM8BB1 project page](https://github.com/Portisch/RF-Bridge-EFM8BB1)
   * Can beep on demand
+  * No need to solder or cut traces on the board
+  * **but...**, You would need an Arduino or something alike to program the auxiliary controller using C2 debug interface
 * [RFB_DIRECT](https://github.com/xoseperez/espurna/wiki/Hardware-Itead-Sonoff-RF-Bridge---Direct-Hack) bypasses the EFM8BB1 entirely and lets ESPurna handle the encoding/decoding.
   Key points:
   * Fully integrated in ESPurna.
   * Types of hardware recognized: anything recognized by the [rc-switch library (fork)](https://github.com/1technophile/rc-switch).
-  * You must use the solder and physically modify the Sonoff board.
+  * You must cut traces on the Sonoff board and correctly solder RF transmitter and receiver pins
 
 ## Flashing
 
@@ -48,7 +48,7 @@ Flashing esp8285:
 
 ## Known issues
 
-Most recent RF Bridge revisions no longer support custom EFM8BB1 firmwares, see
+Most recent RF Bridge revisions are not (currently?) supported by the [custom EFM8BB1 firmware](https://github.com/Portisch/RF-Bridge-EFM8BB1)
   * https://github.com/xoseperez/espurna/issues/2526
   * https://github.com/arendst/Tasmota/discussions/13283
 

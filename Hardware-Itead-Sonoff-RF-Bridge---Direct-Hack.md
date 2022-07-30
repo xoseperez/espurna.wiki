@@ -29,6 +29,8 @@ Currently there are two types of board on the market.
 
 ![Sonoff Boards](images/devices/rfbridge/board-both-800.png)
 
+![Sonoff R2 v2.2 Board](images/devices/itead-sonoff-rfbridge-r2-v2dot2.jpg)
+
 ### BOARD R1 V1.0 and BOARD R1 V2.0
 First generation boards (marked either "433RFBRIDGE V1.0" or "433RFBRIDGE V2.0") (see marking **[1]** on the picture) can be recognized by the three 3mm leds on the side (see marking **[2]** on the picture. From top to bottom the leds are RF(red), WIFI(blue), POWER(green)
 
@@ -40,6 +42,10 @@ The power led has been removed in the pictures to expose the area to be modified
 **_IMPORTANT!: The R2 boards have a bug in PCB routing that swaps the GPIO4 and GPIO5 pins (see marking [3]). The silkscreen on this board is WRONG as the names for IO4 and IO5 are swapped._**
 
 The R2 boards feature a boost inverter (see marking [4]) to raise the power supply of the RF transmitter, improving the transmit distance of the bridge.
+
+### BOARD R2 V2.2
+
+**TO-DO**
 
 ## Apply the hardware changes
 

@@ -51,7 +51,3 @@ Flashing esp8285:
 Most recent RF Bridge revisions are not (currently?) supported by the [custom EFM8BB1 firmware](https://github.com/Portisch/RF-Bridge-EFM8BB1)
   * https://github.com/xoseperez/espurna/issues/2526
   * https://github.com/arendst/Tasmota/discussions/13283
-
-Thanks to **[@Seeelefant](https://github.com/Seeelefant)** for the photo of the new board layout.
-
-![Sonoff RF Bridge R2 v2.2](images/devices/itead-sonoff-rfbridge-r2-v2dot2.jpg)

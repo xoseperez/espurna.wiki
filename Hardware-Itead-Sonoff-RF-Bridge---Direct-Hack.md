@@ -29,7 +29,9 @@ Currently there are two types of board on the market.
 
 ![Sonoff Boards](images/devices/rfbridge/board-both-800.png)
 
-![Sonoff R2 v2.2 Board](images/devices/itead-sonoff-rfbridge-r2-v2dot2.jpg)
+Thanks to **[@Seeelefant](https://github.com/Seeelefant)** for the photo of the new board layout /w direct hack applied.
+
+![Sonoff R2 v2.2 Board](images/devices/rfbridge/mod-r2-v2dot2.jpg)
 
 ### BOARD R1 V1.0 and BOARD R1 V2.0
 First generation boards (marked either "433RFBRIDGE V1.0" or "433RFBRIDGE V2.0") (see marking **[1]** on the picture) can be recognized by the three 3mm leds on the side (see marking **[2]** on the picture. From top to bottom the leds are RF(red), WIFI(blue), POWER(green)
@@ -45,7 +47,7 @@ The R2 boards feature a boost inverter (see marking [4]) to raise the power supp
 
 ### BOARD R2 V2.2
 
-**TO-DO**
+Should be similar to the V1.0, see the photo above.
 
 ## Apply the hardware changes
 

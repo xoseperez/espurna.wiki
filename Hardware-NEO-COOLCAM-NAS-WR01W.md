@@ -56,7 +56,17 @@ in Arduino IDE, board selected - "Node MCU 1.0", standard
 * RELAIS = GPIO12 (D6 ModeMCU)
 * BUTTON = GPIO13 (D7 NodeMCU)
 
+Those are the [defaults](https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h#L2945-L2962) in [prebuild binaries](https://github.com/xoseperez/espurna/releases).
+
 ## NEO device is connected as (NAS-OGCZ-16A-T 20190428 v5)
 * LED = GPIO13
 * RELAIS = GPIO14
 * BUTTON = GPIO0
+
+This needs to be configured for example in `code/espurna/config/custom.h`:
+```
+    #define LED1_PIN            13
+    #define RELAY1_PIN          14
+    #define BUTTON1_PIN         0
+```
+And then binary must be build manually.

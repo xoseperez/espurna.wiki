@@ -19,8 +19,17 @@ Make sure to **only** perform OTA upgrade with a properly powered device. Attemp
 
 Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, [it is possible to upload .bin file compressed with gzip](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression)
 
-On Linux or macOS, compression could be performed using `gzip -9 ...`.
-On all platforms, [7-zip](https://www.7-zip.org/) with the maximum compression ratio setting.
+For example, when building with PlatformIO CLI
+```bash
+# will automatically build firmware.bin as a dependency of firmware.bin.gz
+$ pio run -e nodemcu-lolin -t .pio/build/nodemcu-lolin/firmware.bin.gz
+```
+
+Otherwise, to manually compress firmware .bin
+- on all platforms, [7-zip](https://www.7-zip.org/) with the maximum compression ratio setting.
+- on Linux or macOS, use `gzip -9 ...`
+
+(notice that 7-zip will generally provide the best compression)
 
 # OTA methods
 

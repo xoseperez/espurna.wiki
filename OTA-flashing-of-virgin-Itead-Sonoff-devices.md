@@ -114,7 +114,7 @@ While keeping the script running, you should switch to newly created `ITEAD-1000
 
 That's it :) You are just running ESPurna on your new device. 
 
-> With above instructions, you'll be loading "espurna-core" on your device, which is a minimal image including only necessary functionality to actually connect to device. You probably need device/functionality specific image, which now you can load using inbuilt OTA.
+> With above instructions, you'll be loading "minimal" .bin on your device, which is an image including **only necessary functionality** to actually connect to device. You will need device/functionality specific image, which now you can load doing the OTA update once again.
 
 You can let the script running, switch back to your home Wifi and flash another device.
 

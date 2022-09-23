@@ -17,6 +17,8 @@ Make sure to **only** perform OTA upgrade with a properly powered device. Attemp
 
 # Compressed OTA
 
+Commonly used instead of [Two-Step updates](TwoStepUpdates)
+
 Starting with ESPurna version **1.14.1** and when building with Arduino Core 2.7.4+, [it is possible to upload .bin file compressed with gzip](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html#compression)
 
 For example, when building with PlatformIO CLI

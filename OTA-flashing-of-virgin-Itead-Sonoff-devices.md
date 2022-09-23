@@ -61,7 +61,7 @@ This will get you SonOTA, fake SSL certificates and stage 1 and 2 Espressif2Ardu
 
 ```bash
 $ cd ~/src/SonOTA/static
-$ curl -fsSL https://github.com/xoseperez/espurna/releases/download/1.12.3/espurna-1.12.3-espurna-core.bin -o image_arduino.bin
+$ curl -fsSL https://github.com/xoseperez/espurna/releases/download/1.14.1/espurna-1.14.1-espurna-core.bin -o image_arduino.bin
 ```
 
 # Steps

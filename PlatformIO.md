@@ -131,32 +131,32 @@ ESPurna's platformio.ini has the following structure:
 - `[common]` sections is used to set some variables that later will be used as `${common.variable}`
 - `[env]` section implicitly provides keys for every environment, so we don't have to repeat ourselves
 - `[env:...-base]` specifies framework (arduino, only available option), board (upload settings, variant build flags), ldscript (memory regions, flash constants and flash size), platform (PlatformIO build system version) and platform_packages (in case we need to change build tools versions)
-- `[env:named]` extends from the `-base` environment and sets `src_build_flags` with our project-specific flags. Common way to specify hardware is to have `#if defined(HARDWARE_FLAG)` (see `code/espurna/config/hardware.h') and add `-DHARDWARE_FLAG` when you need to enable multiple `#define` options.
+- `[env:named]` extends from the `-base` environment and sets `build_src_flags` with our project-specific flags. Common way to specify hardware is to have `#if defined(HARDWARE_FLAG)` (see `code/espurna/config/hardware.h') and add `-DHARDWARE_FLAG` when you need to enable multiple `#define` options.
 
 It is important to note that in case of repeating keys:
 ```ini
 [env:example]
 extends = esp8266-1m-base
-src_build_flags = -DMY_CUSTOM_HARDWARE -DUSE_CUSTOM_H
+build_src_flags = -DMY_CUSTOM_HARDWARE -DUSE_CUSTOM_H
 
 [env:override]
 extends = env:example
-src_build_flags = -DANOTHER_HARDWARE
+build_src_flags = -DANOTHER_HARDWARE
 ```
 When building `env:override`, `-DUSE_CUSTOM_H` will not be added to the compiler build flags. To append to the existing variable you would need to explicitly specify the key that you want it to use. For example:
 ```ini
 [env:example]
 extends = esp8266-1m-base
-src_build_flags = -DMY_CUSTOM_HARDWARE -DUSE_CUSTOM_H
+build_src_flags = -DMY_CUSTOM_HARDWARE -DUSE_CUSTOM_H
 
 [env:override]
 extends = esp8266-1m-base
-src_build_flags = ${env:example.src_build_flags} -DSOME_OTHER_FLAG=1
+build_src_flags = ${env:example.build_src_flags} -DSOME_OTHER_FLAG=1
 ```
 
-### build_flags and src_build_flags
+### build_flags and build_src_flags
 
-- `src_build_flags` is used only by our project's files
+- `build_src_flags` is used only by our project's files
 - `build_flags` sets command line options for project's files, Core and libraries
 
 For example, our `[env]` sections contains the following flags:
@@ -176,11 +176,11 @@ If you want to modify the stock configuration but you don't want to touch the re
 ```ini
 [env:my-environment]
 extends = esp8266-1m-base
-src_build_flags = -DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1
+build_src_flags = -DITEAD_SONOFF_BASIC -DDHT_SUPPORT=1
 ```
 
 ### custom.h
-Add `-DUSE_CUSTOM_H` to `src_build_flags` and create `code/espurna/config/custom.h`. For example:
+Add `-DUSE_CUSTOM_H` to `build_src_flags` and create `code/espurna/config/custom.h`. For example:
 ```cpp
 #define WEB_EMBEDDED 0
 #define NTP_SERVER              "it.pool.ntp.org"
@@ -190,25 +190,21 @@ Add `-DUSE_CUSTOM_H` to `src_build_flags` and create `code/espurna/config/custom
 ```
 (see `code/espurna/config/general.h` and `code/espurna/config/sensor.h` for available flags)
 
-It is also possible to add flag through command line by setting OS environment variables `PLATFORMIO_SRC_BUILD_FLAGS` and `PLATFORMIO_BUILD_FLAGS`, for `src_build_flags` and `build_flags` respectively:
+It is also possible to add flag through command line by setting OS environment variables `PLATFORMIO_BUILD_SRC_FLAGS` and `PLATFORMIO_BUILD_FLAGS`, for `build_src_flags` and `build_flags` respectively:
 ```sh
-export PLATFORMIO_SRC_BUILD_FLAGS="-DUSE_CUSTOM_H"
+export PLATFORMIO_BUILD_SRC_FLAGS="-DUSE_CUSTOM_H"
 ```
 We also provide a `ESPURNA_FLAGS` OS environment variable that is used by the [OTA](OTA#using-generic-environments):
 ```sh
 export ESPURNA_FLAGS="-DUSE_CUSTOM_H"
 ```
-`ESPURNA_FLAGS` is interchangeable with the `PLATFORMIO_SRC_BUILD_FLAGS` and both will append flags into the existing `src_build_flags` contents.
+`ESPURNA_FLAGS` is interchangeable with the `PLATFORMIO_BUILD_SRC_FLAGS` and both will append flags into the existing `build_src_flags` contents.
 
 ### Advanced options
 
-#### `-DDISABLE_POSTMORTEM_STACKDUMP` (`build_flags` / `src_build_flags` option)
+#### `-DDISABLE_POSTMORTEM_STACKDUMP` (`build_flags` / `build_src_flags` option)
 
 Used to disable serial print of postmortem stack dump after a board crashes. This functionality is part of the Arduino Core, so we build a dummy file with an empty printf function and replace the reference to printf in the resulting .o file. Kind of a hack, this should probably be configured in the Core itself. But, we need to write a patch for that.
-
-#### `ESPURNA_PIO_PATCH_ISSUE_1610` (OS environment variable)
-
-Temporary solution for the https://github.com/xoseperez/espurna/issues/1610, ATM this option is only used in CI to build release .bin files
 
 #### `ESPURNA_PIO_SHARED_LIBRARIES` (OS environment variable)
 
@@ -227,7 +223,7 @@ Combine every .cpp into a single file to significantly speed up compilation proc
 
 - `ESPURNA_IP` flags upload type as OTA (when using `-t upload`) and adds `--ip=$ESPURNA_IP` to the espota.py arguments list
 - `ESPURNA_AUTH` adds `--auth=$ESPURNA_AUTH` to the espota.py arguments list (depends on `ESPURNA_IP`)
-- `ESPURNA_FLAGS` adds it's contents into the projects build flags (modify `src_build_flags` for the same result)
+- `ESPURNA_FLAGS` adds it's contents into the projects build flags (modify `build_src_flags` for the same result)
 - (legacy) `ESPURNA_BOARD` updates build flags with `-D$ESPURNA_BOARD`. This was used previously as a platformio.ini substitution, but is no longer used and will be removed in the future.
 
 ---

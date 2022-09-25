@@ -39,6 +39,6 @@ You can find the pictures on Pinterest now [click here](https://www.pinterest.de
 ```ini
 [env:yt-e002]
 extends = env:esp8266-1m-base
-src_build_flags = -DYT_E002
+build_src_flags = -DYT_E002
 ```
 

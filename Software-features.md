@@ -11,7 +11,7 @@ Similar effect can be achieved by editing `code/espurna/config/custom.h` and add
 
 - [Overview of the feature groups](#overview-of-the-feature-groups)
 - [System features](#system-features)
-- [Debugging support](#debugging-support)
+- [Debugging support](Debug)
 - [InfluxDB settings](#influxdb-settings)
 - [IR](IR)
 - [mDNS](mDNS)
@@ -55,7 +55,8 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Telnet | `TELNET_SUPPORT` | Enable [Telnet](https://en.wikipedia.org/wiki/Telnet) support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | Thingspeak | `THINGSPEAK_SUPPORT` | [ThingSpeak](https://en.wikipedia.org/wiki/ThingSpeak) (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | Thermostat | `THERMOSTAT_SUPPORT` | (default: `0` - off) <Br> Enable thermostat module with SSD1306 display support. Depends on at least one temperature [sensor](Sensors) enabled. |
-| Serial to MQTT support | `UART_MQTT_SUPPORT` | |
+| UART support | `UART_SUPPORT` | [General support for serial logging, sensors, terminal and etc. modules](UartMqtt) (default: `1` - on) |
+| UART <-> MQTT support | `UART_MQTT_SUPPORT` | [Send messages using MQTT and UART port](UartMqtt) (default: `0` - off) |
 | Web | `WEB_SUPPORT` | [Web](https://en.wikipedia.org/wiki/Web) (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 
 ## System features
@@ -65,7 +66,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Auto-saving of settings | `SETTINGS_AUTOSAVE` | Automatically save any changed settings? (default: `1` - on) |
 | | `SYSTEM_CHECK_ENABLED` | (default: `1` - on) Enable internal stability checks. If system does not pass it's tests, disable all but essential modules on boot. |
 | | `SYSTEM_CHECK_TIME` | (default: `60000` ms) Time after which system is deemed stable. |
-| | `SYSTEM_CHECK_MAX` | (default: `5` times) Amount of times that system check is allowed to fail before triggering "unstable" mode |
+| | `SYSTEM_CHECK_MAX` | (default: `3` times) Amount of times that system check is allowed to fail before triggering "unstable" mode |
 | | `LIGHT_SAVE_ENABLED` | (default: `1` - on) |
 | | `ADMIN_PASS` | (default: `fibonacci`) <Br> Password for softAP, Telnet and Web Interface |
 
@@ -96,19 +97,6 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 |             | `HEARTBEAT_REPORT_REMOTE_TEMP` | (default: `1`) (depends on `THERMOSTAT_SUPPORT`)             |
 
 At run-time, it is possible to configure each individual `REPORT` setting by setting `hbReport` bitmask. Every flag is mapped to a respective bit in a number, starting from `STATUS` that equals to `1 << 1`, `SSID` equals to `1 << 2` etc. When `hbReport` first bit is set `1`, every other bit is treated as set to `1`.
-
-## Debugging
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-| Debug over serial | `DEBUG_SERIAL_SUPPORT` | Enable debug mode on serial interface (default: `1` - on) |
-| | `DEBUG_PORT` | (default: `Serial`), can also be set to `Serial1` to enable Output-only mode on `GPIO2` to free up `GPIO1` and `GPIO3` for other use. |
-| Serial port speed | `SERIAL_BAUDRATE` | (default: `115200`) |
-| Add timestamp to debug messages?| `DEBUG_ADD_TIMESTAMP` | (default: `1` - on) |
-| | `SERIAL_RX_BAUDRATE` | (default: `115200`) |
-| Debug over UDP (Syslog)| `DEBUG_UDP_SUPPORT` | Enable debugging mode over UDP (default: `0` - off) |
-| Debug over Telnet | `DEBUG_TELNET_SUPPORT` | Use Telnet output for debugging (default: same as `TELNET_SUPPORT`) |
-| Debug panel in WebUI | `DEBUG_WEB_SUPPPORT` | Use ws connection for debugging (default: same as `WEB_SUPPORT`) |
 
 ## InfluxDB settings 
 
@@ -193,11 +181,10 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 
 | Feature | Build flag | Description |
 | --- | --- | --- |
-|| `TELNET_STA` |Only accept connections when in softAP mode|
-|| `TELNET_MAX_CLIENTS` |Default: `1`, maximum connections to accept. Every other connection will be dropped.|
-|| `TELNET_SERVER` |`TELNET_SERVER_ASYNC` (default) or `TELNET_SERVER_WIFISERVER`|
-|| `TELNET_AUTHENTICATION` |Show a password prompt when connecting|
-|| `TELNET_REVERSE_SUPPORT` |Adds `telnet.reverse <host> <port>` terminal command to initiate raw TCP connection to the specified host. Before using this command you would need to setup the host to accept such connections, e.g. run `ncat -vlp <port>`|
+|| `TELNET_STA` | (default: `0`) Enable telnet server when connected to an access point. By default, only accept connections when connected to the device in softAP mode.|
+|| `TELNET_MAX_CLIENTS` | (default: `1`) maximum number of active connections. Any new client will be dropped, until any of the existing ones disconnect.|
+|| `TELNET_AUTHENTICATION` | (default: `1`) Show a password prompt when connecting (`ADMIN_PASSWORD` / `adminPass`)|
+|| `TELNET_REVERSE_SUPPORT` | `telnet.reverse <host> <port>` terminal command to initiate raw TCP connection to the specified host. Before using this command you would need to setup the host to accept such connections, e.g. run `ncat -vlp <port>`|
 
 ## [Thingspeak](Thingspeak)
 
@@ -211,19 +198,6 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 |         | `OTA_SECURE_CLIENT_CHECK`      | `SECURE_CLIENT_CHECK_NONE`, `SECURE_CLIENT_CHECK_FINGERPRINT` or `SECURE_CLIENT_CHECK_CA`. <Br> Depends on the `OTA_CLIENT` supporting `SECURE_CLIENT` configuration options. At the time of this writing, the only such client is `OTA_CLIENT_HTTUPDATE`. |
 |         | `OTA_SECURE_CLIENT_MFLN`       | Depends on server support. One of 0, 512, 1024, 2048 or 4096 |
 |         | `OTA_SECURE_CLIENT_INCLUDE_CA` | Include Root CA from `espurna/static/ota_client_trusted_root_ca.h` defined as `const char _ota_client_trusted_root_ca[] PROGMEM = "... .pem data ...";` |
-
-
-
-## Serial to MQTT 
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-|| `UART_MQTT_BAUDRATE` ||
-|| `UART_MQTT_HW_PORT` ||
-|| `UART_MQTT_RX_PIN` ||
-|| `UART_MQTT_SUPPORT` ||
-|| `UART_MQTT_TX_PIN` ||
-|| `UART_MQTT_USE_SOFT` ||
 
 ## Web 
 

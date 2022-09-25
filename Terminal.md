@@ -14,7 +14,9 @@ Terminal does not only shows information about what the device is doing, but it 
 | Configuration key | Build flag | Description |
 | --- | --- | --- |
 | | `TERMINAL_SUPPORT` | (default: `1`) |
-| | `TERMINAL_SHARED_BUFFER_SIZE` | Maximum size for command line ring-buffer, shared by the WebUI, Telnet and Serial (default: `128`) |
+| Interactive prompt on serial | `TERMINAL_SERIAL_SUPPORT` | (default: `1`) |
+| Read up to N bytes, limits the total command size | `TERMINAL_SERIAL_BUFFER_SIZE` | (default: `128`) |
+| Specific port to use (**must** support both RX and TX) | `TERMINAL_SERIAL_PORT` | (default: `1`) |
 | | `TERMINAL_MQTT_SUPPORT` | Add support for MQTT topic that handles terminal commands. Depends on `MQTT_SUPPORT` (default: `0`) |
 | | `TERMINAL_WEB_API_SUPPORT` | Add support for HTTP endpoint that handles terminal commands. Depends on `WEB_SUPPORT` (default: `0`) |
 | `termWebApiPath` | `TERMINAL_WEB_API_PATH` | HTTP Path for `TERMINAL_WEB_API_SUPPORT` command line endpoint (default: `/api/cmd`) |

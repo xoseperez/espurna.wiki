@@ -208,7 +208,7 @@ Used to disable serial print of postmortem stack dump after a board crashes. Thi
 
 #### `ESPURNA_BUILD_SINGLE_SOURCE` (OS environment variable)
 
-Combine every .cpp into a single file to significantly speed up compilation process. This will also result in a reduced .bin size (~7KB smaller). ATM this option is only used in CI to build release .bin files
+Combine every .cpp into a single file to significantly speed up compilation process when parallel build cannot be used. This will also result in a reduced .bin size (~7KB smaller). ATM this option is only used in CI to build release and test .bin files
 
 #### `ESPURNA_BUILD_DESTINATION` and `ESPURNA_BUILD_NAME` (OS environment variables)
 

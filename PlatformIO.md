@@ -206,24 +206,29 @@ export ESPURNA_FLAGS="-DUSE_CUSTOM_H"
 
 Used to disable serial print of postmortem stack dump after a board crashes. This functionality is part of the Arduino Core, so we build a dummy file with an empty printf function and replace the reference to printf in the resulting .o file. Kind of a hack, this should probably be configured in the Core itself. But, we need to write a patch for that.
 
-#### `ESPURNA_PIO_SHARED_LIBRARIES` (OS environment variable)
-
-Before building the source, PIO build system will call `pio lib -d <destination dir> install <platformio.ini lib_deps contents>`. This was introduces as a workaround for the [following change in PlatformIO 4.0](https://docs.platformio.org/en/latest/core/history.html#id13):
-> - Library Management  
->   Switched to workspace .pio/libdeps folder for project dependencies instead of .piolibdeps" 
-
-- In CI, destination dir is set to `~/.platformio/lib`
-- Otherwise, destination is set to `${common.shared_libdeps_dir}`
-
 #### `ESPURNA_BUILD_SINGLE_SOURCE` (OS environment variable)
 
 Combine every .cpp into a single file to significantly speed up compilation process. This will also result in a reduced .bin size (~7KB smaller). ATM this option is only used in CI to build release .bin files
+
+#### `ESPURNA_BUILD_DESTINATION` and `ESPURNA_BUILD_NAME` (OS environment variables)
+
+Specify where to store files copied with `pio run -e $env -t build-and-copy` and how to name them
+
+#### `ESPURNA_BUILD_FULL_VERSION` and `ESPURNA_BUILD_VERSION`, `ESPURNA_BUILD_REVISION`, `ESPURNA_BUILD_VERSION_SUFFIX` (OS environment variables)
+
+Configures version string, both for the resulting .bin name and string inside of the app. Ver
+
+By default, version string looks like this: `1.15.0-dev.git73e3bdac`. It can be completely changed, or just some parts of it
+- `ESPURNA_BUILD_FULL_VERSION` replaces the full string; `{FULL_VERSION}`
+- `ESPURNA_BUILD_VERSION` replaces the leftmost part; `{VERSION}-git73e3bdac`
+- `ESPURNA_BUILD_REVISION` replaces the hash string at the end; `1.15.0-dev.git{REVISION}` (since we use git by default)
+- `ESPURNA_BUILD_VERSION_SUFFIX` adds an extra (semantic version compatible) string at the end; `1.15.0-dev.git73e3bdac+{SUFFIX}`
 
 #### `ESPURNA_FLAGS`, `ESPURNA_IP`, `ESPURNA_AUTH`, `ESPURNA_BOARD` (OS environment variables)
 
 - `ESPURNA_IP` flags upload type as OTA (when using `-t upload`) and adds `--ip=$ESPURNA_IP` to the espota.py arguments list
 - `ESPURNA_AUTH` adds `--auth=$ESPURNA_AUTH` to the espota.py arguments list (depends on `ESPURNA_IP`)
-- `ESPURNA_FLAGS` adds it's contents into the projects build flags (modify `build_src_flags` for the same result)
+- `ESPURNA_FLAGS` supports adding `-D...` to the project build flags (or, modify `build_src_flags` for the same result. however, `ESPURNA_FLAGS` could be used to short-circuit PlatformIO configuration change detection which will prevent rebuilding everything when flags change)
 - (legacy) `ESPURNA_BOARD` updates build flags with `-D$ESPURNA_BOARD`. This was used previously as a platformio.ini substitution, but is no longer used and will be removed in the future.
 
 ---

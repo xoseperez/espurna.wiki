@@ -50,14 +50,33 @@ Default address is set to the stock value. When using `PZ.ADDRESS`, don't forget
 #endif
 ```
 
-Serial configuration will use Hardware Serial pins by default, unless specified otherwise:
+By default, sensor configuration will use the first available port:
 ```c
-#define DEBUG_SERIAL_SUPPORT 0
-#define PZEM004V30_USE_SOFT 1
-#define PZEM004V30_RX_PIN 13
-#define PZEM004V30_TX_PIN 15
+// configures uart port
+#define UART_SUPPORT 1
+#define UART1_BAUDRATE 9600
+#define UART1_RX_PIN 15
+#define UART1_TX_PIN 15
+
+// configures sensor on the 1st port
+#define PZEM004TV30_SUPPORT 1
 ```
-This configuration will set up a Software Serial instance with `PZEM004_USE_SOFT` set to `1` and Hardware Serial when set to `0`.
+```c
+// replace default UART0 config with a software port
+#define UART_SUPPORT 1
+#define UART_SOFTWARE_SUPPORT 1
+#define UART1_BAUDRATE 9600
+#define UART1_RX_PIN 4
+#define UART1_TX_PIN 5
+
+#define PZEM004TV30_SUPPORT 1
+#define PZEM004TV30_PORT 1
+```
+```c
+// UART2_... is configured elsewhere
+#define PZEM004TV30_PORT 2
+```
+
 ### Runtime configuration
 
 #### pzemv30ReadTimeout
@@ -67,14 +86,6 @@ Integer, ms. How much to wait between receiving serial data. Defaults to flag va
 #### pzemv30Debug
 
 Boolean, 0 or 1. Enable additional debug messages for Modbus protocol and it's responses. Disabled by default.
-
-#### pzemv30Soft
-
-Boolean, 0 or 1. Create Software Serial instance instead of using Hardware Serial, defaults to the flag value.
-
-#### pzemv30TX, pzemv30RX
-
-Integer, 0...15. Configures TX and RX settings, defaults to the flag values.
 
 #### pzemv30Addr
 
@@ -111,22 +122,25 @@ BAT43), the connection diagram is the following:
 
 ### Configuration
 
-You need to specify in `config/sensors.h` the addresses of the devices:
+You need to specify all available addresses in `config/sensors.h` 
 
 ```c
 #define PZEM004T_ADDRESSES "1.1.1.1 2.2.2.2 3.3.3.3"
 ```
 
-Also, you need to configure these addresses in the devices itself, see `PZ.ADDRESS` command below.
-
-Serial configuration will use Hardware Serial pins by default, unless specified otherwise:
+By default, sensor configuration will use the first available port:
 ```c
-#define DEBUG_SERIAL_SUPPORT 0
-#define PZEM004_USE_SOFT 1
-#define PZEM004_RX_PIN 13
-#define PZEM004_TX_PIN 15
+// configures uart port
+#define UART_SUPPORT 1
+#define UART1_BAUDRATE 9600
+#define UART1_RX_PIN 15
+#define UART1_TX_PIN 15
+
+// configures sensor on the 1st port
+#define PZEM004T_SUPPORT 1
 ```
-This configuration will set up a Software Serial instance with `PZEM004_USE_SOFT` set to `1` and Hardware Serial when set to `0`.
+
+Stock device address is unset! You either need to configure these addresses using the vendor software or by using `PZ.ADDRESS` command (see below).
 
 ### Commands
 
@@ -143,11 +157,10 @@ Usage: `pz.address [ADDRESS]`
 If `ADDRESS` is *_not_* provided, it will read the addresses of the devices configured in the firmware, eg:
 ```
 pz.address
-[7325151] [SENSOR] PZEM004T
-[7325153] Device 0/192.168.1.1
-[7325155] Device 1/192.168.1.2
-[7325157] Device 2/192.168.1.3
-[7325159] +OK
+192.168.1.1
+192.168.1.2
+192.168.1.3
++OK
 ```
 
 If `ADDRESS` is provided, it will issue a `set address` command to the bus. If the command doesn't return
@@ -162,44 +175,6 @@ _NB.: Keep in mind that you must have *ONLY ONE* device connected to the bus whe
 otherwise, all devices will have the same address and a collision will occur on the response, the result
 is undetermined._
 
-#### `PZ.RESET`
-
-Allows you to reset the accumulated energy value. Will read current energy value and store as the initial
-value, thus, the next reading will be 0(zero).
-
-Usage: `pz.reset [DEVICE_INDEX]`
-
-if `DEVICE_INDEX` is *_not_* provided, will reset all devices, eg:
-```
-$ pz.address
-[7325151] [SENSOR] PZEM004T
-[7325153] Device 0/192.168.1.1 - Offset: 3.4142
-[7325155] Device 1/192.168.1.2 - Offset: 1.2344
-[7325157] Device 2/192.168.1.3 - Offset: 7.4523
-[7325159] +OK
-```
-
-if `DEVICE_INDEX` is provided, will reset only the provided device, eg:
-```
-$ pz.address 1
-[7325151] [SENSOR] PZEM004T
-[7325155] Device 1/192.168.1.2 - Offset: 1.2344
-[7325159] +OK
-```
-
-#### `PZ.VALUE`
-
-Allows you to read the last reading, not necessarily the 
-
-Usage: `pz.reset [DEVICE_INDEX]`
-
-```
-pz.address
-[7325151] [SENSOR] PZEM004T
-[7325155] Device 0/192.168.1.1 - Current: 1.1254 Voltage: 128 Power: 144 Energy: 3.4142
-[7325155] Device 1/192.168.1.2 - Current: 3.2114 Voltage: 128 Power: 412 Energy: 1.2344
-[7325155] Device 2/192.168.1.3 - Current: 6.2547 Voltage: 128 Power: 801 Energy: 7.4523
-[7325159] +OK
-```
+---
 
 [1] [5V Tolerant, CEO, Teo Swee Ann has Spoken](https://hackaday.com/2016/07/28/ask-hackaday-is-the-esp8266-5v-tolerant/#comment-3122361)

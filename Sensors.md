@@ -27,6 +27,7 @@ src_build_flags = -DSONOFF_BASIC -DDHT_SUPPORT=1 -DDHT_PIN=14
 | [ADS1x15 Energy monitor](#ads1x15-energy-monitor) | `EMON_ADS1X15_SUPPORT` | 
 | [ECH1560 based power sensor](#ech1560-based-power-sensor)| `ECH1560_SUPPORT` | 
 | [HLW8012 Energy monitor IC](#hlw8012-energy-monitor-ic) | `HLW8012_SUPPORT` |
+| [CSE7766 Energy monitor IC](#cse7766-energy-monitor-ic) | `CSE7766_SUPPORT` |
 | [PZEM004T / PZEM004TV30 based power monitor](#pzem004t-based-power-monitor) |`PZEM004T_SUPPORT`, `PZEM004TV30_SUPPORT`|
 | [V9261F based power sensor](#v9261f-based-power-sensor) | `V9261F_SUPPORT` | 
 | [Pulse Meter Energy monitor](#pulse-meter-energy-monitor) | `PULSEMETER_SUPPORT` | 
@@ -260,9 +261,25 @@ The sensor will create 2 magnitudes - 'event' and 'count'. 'event' will report w
 
 ---
 
-## HLW8012 Energy monitor IC
+## CSE7766 Energy monitor IC
 
 | Option | Note | 
+| --- | --- |
+| `CSE7766_SUPPORT={0,1}` (boolean) | |
+| `CSE7766_PORT={1,2,3}` (number) | |
+
+Depends on a pre-configured UART port with 4800 bps speed
+```c
+#define UART1_BAUDRATE 4800
+#define UART1_RX_PIN 3
+#define UART1_TX_PIN GPIO_NONE
+```
+
+---
+
+## HLW8012 Energy monitor IC
+
+| Option | Note |
 | --- | --- |
 | `HLW8012_SUPPORT={0,1}` (boolean) | |
 | `HLW8012_SEL_PIN={0...15}` | GPIO where SEL is connected (default: `5`) |
@@ -279,62 +296,80 @@ The sensor will create 2 magnitudes - 'event' and 'count'. 'event' will report w
 
 ## MHZ19 CO2 sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `MHZ19_SUPPORT={0,1}` (boolean) | |
-| `MHZ19_RX_PIN` | GPIO where RX is connected (default: `13`) |
-| `MHZ19_TX_PIN` | GPIO where TX is connected (default: `15`) |
+| `MHZ19_PORT={1,2,3}` (number) | |
+
+Depends on a pre-configured UART port with 9600 bps speed
+```c
+#define UART1_BAUDRATE 9600
+```
 
 ---
 
 ## T6613 CO2 sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `T6613_SUPPORT={0,1}` (boolean) | |
-| `T6613_RX_PIN` | GPIO where RX is connected (default: `4`) |
-| `T6613_TX_PIN` | GPIO where TX is connected (default: `5`) |
+| `T6613_PORT={1,2,3}` (number) | |
 
+Depends on a pre-configured UART port with 9600 bps speed
+```c
+#define UART1_BAUDRATE 9600
+```
 ---
 
 ## SenseAir CO2 sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `SENSEAIR_SUPPORT={0,1}` (boolean) | |
-| `SENSEAIR_RX_PIN={0,15}` | (default: `0`) |
-| `SENSEAIR_TX_PIN={0,15}` | (default: `2`) |
+| `SENSEAIR_PORT={1,2,3}` (number) | |
+
+Depends on a pre-configured UART port with 9600 bps speed
+```c
+#define UART1_BAUDRATE 9600
+```
 
 ---
 
 ## SDS011 particulates sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `SDS011_SUPPORT={0,1}` (boolean) | |
-| `SDS011_RX_PIN={0...15}` | (default: `14`) |
-| `SDS011_TX_PIN={0...15}` | (default: `12`) |
+| `SDS011_PORT={1,2,3}` (number) | |
+
+Depends on a pre-configured UART port with 9600 bps speed
+```c
+#define UART1_BAUDRATE 9600
+```
 
 ---
 
 ## Particle Monitor based on Plantower PMSX003
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `PMS_SUPPORT={0,1}` (boolean) | |
-| `PMS_USE_SOFT={0,1}` (boolean) | |
+| `PMS_PORT={1,2,3}` (number) | |
 | `PMS_TYPE=...` | One of `PMS_TYPE_X003`, `PMS_TYPE_X003_9`, `PMS_TYPE_5003T`, `PMS_TYPE_5003ST`, `PMS_TYPE_5003S` |
-| `PMS_RX_PIN` | GPIO where RX is connected (default: `13`) |
-| `PMS_TX_PIN` | GPIO where TX is connected (default: `15`) |
+
+Depends on a pre-configured UART port with 9600 bps speed
+```c
+#define UART1_BAUDRATE 9600
+```
 
 ---
 
 ## SHT3X environmental sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `SHT3X_I2C_SUPPORT={0,1}` (boolean) | (note: this will automatically enable I2C_SUPPORT) |
-| `SHT3X_I2C_ADDRESS={0x00...0xFF}` | I2C address of SXT3X sensor (default: `0x00` - auto) | 
+| `SHT3X_I2C_ADDRESS={0x00...0xFF}` | I2C address of SXT3X sensor (default: `0x00` - auto) |
 
 Note: This will enable I2C.
 
@@ -342,26 +377,33 @@ Note: This will enable I2C.
 
 ## SI7021 environmental sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `SI7021_SUPPORT={0,1}` (boolean) | (note: this will automatically enable I2C_SUPPORT) |
-| `SI7021_ADDRESS={0x00...0xFF}` | I2C address of SI7021 sensor (default: `0x00` - auto) | 
+| `SI7021_ADDRESS={0x00...0xFF}` | I2C address of SI7021 sensor (default: `0x00` - auto) |
 
 ---
 
 ## V9261F based power sensor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `V9261F_SUPPORT={0,1}` (boolean) | |
-| `V9261F_PIN={0...15}`  | GPIO where V9261 is connected (default: `2`) |
-| `V9261F_PIN_INVERSE` | Is signal inverted? (default: `1` - inverted signal) |
+| `V9261F_PORT={1,2,3}` (number) | |
+
+Depends on a pre-configured UART port with 4800 bps speed
+```c
+#define UART1_BAUDRATE 4800
+#define UART1_TX_PIN GPIO_NONE
+#define UART1_RX_PIN 3
+#define UART1_INVERT 1
+```
 
 ---
 
 ## Pulse Meter Energy Monitor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `PULSEMETER_SUPPORT={0,1}` (boolean) | |
 | `PULSEMETER_PIN={0...15}` | (default: `5`) |
@@ -373,34 +415,39 @@ Note: This will enable I2C.
 
 ## PZEM004T based power monitor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `PZEM004T_SUPPORT={0,1}` (boolean) | |
-| `PZEM004T_RX_PIN={0...15}` | GPIO where RX is connected (default: `13`) |
-| `PZEM004T_TX_PIN` | GPIO where TX is connected (default: `15`) |
-| `PZEM004T_USE_SOFT={0,1}` (boolean) | (default: `0`, use HardwareSerial)<br>**Notice!** Don't forget to disable DEBUG_SERIAL_SUPPORT when using Hardware Serial or switch it to Serial1 (GPIO2 TX only) |
+| `PZEM004T_PORT={1,2,3}` (number) | |
 | `PZEM004T_ADDRESSES` | Connected devices addresses (default: `192.168.1.1`) |
 | `PZEM004T_READ_INTERVAL` | Read interval between the same device in the bus (default: `1500`) |
 | `PZEM004T_MAX_DEVICES` | Maximum number of devices on the pseudo-bus (default: `3`) |
+
+Depends on a pre-configured UART port with 4800 bps speed
+```c
+#define UART1_BAUDRATE 9600
+```
 
 See Wiki page for more details: [PZEM004T Energy Monitor](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)
 
 ## PZEM004TV30 based power monitor
 
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `PZEM004TV30_SUPPORT={0,1}` (boolean) | |
-| `PZEM004TV30_RX_PIN` | GPIO where RX is connected (default: `13`) |
-| `PZEM004TV30_TX_PIN` | GPIO where TX is connected (default: `15`) |
-| `PZEM004TV30_USE_SOFT={0,1}` (boolean) | (default: `0`, use HardwareSerial)<br>**Notice!** Don't forget to disable DEBUG_SERIAL_SUPPORT when using Hardware Serial or switch it to Serial1 (GPIO2 TX only) |
+| `PZEM004TV30_PORT={1,2,3}` (number) | |
 | `PZEM004TV30_ADDRESS={1...247}` | Modbus address of the device (default: `0xf8`, factory setting) |
+
+```c
+#define UART1_BAUDRATE 9600
+```
 
 See Wiki page for more details: [PZEM004T Energy Monitor](https://github.com/xoseperez/espurna/wiki/Sensor-PZEM004T)
 
 ---
 
 ## Sonar sensor
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `SONAR_SUPPORT={0,1}` (boolean) | |
 | `SONAR_TRIGGER={0...15}`  | GPIO where the sonar trigger is connected (default: `12`) |
@@ -411,7 +458,7 @@ See Wiki page for more details: [PZEM004T Energy Monitor](https://github.com/xos
 ---
 
 ## VL53L1X time of flight sensor
-| Option | Note | 
+| Option | Note |
 | --- | --- |
 | `VL53L1X_SUPPORT={0,1}` (boolean) | |
 | `VL53L1X_I2C_ADDRESS=...` | (default: `0x00`, auto) |

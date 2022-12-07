@@ -1,6 +1,6 @@
 This page describes various light settings supported by ESPurna. 
 
-**Notice:** When setting channels, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient.
+🔴 **WARNING** When setting channels, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient.
 
 # Lights
 

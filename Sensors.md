@@ -105,6 +105,7 @@ Datasheet for the sensor itself is [here](http://www.elechouse.com/elechouse/ima
 | Option | Note | 
 | --- | --- |
 | `BH1750_SUPPORT={0,1}` | |
+| `BH1750_MODE=...` | One of: `BH1750_CONTINUOUS_HIGH_RES_MODE`, `BH1750_CONTINUOUS_HIGH_RES_MODE_2`, `BH1750_CONTINUOUS_LOW_RES_MODE`, `BH1750_ONE_TIME_HIGH_RES_MODE`, `BH1750_ONE_TIME_HIGH_RES_MODE_2`, `BH1750_ONE_TIME_LOW_RES_MODE`. Default `BH1750_CONTINUOUS_HIGH_RES_MODE` |
 | `BH1750_ADDRESS={0x00...0xFF}` | I2C address of BH1750 sensor. Default 0x00 (auto) |
 | `BH1750_ACCURACY={0.96...1.44}` | RAW value conversion ratio. Default 1.2 |
 | `BH1750_SENSITIVITY={0.31...3.68}` | would change MTreg register value and the amount of time sensor spends measuring lux. Default 1.0 (Mtreg value 69). To convert from the required MTreg value, divide it by the default MTreg value. |

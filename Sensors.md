@@ -92,7 +92,7 @@ Enable generic I2C bus support. It will be automatically enab;ed if any sensor t
 | --- | --- | 
 | `I2C_SUPPORT={0,1}` (boolean) | |
 | `I2C_SDA_PIN={0...16}` | GPIO where SDA line is connected (default: `4`) |
-| `I2C_SCL_PIN={0...16}` | GPIO where SCL line is connected (default: `14`) |
+| `I2C_SCL_PIN={0...16}` | GPIO where SCL line is connected (default: `5`) |
 
 --- 
 

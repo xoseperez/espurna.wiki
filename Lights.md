@@ -1,8 +1,12 @@
 This page describes various light settings supported by ESPurna. 
 
-> **Notice:** When setting channels, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient.
+**Notice:** When setting channels, be careful not to override any of the GPIO used for flash - this would normally render your board unresponsive and you would need to re-flash it using USB programmer, which is not always convenient.
 
 # Lights
+
+## PWM aka DIMMER
+
+See [PWM page for more info](PWM.md). When using `LIGHT_PROVIDER_DIMMER`, use PWM configuration to fine-tune the hardware output.
 
 ## Channels
 
@@ -12,11 +16,11 @@ Usual configurations are:
 
 | **Number of channels**| **Color configuration** |
 |--- | --- |
-| **1** | W |
-| **2** | WW |
+| **1** | WARM WHITE|
+| **2** | WARM WHITE + COLD WHITE |
 | **3** | RGB |
-| **4** | RGBW |
-| **5** | RGBWW |
+| **4** | RGB + WARM WHITE (aka RGBW) |
+| **5** | RGB + WARM WHITE + COLD WHITE (aka RGBWW) |
 
 ## Terminal
 
@@ -37,7 +41,6 @@ Usual configurations are:
 |useColor|Use first 3 channels for RGB|0 (no) or 1 (yes)|1 (yes)|
 |useGamma|Use gamma correction for color channels|0 (no) or 1 (yes)|0 (no)|
 |useWhite|Use white channel if all 3 RGB have the same value|0 (no) or 1 (yes)|0 (no)|
-|useCSS|Use CSS (#FF0000) or comma separated values (255,0,0) for color reporting|0 (CSV) or 1 (CSS)|1 (CSS)|
 |useRGB|Use first three channels as color channels (only if light has at least 3 ch)|0 (no) or 1 (yes)|1 (yes)|
 |useTransitions|Use color transitions|0 (no) or 1 (yes)|1 (yes)|
 |lightColdMired|153..500|LIGHT_COLDWHITE_MIRED=153|

@@ -1,6 +1,6 @@
 # NTP #
 
-> **NOTICE!:** Current version will not correctly parse `TZ` strings starting with: "<[+-]?[0-9]+>"  
+🔴 **NOTICE** Current version will not correctly parse `TZ` strings starting with: "<[+-]?[0-9]+>"  
 For more information, see https://github.com/esp8266/Arduino/issues/7690 and https://github.com/esp8266/Arduino/pull/7702
 
 ## Configuration

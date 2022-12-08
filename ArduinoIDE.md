@@ -1,5 +1,7 @@
 ## **Installing the Arduino IDE** ##
 
+🔴 **NOTICE** that Arduino IDE support is provided as-is and is not guaranteed to work well (or, at all). Please consider using [VS Code + PlatformIO extension](Build-and-update-from-Visual-Studio-Code-using-PlatformIO.md) or [PlatformIO CLI](PlatformIO.md).
+
 You can install the Arduino IDE by downloading it from [arduino.cc](https://www.arduino.cc/en/Main/Software). Do not download the installer but the compressed file targeted to your OS. This way you will be able to decompress it on your system or on an USB pendrive for instance and carry it with you anywhere. They call it **portable** Arduino IDE.
 
 All you have to do is decompress it (unzip it or unbzip it) where you want, open the folder and create a "portable" subfolder there. Now you can open the Arduino IDE by clicking on the executable.
@@ -36,7 +38,7 @@ The ESPurna project relies on several 3rd party and custom libraries. These libr
 
 ### Libraries ###
 
-> **Note that when updating the project to a newer version, come back here and update the libraries before reporting an issue in the issue tracker.**
+🔴 **When updating your local sources, make sure to come back here and update our libraries before reporting any issues!**
 
 Click on the "Manage Libraries" menu under "Sketch > Include Library". You will be presented a form with a search box on top. The first thing it will do is to connect to the Arduino servers to download the latest list of available libraries. Then you will have to search and install them. Please note that some libraries are optional and depend on the functionalities you want to include.
 
@@ -68,7 +70,7 @@ Button management, WiFi control and settings storage inspired by:
 * Xose Pérez's [HLW8012](https://bitbucket.org/xoseperez/hlw8012.git) <sup> [[3]](#footnote3)</sup>
 * Xose Pérez's [my92xx](https://github.com/xoseperez/my92xx) <sup> [[4]](#footnote4)</sup>
 * Xose Pérez's [NoFUSS](https://bitbucket.org/xoseperez/nofuss.git)
-* David Conran's, Mark Szabo (et al.) [IrRemoteES8266](hhttps://github.com/crankyoldgit/IRremoteESP8266)* Paul Stoffregen (et al.) [OneWire](https://github.com/PaulStoffregen/OneWire)
+* David Conran's, Mark Szabo (et al.) [IrRemoteES8266](hhttps://github.com/crankyoldgit/IRremoteESP8266) Paul Stoffregen (et al.) [OneWire](https://github.com/PaulStoffregen/OneWire)
 * Mariusz Kacki's [PMS](https://github.com/fu-hsi/PMS) <sup> [[4]](#footnote1)</sup>
 * Randy Simons' [RemoteSwitch](https://github.com/jccprj/RemoteSwitch-arduino-library)
 * Maxim Prokhorov's fork of Xose Pérez's [RPNLib](https://github.com/mcspr/rpnlib) <sup> [[5]](#footnote5)</sup>
@@ -134,11 +136,8 @@ First you will have to choose the right board and memory map. Here you have a li
 |Board type|Board names|Flash size|Flash mode|IwIP|
 |-|-|-|-|-|
 |ESP-12 based modules|Wemos D1 & D1 mini, NodeMCU, Electrodragon, OpenEnergyMonitor MQTT Relay Board,... |4M (1M SPIFFS)|DOUT|LWIP v2|
-|Generic ESP8285 module|Sonoff 4CH, Sonoff 4CH Pro, Sonoff Touch, Sonoff B1, Sonoff T1, AI-Thinker Wifi Light|1M (no SPIFFS)*|DOUT|LWIP v2|
-|Generic ESP8266 module|All the rest|1M (no SPIFFS)*|DOUT|LWIPv2|
-
-> If you don't see the "1M (no SPIFFS)", you are using Core 2.3.0
-Please install custom boards.local.txt and ld script if that's the case.
+|Generic ESP8285 module|Sonoff 4CH, Sonoff 4CH Pro, Sonoff Touch, Sonoff B1, Sonoff T1, AI-Thinker Wifi Light|1M (no SPIFFS)|DOUT|LWIP v2|
+|Generic ESP8266 module|All the rest|1M (no SPIFFS)|DOUT|LWIPv2|
 
 When using custom boards.local.txt and ld scripts:
 

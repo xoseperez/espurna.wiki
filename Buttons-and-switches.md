@@ -133,7 +133,7 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 
 | Settings key | Possible values | Description |
 | --- | --- | --- |
-| `btnProv#` | Provider ID, see [Providers](#Providers) | |
+| `btnProv#` | Provider ID, see [Providers](#providers) | |
 | `btnGpio#` | `0` ... `16` | GPIO for the specified provider |
 | `btnGpioType#` | `0` ... `2` | GPIO type, when btnProv# is set to GPIO provider |
 | `btnMode#` | `0` for Pushbutton or `1` for Switch (Pushbutton by default) | |
@@ -201,7 +201,7 @@ Pulse mode and time can also be set at build time:
 
 | Settings key | Possible values | Description |
 | --- | --- | --- |
-| `relayProv#` | Provider ID, see [Providers](###Providers) | |
+| `relayProv#` | Provider ID, see [Providers](#providers-1) | |
 | `relayName#` | String | Name that will be displayed in the WebUI |
 | `relayType#` | `0` ... `3` | Relay type, one of `RELAY_TYPE_NORMAL`, `RELAY_TYPE_INVERSE`, `RELAY_TYPE_LATCHED` or `RELAY_TYPE_LATCHED_INVERSE` |
 | `relayGpio#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |

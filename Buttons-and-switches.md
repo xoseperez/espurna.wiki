@@ -201,7 +201,7 @@ Pulse mode and time can also be set at build time:
 
 | Settings key | Possible values | Description |
 | --- | --- | --- |
-| `relayProv#` | Provider ID, see [Providers](#Providers) | |
+| `relayProv#` | Provider ID, see [Providers](###Providers) | |
 | `relayName#` | String | Name that will be displayed in the WebUI |
 | `relayType#` | `0` ... `3` | Relay type, one of `RELAY_TYPE_NORMAL`, `RELAY_TYPE_INVERSE`, `RELAY_TYPE_LATCHED` or `RELAY_TYPE_LATCHED_INVERSE` |
 | `relayGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |
@@ -214,6 +214,22 @@ Pulse mode and time can also be set at build time:
 | `relayDelayInterlock` | Time (ms) | When relay is in SYNC mode, wait for the specified time until the next relay changes status (default: `0`) |
 | `relayFloodTime` | Time (seconds) | Window for when relay may change it's status (default: `3.0`) |
 | `relayFloodChanges` | Number | Maximum amount of relay status changes that may happen during the 'flood window' (default: `5`) |
+
+### Providers
+
+> Available since version 1.15.0
+
+| Build flag | Settings value | Description |
+| --- | --- | --- |
+| RELAY\_PROVIDER\_NONE | `none` | Disabled |
+| RELAY\_PROVIDER\_DUMMY | `dummy` | No-op (virtual) |
+| RELAY\_PROVIDER\_GPIO | `gpio` | **(default)** Generic GPIO |
+| RELAY\_PROVIDER\_DUAL | `dual` | For SONOFF DUAL, depends on `RELAY_PROVIDER_DUAL_SUPPORT` |
+| RELAY\_PROVIDER\_STM | `stm` | For generic relays w/ STM companion MCU, depends on `RELAY_PROVIDER_STM_SUPPORT` |
+| RELAY\_PROVIDER\_LIGHT_STATE | `light-state` | Control lights state, depends on `LIGHT_PROVIDER != LIGHT_PROVIDER_NONE` |
+| RELAY\_PROVIDER\_FAN | `fan` | Toggle fan between 'off' and configured speed setting, depends on `FAN_SUPPORT` (currently, `IFAN_SUPPORT` for ITEAD IFAN2) |
+| RELAY\_PROVIDER\_LIGHTFOX | `lightfox` | For FOXEL Lightfox DUAL (similar to SONOFF DUAL), depends on `FOXEL_LIGHTFOX_DUAL` |
+| RELAY\_PROVIDER\_TUYA | `tuya` | For TUYA devices with a companion MCU, depends on `TUYA_SUPPORT` and `TUYA_RELAY#_DPID` set to a known DP ID number |
 
 # LEDs
 

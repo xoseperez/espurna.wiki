@@ -64,7 +64,7 @@ By default, buttons can only use ESP8266 GPIOs. However, we support additional '
 
 | Build flag | Settings key | Description |
 | --- | --- | --- |
-| BUTTONx\_PIN\_TYPE | btnGPIOType | One of the GPIO\_TYPE\_x flags (default: `GPIO_TYPE_HARDWARE`) |
+| BUTTONx\_PIN\_TYPE | btnGpioType | One of the GPIO\_TYPE\_x flags (default: `GPIO_TYPE_HARDWARE`) |
 
 ### Events
 
@@ -134,8 +134,8 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 | Settings key | Possible values | Description |
 | --- | --- | --- |
 | `btnProv#` | Provider ID, see [Providers](#Providers) | |
-| `btnGPIO#` | `0` ... `16` | GPIO for the specified provider |
-| `btnGPIOType#` | `0` ... `2` | GPIO type, when btnProv# is set to GPIO provider |
+| `btnGpio#` | `0` ... `16` | GPIO for the specified provider |
+| `btnGpioType#` | `0` ... `2` | GPIO type, when btnProv# is set to GPIO provider |
 | `btnMode#` | `0` for Pushbutton or `1` for Switch (Pushbutton by default) | |
 | `btnDefVal#` | `0` for LOW, `1` for HIGH or `2` to set the value at boot from the current reading | |
 | `btnPinMode#` | `0` for INPUT, `1` for INPUT_PULLUP or `2` INPUT_PULLDOWN | |
@@ -204,9 +204,9 @@ Pulse mode and time can also be set at build time:
 | `relayProv#` | Provider ID, see [Providers](###Providers) | |
 | `relayName#` | String | Name that will be displayed in the WebUI |
 | `relayType#` | `0` ... `3` | Relay type, one of `RELAY_TYPE_NORMAL`, `RELAY_TYPE_INVERSE`, `RELAY_TYPE_LATCHED` or `RELAY_TYPE_LATCHED_INVERSE` |
-| `relayGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |
-| `relayResetGPIO#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider and relay type is `LATCHED` |
-| `relayGPIOType#` | `0` ... `2` | GPIO type, when relayProv# is set to GPIO provider |
+| `relayGpio#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider |
+| `relayResetGpio#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider and relay type is `LATCHED` |
+| `relayGpioType#` | `0` ... `2` | GPIO type, when relayProv# is set to GPIO provider |
 | `relayPulse#` | `0`, `1` or `2` <br/> `none`, `off` or `on` | `0` / `none` disables pulse mode. Otherwise, set normal mode to either `off` or `on` |
 | `relayTime#` | Time (seconds) | Time after which the relay will switch back to the 'normal' mode |
 | `relayName#` | String | Name that will be displayed in the WebUI and published to MQTT as under `<root>/desc/relay/#` topic |

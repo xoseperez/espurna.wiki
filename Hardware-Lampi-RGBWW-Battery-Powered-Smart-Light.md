@@ -4,7 +4,7 @@
 |Property|Value|
 |---|---|
 |Manufacturer|Hamed's Technological Adventures|
-|Product page|https://github.com/hamed-ta/Lampi|
+|Product page|https://oshwlab.com/hamedta/lampii|
 |Wiki page|https://github.com/hamed-ta/Lampi|
 |Build flag|`LAMPI_RGBWW`|
 

@@ -79,7 +79,7 @@ https://github.com/xoseperez/espurna/blob/dev/code/espurna/config/hardware.h
 | [PSH RGBW Controller]() | `PSH_RGBW_CONTROLLER` | |
 | [Teckin SB53]() and [Bakibo 9W E27 RGB CCT bulb](Hardware-Bakibo-9W-E27-RGB-CCT-bulb) | `TECKIN_SB53` | |
 | [Xiaomi Smart Desk Lamp]() | `XIAOMI_SMART_DESK_LAMP` | |
-| [Hardware Lampi RGBWW Battery Powered Smart Light]() | `LAMPI_RGBWW` | 5 channels (RGBWW) |
+| [Hardware Lampi RGBWW Battery Powered Smart Light](Hardware-Lampi-RGBWW-Battery-Powered-Smart-Light) | `LAMPI_RGBWW` | 5 channels (RGBWW) |
 ## Power Plugs
 
 | Board | Build flag | Description |

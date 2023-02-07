@@ -17,7 +17,7 @@ LAMPI is an RGBWW WiFi LED smart light based on ESP8266, there is an INA219 ener
 ## images
 ![](https://github.com/hamed-ta/LAMPI/blob/main/images/Overview_1.jpeg)
 
-![](https://github.com/hamed-ta/LAMPI/blob/main/images/Overview_2.jpeg)
+![](https://github.com/hamed-ta/LAMPI/blob/main/images/Overview_3.jpeg)
 
 ![](https://github.com/hamed-ta/LAMPI/blob/main/images/Overview_1.jpeg)
 

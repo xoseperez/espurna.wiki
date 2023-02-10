@@ -12,7 +12,9 @@
 
 Lampi Smart Light
 
-LAMPI is an RGBWW WiFi LED smart light based on ESP8266, there is an INA219 energy sensor on the board that enables it to measure the battery voltage and the energy consumption and maintain the light intensity when the battery voltage changes. It also protects LEDs from overheating by measuring the temperature of the LED board.
+LAMPI is an RGBWW WiFi LED smart light based on ESP8266, there is an INA219 energy sensor on the board that enables it to measure the battery voltage and the energy consumption and maintain the light intensity when the battery voltage changes. It also protects LEDs from overheating by measuring the temperature of the LED board.  
+
+For the schematic and PCB, check this [link](https://oshwlab.com/hamedta/lampii)
 
 ## images
 ![Overview_1](https://user-images.githubusercontent.com/9883945/218043627-be5fea08-f032-452c-b740-d4a0027f8041.jpeg)

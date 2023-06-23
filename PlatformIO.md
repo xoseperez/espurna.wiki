@@ -28,7 +28,7 @@ Common location of the platformio installation is `~/.platformio/penv/Scripts/`
 For example, to build a binary for Sonoff Basic:
 
 ```bash
-$ pio run -e sonoff-basic
+$ pio run -e itead-sonoff-basic
 ```
 
 The resulting `.bin` file can be found at `.pio/build/sonoff-basic/firmware.bin`

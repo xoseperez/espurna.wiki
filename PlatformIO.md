@@ -31,7 +31,7 @@ For example, to build a binary for Sonoff Basic:
 $ pio run -e itead-sonoff-basic
 ```
 
-The resulting `.bin` file can be found at `.pio/build/sonoff-basic/firmware.bin`
+The resulting `.bin` file can be found at `.pio/build/itead-sonoff-basic/firmware.bin`
 
 Or, using special generic environment:
 

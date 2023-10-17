@@ -40,7 +40,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |Africa/Blantyre|CAT-2|
 |Africa/Brazzaville|WAT-1|
 |Africa/Bujumbura|CAT-2|
-|Africa/Cairo|EET-2|
+|Africa/Cairo|EET-2EEST,M4.5.5/0,M10.5.4/24|
 |Africa/Casablanca|UNK-1|
 |Africa/Ceuta|CET-1CEST,M3.5.0,M10.5.0/3|
 |Africa/Conakry|GMT0|
@@ -123,6 +123,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |America/Cayman|EST5|
 |America/Chicago|CST6CDT,M3.2.0,M11.1.0|
 |America/Chihuahua|CST6|
+|America/Ciudad_Juarez|MST7MDT,M3.2.0,M11.1.0|
 |America/Coral_Harbour|EST5|
 |America/Cordoba|UNK3|
 |America/Costa_Rica|CST6|
@@ -143,7 +144,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |America/Fort_Wayne|EST5EDT,M3.2.0,M11.1.0|
 |America/Fortaleza|UNK3|
 |America/Glace_Bay|AST4ADT,M3.2.0,M11.1.0|
-|America/Godthab|UNK3UNK,M3.5.0/-2,M10.5.0/-1|
+|America/Godthab|UNK2UNK,M3.5.0/-1,M10.5.0/0|
 |America/Goose_Bay|AST4ADT,M3.2.0,M11.1.0|
 |America/Grand_Turk|EST5EDT,M3.2.0,M11.1.0|
 |America/Grenada|AST4|
@@ -203,8 +204,8 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |America/North_Dakota/Beulah|CST6CDT,M3.2.0,M11.1.0|
 |America/North_Dakota/Center|CST6CDT,M3.2.0,M11.1.0|
 |America/North_Dakota/New_Salem|CST6CDT,M3.2.0,M11.1.0|
-|America/Nuuk|UNK3UNK,M3.5.0/-2,M10.5.0/-1|
-|America/Ojinaga|CST6|
+|America/Nuuk|UNK2UNK,M3.5.0/-1,M10.5.0/0|
+|America/Ojinaga|CST6CDT,M3.2.0,M11.1.0|
 |America/Panama|EST5|
 |America/Pangnirtung|EST5EDT,M3.2.0,M11.1.0|
 |America/Paramaribo|UNK3|
@@ -431,7 +432,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |||
 |EST5EDT|EST5EDT,M3.2.0,M11.1.0|
 |||
-|Egypt|EET-2|
+|Egypt|EET-2EEST,M4.5.5/0,M10.5.4/24|
 |||
 |Eire|IST-1GMT0,M10.5.0,M3.5.0/1|
 |||
@@ -458,7 +459,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |Europe/Jersey|GMT0BST,M3.5.0/1,M10.5.0|
 |Europe/Kaliningrad|EET-2|
 |Europe/Kiev|EET-2EEST,M3.5.0/3,M10.5.0/4|
-|Europe/Kirov|UNK-3|
+|Europe/Kirov|MSK-3|
 |Europe/Kyiv|EET-2EEST,M3.5.0/3,M10.5.0/4|
 |Europe/Lisbon|WET0WEST,M3.5.0/1,M10.5.0|
 |Europe/Ljubljana|CET-1CEST,M3.5.0,M10.5.0/3|
@@ -494,11 +495,13 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 |Europe/Vatican|CET-1CEST,M3.5.0,M10.5.0/3|
 |Europe/Vienna|CET-1CEST,M3.5.0,M10.5.0/3|
 |Europe/Vilnius|EET-2EEST,M3.5.0/3,M10.5.0/4|
-|Europe/Volgograd|UNK-3|
+|Europe/Volgograd|MSK-3|
 |Europe/Warsaw|CET-1CEST,M3.5.0,M10.5.0/3|
 |Europe/Zagreb|CET-1CEST,M3.5.0,M10.5.0/3|
 |Europe/Zaporozhye|EET-2EEST,M3.5.0/3,M10.5.0/4|
 |Europe/Zurich|CET-1CEST,M3.5.0,M10.5.0/3|
+|||
+|Factory|UNK0|
 |||
 |GB|GMT0BST,M3.5.0/1,M10.5.0|
 |||
@@ -626,7 +629,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 
 ---
 
-Generated with *pytz.OLSON_VERSION='2022f' pytz.VERSION='2022.6'*
+Generated with *tzdata.IANA_VERSION='2023c' tzdata.__version__='2023.3'*
 
 ### Legacy options
 

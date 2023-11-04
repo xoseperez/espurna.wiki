@@ -9,7 +9,7 @@ Of course you will need an MQTT broker. That's the service that listens and disp
 * Install a broker locally, in a home server or an always-on computer.
 * Use a cloud broker.
 
-For running a local broker my recommendation is to use [Moquitto](https://mosquitto.org/). It's light and multi-platform. Check their site for instructions to install it on your server. Keep in mind that it runs on a computer, not on the device running ESPurna. ESPurna will be a "client" for this broker.
+For running a local broker my recommendation is to use [Mosquitto](https://mosquitto.org/). It's light and multi-platform. Check their site for instructions to install it on your server. Keep in mind that it runs on a computer, not on the device running ESPurna. ESPurna will be a "client" for this broker.
 
 For running a cloud broker you have many available option. [CloudMQTT](https://www.cloudmqtt.com/) is one of the most populars that has a free plan.
 

@@ -9,7 +9,7 @@ Since version **1.15.0**, [underlying RF transmitter / receiver library was chan
 ## MQTT
 
 `rfin` and `rfout` topics are used to receive and send messages.
-`rfraw` topic allows to send raw binary messages to the EFM8 chip <a href="#note2"><sup>(2)</sup></a>
+`rfraw` topic allows to send raw binary messages to the EFM8 chip <a href="#user-content-note2"><sup>(2)</sup></a>
 
 State topic         | Example payload      | Notes
 --------------------| -------------------- | -----------------
@@ -17,10 +17,10 @@ State topic         | Example payload      | Notes
 
 Command topic                | Example payload        | Notes
 ---------------------------- | ---------------------- | -----------------
-`{root topic}/rflearn/set`   | `0,1`                  | see <a href="#note1">note 1</a> below
+`{root topic}/rflearn/set`   | `0,1`                  | see <a href="#user-content-note1">note 1</a> below
 `{root topic}/rfout/set`     | `26C0013603CA511451`   | send code
 `{root topic}/rfout/set`     | `26C0013603CA511451,3` | send code N times
-`{root topic}/rfraw/set`     |                        | see <a href="#note2">note 2</a> below
+`{root topic}/rfraw/set`     |                        | see <a href="#user-content-note2">note 2</a> below
 
 ## Terminal
 
@@ -56,7 +56,7 @@ rfbridge-vanilla/rfin 2F260186046ACE9778
 rfbridge-direct/rfin C001018418CE9778
 ```
 
-Thanks to [**@pelson**](https://github.com/pelson), here is an example of how to port basic Arduino sketch code that uses RCSwitch to send messages using MQTT <a href="note3"><sup>3</sup></a>:
+Thanks to [**@pelson**](https://github.com/pelson), here is an example of how to port basic Arduino sketch code that uses RCSwitch to send messages using MQTT <a href="#user-content-note3"><sup>3</sup></a>:
 
 ```
 mySwitch.setProtocol(4);
@@ -91,7 +91,7 @@ To configure RFBridge as a `sensor.espurna_123456_rfin` sensor entity:
   expire_after: 1
 ```
 
-Most of the time we are only interested in the last 3 bytes. It is possible to modify the incoming data right in the sensor configuration by using the `value_template` attribute <a href="note4"><sup>4</sup></a> <a href="note5"><sup>5</sup></a>
+Most of the time we are only interested in the last 3 bytes. It is possible to modify the incoming data right in the sensor configuration by using the `value_template` attribute <a href="#user-content-note4"><sup>4</sup></a> <a href="#user-content-note5"><sup>5</sup></a>
 
 ```yaml
   value_template: >

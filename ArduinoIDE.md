@@ -8,7 +8,7 @@ All you have to do is decompress it (unzip it or unbzip it) where you want, open
 
 ## **Setting up the IDE** ##
 
-> **Minimum required version is 1.8.13**
+> **Minimum required version is 2.x.x**
 
 ### Install the Arduino Core for ESP8266 ###
 

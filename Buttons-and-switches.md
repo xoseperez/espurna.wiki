@@ -153,6 +153,13 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 
 Settings are loaded on the firmware boot.
 
+### Terminal
+
+| Command | Description |
+| --- | --- |
+|`button`|shows all configured buttons|
+|`button <ID>`|shows n-th button configuration options|
+
 #### MQTT
 
 By default, MQTT client will report the button event *only* when it has an associated action. The following build flags control this behaviour:
@@ -210,14 +217,30 @@ Pulse mode and time can also be set at build time:
 | `relayPulse#` | `0`, `1` or `2` <br/> `none`, `off` or `on` | `0` / `none` disables pulse mode. Otherwise, set normal mode to either `off` or `on` |
 | `relayTime#` | Time (seconds) | Time after which the relay will switch back to the 'normal' mode |
 | `relayName#` | String | Name that will be displayed in the WebUI and published to MQTT as under `<root>/desc/relay/#` topic |
+| `relayBoot#` | 0 (off), 1 (on), 2 (same as before), 3 (opposite from before). 0 (off) by default | Relay status at boot |
+| `relayDelayOn#`| time string, milliseconds precision | Delay for the specified time before actually turning the relay ON |
+| `relayDelayOff#`| time string, milliseconds precision | Delay for the specified time before actually turning the relay OFF|
 | `relayDummy` | `0` ... `32` | Number of virtual / dummy relays without any provider attached |
 | `relayDelayInterlock` | Time (ms) | When relay is in SYNC mode, wait for the specified time until the next relay changes status (default: `0`) |
 | `relayFloodTime` | Time (seconds) | Window for when relay may change it's status (default: `3.0`) |
 | `relayFloodChanges` | Number | Maximum amount of relay status changes that may happen during the 'flood window' (default: `5`) |
 
+## Terminal
+
+| Command | Description |
+| --- | --- |
+|`relay`|shows configuration options|
+|`relay <ID>`|shows n-th relay status and configuration options|
+|`relay <ID> <STATUS>`|change relay by `ID` (n-th relay) to the specified `STATUS`. Value of `STATUS` is one of: 1 / `on`, 0 / `off` or 2 / `toggle`|
+|`pulse <ID> <TIME> [<TOGGLE>]`|'pulse' relay by `ID` (n-th relay) to the opposite status after `TIME`. If `TOGGLE` is omitted, defaults to `1` and relay immediately switches status to an opposite one when command is entered. When `TOGGLE` is `0`, pulse status remains the same and instead will be changed after the timer for the specified `TIME` value expires. `TIME` can be either a floating-point number of seconds, or a string ending in `s` (seconds), `h` hours, or a combination of both (e.g. `5h30s` for 5 hours and 30 seconds)|
+|`pulse.timers`|currently active 'pulse' timers|
+|`unlock <ID>`|remove active lock for the n-th relay|
+|`lock <ID>`|disallow any status changes for the n-th relay|
+|`lock <ID> <STATUS>`|switch n-th relay to `STATUS` and disallow any further status changes. `STATUS` is one of: `on`, `off` or `none`|
+
 ### Providers
 
-> Available since version 1.15.0
+Available since version **1.15.0**
 
 | Build flag | Settings value | Description |
 | --- | --- | --- |

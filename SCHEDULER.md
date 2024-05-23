@@ -1,9 +1,14 @@
 # Scheduler
 
-SCHEDULER module ([scheduler.cpp](https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp)).
-Original implementation by **[@faina09](https://github.com/faina09)**, ref. [xoseperez/espurna#131](https://github.com/xoseperez/espurna/issues/131)
+SCHEDULER module (source code<a href="#user-content-note1"><sup>(1)</sup></a>)
 
-Since version **1.16.0** uses a generic 'time string' specification string instead of separate weekdays, hour and minute strings. Instead of module-bound actions, generic terminal command support was included.
+Introduced in version **1.12.0**
+
+Original implementation by **[@faina09](https://github.com/faina09)**, ref. <a href="#user-content-note2">xoseperez/espurna#131<sup>(2)</sup></a>
+
+Starting with version **1.16.0** uses generic 'time string' specification string instead of separate weekdays, hour and minute strings. Format is based on <a href="#user-content-note3">systemd calendar events spec<sup>(3)</sup></a>. Also, instead of module-bound actions, generic <a href="#user-content-note4">terminal command support<sup>(4)</sup></a> was included.
+
+Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equation<sup>(5)</sup></a>. C++ code ported from Go implementation at <a href="#user-content-note6">nathan-osman/go-sunrise<sup>(6)</sup></a> by **[@nathan-osman](https://github.com/nathan-osman)**. Altitude calculation implementation based on <a href="#user-content-note7">nathan-osman/go-sunrise#11<sup>(7)</sup></a> by **[@jrabasco](https://github.com/jrabasco)**
 
 ## Module configuration
 
@@ -55,7 +60,7 @@ Expected format is `YYYY-MM-DD`, where
 
 Expected format is either full or abbreviated name in English (case insensitive), or its ISO numeric value.
 
-Quoting [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
+Quoting <a href="#user-content-note8">ISO 8601<sup>(8)</sup></a>
 
 > D is the weekday number, from 1 through 7, beginning with Monday and ending with Sunday.
 
@@ -79,7 +84,7 @@ Expected format is `HH:MM`
 
 Can be specified only once per string, generally appear right at the end. Case insensitive.
 
-- `UTC` to use [coordinated universal time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) instead of local time.
+- `UTC` to use <a href="#user-content-note9">coordinated universal time<sup>(9)</sup></a> instead of local time.
 
 When `SUNRISE_SUN_SUPPORT=1`, additional keywords can be used in place of `HH:MM`
 - `SUNRISE` to trigger schedule at the next sunrise.
@@ -111,3 +116,14 @@ When using restore feature, both are respected for previous dates
 |`relay`|`RELAY_SUPPORT=1`|`relay <ID> <STATUS>`, where `ID` is n-th relay and `STATUS` is one of: `on`, `off` or `toggle`|
 |`channel`|`LIGHT_PROVIDER!=LIGHT_PROVIDER_NONE`|`channel <ID> <VALUE>`, where `ID` is n-th channel and `VALUE` is a value between 0 and 255|
 |`curtain`|`CURTAIN_SUPPORT`|`curtain <ID> <VALUE>`, where `ID` is n-th curtain and `VALUE` is a value between 0 and 100|
+
+## Notes
+<sup name="note1">(1)</sup> https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp
+<sup name="note2">(2)</sup> https://github.com/xoseperez/espurna/issues/131
+<sup name="note3">(3)</sup> https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Calendar%20Events
+<sup name="note4">(4)</sup> https://github.com/xoseperez/espurna/wiki/Terminal
+<sup name="note5">(5)</sup> https://en.wikipedia.org/wiki/Sunrise_equation#Complete_calculation_on_Earth
+<sup name="note6">(6)</sup> https://github.com/nathan-osman/go-sunrise
+<sup name="note7">(7)</sup> https://github.com/nathan-osman/go-sunrise/pull/11
+<sup name="note8">(8)</sup> https://en.wikipedia.org/wiki/ISO_8601
+<sup name="note9">(9)</sup> https://en.wikipedia.org/wiki/Coordinated_Universal_Time

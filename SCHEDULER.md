@@ -31,6 +31,13 @@ Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equ
 |`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, [see below.](#actions-without-terminal-enabled)
 |`schRestore#`| `SCHEDULER_RESTORE` (applied to all schedules) |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
 
+## Terminal
+
+| Command | Description |
+| --- | --- |
+|`schedule`|shows scheduler status global configuration options|
+|`schedule <ID>`|shows n-th schedule configuration options|
+
 ## Time string
 
 ### Examples

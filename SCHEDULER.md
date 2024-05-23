@@ -1,0 +1,80 @@
+# Scheduler
+
+SCHEDULER module ([scheduler.cpp](https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp)).
+Original implementation by **[@faina09](https://github.com/faina09)**, ref. [xoseperez/espurna#131](https://github.com/xoseperez/espurna/issues/131)
+
+Since version **1.16.0** uses a generic 'time string' specification string instead of separate weekdays, hour and minute strings. Instead of module-bound actions, generic terminal command support was included.
+
+## Module configuration
+
+| Configuration key | Build flag | Description |
+| --- | --- | --- |
+|| `SCHEDULER_SUPPORT` | Build scheduler module, `1` by default (`0` to disable) |
+|| `SCHEDULER_MAX_SCHEDULES` |Maximum amount of schedules that will be stored on the device|
+|`schRstrDays`| `SCHEDULER_RESTORE_DAYS` (applied to all schedules) |`1` (today and yesterday, default). Number of days to look back for `schRestore#`. Set to `0` to only check 00:00..NOW. Disable `schRestore#` for individual schedules.|
+|| `SCHEDULER_SUN_SUPPORT` | Build sunrise & sunset module, `0` by default (`1` to disable). Use `sunrise` or `sunset` keywords in the time string |
+|`schLat`| `SCHEDULER_LATITUDE` | Current latitude (float) |
+|`schLong`| `SCHEDULER_LONGITUDE` | Current longitude (float) |
+|`schAlt`| `SCHEDULER_ALTITUDE` | Current altitude aka elevation (float). Default is `0.0`, adjust for more precise time calculation. |
+
+## Schedule configuration
+
+| Configuration key | Build flag | Description |
+|`schType#`||Type of the n-th schedule. One of: `unknown`, `disabled` or `calendar`. Note that `unknown` schedules cannot be saved in settings, and **will be removed**. Currently, only `calendar` type is used.|
+|`schTime#`||Time specification at which the n-th schedule action should take place. See below for more information.|
+|`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, limited to `relay`, `light` and `curtain` commands with a similar syntax.|
+|`schRestore#`| `SCHEDULER_RESTORE` (applied to all schedules) |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
+
+## Time string
+
+### Examples
+
+| Time string | When action would be triggered |
+| --- | --- |
+|`12:00`|at tweelve o'clock|
+|`00:00 UTC`|at midnight UTC|
+|`Sat,Sun 10:00`|at ten o'clock on Saturday and Sunday|
+|`13,15..17:00`|at thirteen, fifteen, sixteen and seventeen o'clock|
+|`01-01 06:00`|at six o'clock on January 1st|
+|`05-W2`|at midnight of every day on the 2nd week of May|
+|`12-L1,2 18:55`|at eighteen fifty five on the second to last day and the last day of December|
+|`*-1/5 5:00`|at five o'clock on days 1, 6, 11, 16, 21, 26 and 31|
+|`Mon,Thu..Sat 10,15,20:30`|at ten thirty, fifteen thirty and twenty thirty on Mondays, Thursdays, Fridays and Saturdays|
+
+### Base elements
+
+- Date, as `YYYY-MM-DD`
+1. YYYY is a year, a 4-digit number
+1. MM is a month, 1–12
+1. DD is a day, 1–31
+
+- Weekday is either
+1. Full or abbreviated name in English (case insensitive)
+1. Number or numbers 1 through 7
+
+- Time, as `HH:MM`
+1. HH is an hour, 0–23
+1. MM is a minute, 0–59
+
+- Keywords such as `UTC`, `SUNRISE` and `SUNSET`. These can only appear once at the end of the string, any elements following the keyword are discarded.
+1. `UTC` to use [coordinated universal time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) instead of local time.
+1. `SUNRISE` to trigger schedule at the next sunrise. In this case, explicit `HH:MM` time will be ignored
+1. `SUNSET` to trigger schedule at the next sunset. Similarly to `SUNRISE`, time `HH:MM` is ignored.
+
+
+### Additional format info
+
+- At least one element **must** appear in the string
+- Extra zero in front is not required for numbers less than 10
+- `*` can be used to match any year, month, day, hour or minute
+- `YYYY-MM-DD` can be omitted from the string, `*-*-*` is used by default
+- `YYYY` can be omitted in the `YYYY-MM-DD` string, `MM-DD` format is allowed
+- Weekdays can be omitted from the string and defaults to `Mon..Sun`
+- `HH:MM` can be omitted and defaults to `00:00`.
+- Multiple months, days of month, weekdays, hours and minutes can be specified when separated with a `,` (comma)
+- Range of months, days of month, weekdays, hours and minutes can be specified by separating two values with a `..` (double period)
+- Comma and double period can be combined within one element
+- In place of `DD`, `W1–5` can be used to match a specific week number.
+- In place of `DD`, `L1–31` can be used to match last day of the month as a starting point for the day number instead of its start.
+- In place of `DD`, `L` to match the last day of the month
+- `/1–..` is a repetition suffix, which matches specific element and also any multiples of the repeat value, starting with the specified element itself. This suffix is allowed with month, day (including `L`), hour, minute

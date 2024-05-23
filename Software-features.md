@@ -50,7 +50,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Nofuss | `NOFUSS_SUPPORT` | Enable auto-updates using [NOFUSS server](https://github.com/mcspr/nofuss) (default: `0` - off) |
 | NTP | `NTP_SUPPORT` | Enable network time sync (default: `1` - on) |
 | RF | `RFB_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
-| Scheduler | `SCHEDULER_SUPPORT` | |
+| Scheduler | `SCHEDULER_SUPPORT` | [Wall-clock based time scheduler](SCHEDULER) (default: `1` - on)|
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |
 | Telnet | `TELNET_SUPPORT` | Enable [Telnet](https://en.wikipedia.org/wiki/Telnet) support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
 | Thingspeak | `THINGSPEAK_SUPPORT` | [ThingSpeak](https://en.wikipedia.org/wiki/ThingSpeak) (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |

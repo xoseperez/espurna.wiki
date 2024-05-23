@@ -155,6 +155,14 @@ These are temperature and humidity sensors like the DS18B20, DS1822, DS18S20 and
 | `DALLAS_PARASITE={0,1}` (boolean) | Use parasite power mode (default: `1` / on) |
 | `DALLAS_RESOLUTION=...` | Forcibly set sensor resolution in bits (default: `0` / sensor default). Valid bit values are - 9, 10, 11 or 12 |
 
+Runtime settings that override build flag defaults.
+
+| Configuration key | Build flag |
+| --- | --- |
+| `dallasPin` | `DALLAS_PIN` |
+| `dallasParasite` | `DALLAS_PARASITE` |
+| `dallasResolution` | `DALLAS_RESOLUTION` |
+
 All sensors discovered on a 1-Wire bus will be reported.
 
 Troubleshooting (thanks to @AlberWeterings):

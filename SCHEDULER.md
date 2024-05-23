@@ -76,7 +76,7 @@ Quoting <a href="#user-content-note8">ISO 8601<sup>(8)</sup></a>
 
 #### Time
 
-Expected format is `HH:MM`
+Expected format is `HH:MM` (24-hour)
 - `HH` is an hour, 0–23
 - `MM` is a minute, 0–59
 

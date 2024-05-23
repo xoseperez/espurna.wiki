@@ -39,10 +39,12 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | Feature | Build flag | Description |
 | --- | --- | --- |
 | Amazon Alexa | `ALEXA_SUPPORT` | Enable [Alexa](https://en.wikipedia.org/wiki/Amazon_Alexa) discovery and support (default: `1` - on) <Br> Uses ESPAsyncTCP library (see below) |
+| BUTTON | `BUTTON_SUPPORT` | [Generic switch and push-button support](Buttons-and-switches#Buttons) (default: `1` - on) |
 | Domoticz | `DOMOTICZ_SUPPORT` | Enable [Domoticz](http://domoticz.com)-specific layout of MQTT topics (default: same as `MQTT_SUPPORT`) |
 | Home Assistant | `HOMEASSISTANT_SUPPORT` | Enable [Home Assistant](https://home-assistant.io)-specific support (default: same as `MQTT_SUPPORT`) |
 | InfluxDB | `INFLUXDB_SUPPORT` | Enable [InfluxDB](https://en.wikipedia.org/wiki/InfluxDB) HTTP interface (default: `0` - off) <Br> Uses ESPAsyncTCP library (see below) |
 | IR Rx/Tx | `IR_SUPPORT` | Enable [IR Receiver](https://en.wikipedia.org/wiki/Consumer_IR) support (default: `0` - off) |
+| LED | `LED_SUPPORT` | [Digital GPIO LED output](Buttons-and-switches#LEDs) (default: `1` - on) |
 | LLMNR | `LLMNR_SUPPORT` | Support for [Link-Local Multicast Name Resolution](https://en.wikipedia.org/wiki/Link-Local_Multicast_Name_Resolution) (default: `0` - off) |
 | mDNS announcements | `MDNS_SERVER_SUPPORT` | Announce device via [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) (default: `1` - on) |
 | MQTT | `MQTT_SUPPORT` | Enable [MQTT](https://en.wikipedia.org/wiki/MQTT) client (default: `1` - on) |

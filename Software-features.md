@@ -152,25 +152,6 @@ At run-time, it is possible to configure each individual `REPORT` setting by set
 || `NOFUSS_INTERVAL` ||
 || `NOFUSS_SERVER` ||
 
-## RF
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-| RFB_PROVIDER | `RFB_PROVIDER=RFB_PROVIDER_RCSWITCH` | ["Direct" variant of the RFBRIDGE](https://github.com/xoseperez/espurna/wiki/RFBRIDGE#rf--rfbridge-direct), using RCSwitch library (default) |
-| RFB_PROVIDER | `RFB_PROVIDER=RFB_PROVIDER_EFM8BB1` | [To be used with the Itead Sonoff RFBridge hardware](https://github.com/xoseperez/espurna/wiki/RFBRIDGE) |
-| 433Mhz RF Transmitter GPIO | `RFB_TX_PIN` | GPIO where RF transmitter is connected (default: `GPIO_NONE`, unset) |
-|  | `RFB_RX_PIN` | GPIO where RF receiver is connected (default: `GPIO_NONE`, unset) |
-|| `RFB_RECEIVE_DELAY` |(default: `500` ms)|
-|| `RFB_SEND_DELAY` |(default: `500`ms)|
-|| `RFB_SEND_REPEATS` |(default: `1`)|
-
-## Scheduler 
-
-| Feature | Build flag | Description |
-| --- | --- | --- |
-|| `SCHEDULER_MAX_SCHEDULES` |Maximum amount of schedules that will be stored on the device|
-|| `SCHEDULER_RESTORE_LAST_SCHEDULE` |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
-
 ## SSDP 
 
 | Feature | Build flag | Description |

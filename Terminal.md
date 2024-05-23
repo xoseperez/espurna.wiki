@@ -175,12 +175,6 @@ This is a list of current settings with description and default values. '#' mean
 |**RFBRIDGE**||||
 |rfbOFF#|Code to turn OFF the n-th device|A string||
 |rfbON#|Code to turn ON the n-th device|A string||
-|**SCHEDULER**||||
-|schAction#|Action to perform for n-th schedule|0 (turn off), 1 (turn on) or 2 (toggle)|0 (turn off)|
-|schHour#|Time (hour) at which the n-th schedule action should take place|0 to 23|0|
-|schMinute#|Time (minute) at which the n-th schedule action should take place|0 to 59|0|
-|schSwitch#|Switch to perform the action of the n-th schedule|0 to number of relays (0-based)|0|
-|schWDs#|Weekdays at which the n-th schedule action should take place. Encoded as string of numbers where Monday is 1|A string|1234567 (Every day)|
 |**TELNET**||||
 |telnetSTA|Enable telnet when connected to a router (STAtion mode)|0 (no) or 1 (yes)|0 (no)|
 |telnetAuth|Ask for admin password|0 (no) or 1 (yes)|1 (yes)|

@@ -106,11 +106,15 @@ As you can see we are setting the "platform" to "mqtt" to use the connection be 
 
 Since version **1.15.0** lights should be automatically configured using light.mqtt JSON schema and MQTT discovery. See https://www.home-assistant.io/integrations/light.mqtt/#json-schema and https://github.com/xoseperez/espurna/issues/2539 for more information.
 
-Base configuration should contain json MQTT topic. Feature set available for the device depends on the number of configured channels.
+Base configuration should contain availability and json topics. Feature set available for the device depends on the number of configured channels.
 ```yaml
 light:
   - platform: mqtt
+    name: "Test JSON light"
     schema: "json"
+    availability_topic: "test/light/status"
+    payload_available: "1"
+    payload_not_available: "0"
     state_topic: "test/light/light_json"
     command_topic: "test/light/light_json/set"
 ```

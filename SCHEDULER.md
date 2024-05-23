@@ -49,7 +49,7 @@ Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equ
 |`Sat,Sun 10:00`|at ten o'clock on Saturday and Sunday|
 |`13,15..17:00`|at thirteen, fifteen, sixteen and seventeen o'clock|
 |`01-01 06:00`|at six o'clock on January 1st|
-|`05-W2`|at midnight of every day on the 2nd week of May|
+|`05-W2 02:00`|at 2 o'clock of every day on the 2nd week of May|
 |`12-L1,2 18:55`|at eighteen fifty five on the second to last day and the last day of December|
 |`*-1/5 5:00`|at five o'clock on days 1, 6, 11, 16, 21, 26 and 31|
 |`Mon,Thu..Sat 10,15,20:30`|at ten thirty, fifteen thirty and twenty thirty on Mondays, Thursdays, Fridays and Saturdays|

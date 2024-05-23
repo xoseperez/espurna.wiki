@@ -146,7 +146,7 @@ Depending on the atmosphere conditions and the BSEC configuration chosen, BME680
 
 ## Dallas 1-Wire sensors
 
-These are sensors like the DS18B20.
+These are temperature and humidity sensors like the DS18B20, DS1822, DS18S20 and DS1825. Digital sensor DS2406 is also supported.
 
 | Option | Note | 
 | --- | --- |

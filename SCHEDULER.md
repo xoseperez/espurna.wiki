@@ -43,26 +43,50 @@ Since version **1.16.0** uses a generic 'time string' specification string inste
 
 ### Base elements
 
-- Date, as `YYYY-MM-DD`
-1. YYYY is a year, a 4-digit number
-1. MM is a month, 1–12
-1. DD is a day, 1–31
+#### Date
 
-- Weekday is either
-1. Full or abbreviated name in English (case insensitive)
-1. Number or numbers 1 through 7
+Expected format is `YYYY-MM-DD`, where
+- `YYYY` is a year, a 4-digit number
+- `MM` is a month, 1–12
+- `DD` is a day, 1–31
 
-- Time, as `HH:MM`
-1. HH is an hour, 0–23
-1. MM is a minute, 0–59
+#### Weekday(s)
 
-- Keywords such as `UTC`, `SUNRISE` and `SUNSET`. These can only appear once at the end of the string, any elements following the keyword are discarded.
-1. `UTC` to use [coordinated universal time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) instead of local time.
-1. `SUNRISE` to trigger schedule at the next sunrise. In this case, explicit `HH:MM` time will be ignored
-1. `SUNSET` to trigger schedule at the next sunset. Similarly to `SUNRISE`, time `HH:MM` is ignored.
+Expected format is either full or abbreviated name in English (case insensitive), or its ISO numeric value.
 
+Quoting [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
 
-### Additional format info
+> D is the weekday number, from 1 through 7, beginning with Monday and ending with Sunday.
+
+|Name|Abbreviation|Number|
+|---|---|---|
+|`Monday`|`Mon`|`1`|
+|`Tuesday`|`Tue`|`2`|
+|`Wednesday`|`Wed`|`3`|
+|`Thursday`|`Thu`|`4`|
+|`Friday`|`Fri`|`5`|
+|`Saturday`|`Sat`|`6`|
+|`Sunday`|`Sun`|`7`|
+
+#### Time
+
+Expected format is `HH:MM`
+- `HH` is an hour, 0–23
+- `MM` is a minute, 0–59
+
+#### Keywords
+
+Can be specified only once per string, generally appear right at the end.
+
+- `UTC` to use [coordinated universal time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) instead of local time.
+
+When `SUNRISE_SUN_SUPPORT=1`, additional keywords can be used in place of `HH:MM`
+- `SUNRISE` to trigger schedule at the next sunrise.
+- `SUNSET` to trigger schedule at the next sunset.
+
+When using restore feature, both are respected for previous dates
+
+#### Additional format info
 
 - At least one element **must** appear in the string
 - Extra zero in front is not required for numbers less than 10

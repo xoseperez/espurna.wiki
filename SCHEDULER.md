@@ -22,8 +22,8 @@ Since version **1.16.0** uses a generic 'time string' specification string inste
 | Configuration key | Build flag | Description |
 |---|---|---|
 |`schType#`||Type of the n-th schedule. One of: `unknown`, `disabled` or `calendar`. Note that `unknown` schedules cannot be saved in settings, and **will be removed**. Currently, only `calendar` type is used.|
-|`schTime#`||Time specification at which the n-th schedule action should take place. See below for more information.|
-|`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, limited to `relay`, `light` and `curtain` commands with a similar syntax.|
+|`schTime#`||Time specification at which the n-th schedule action should take place. [See below for more information.](#time-string)|
+|`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, [see below.](#actions-without-terminal-enabled)
 |`schRestore#`| `SCHEDULER_RESTORE` (applied to all schedules) |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
 
 ## Time string
@@ -87,7 +87,7 @@ When `SUNRISE_SUN_SUPPORT=1`, additional keywords can be used in place of `HH:MM
 
 When using restore feature, both are respected for previous dates
 
-#### Additional format info
+### Additional format info
 
 - At least one element **must** appear in the string
 - Extra zero in front is not required for numbers less than 10
@@ -103,3 +103,11 @@ When using restore feature, both are respected for previous dates
 - In place of `DD`, `L1–31` can be used to match last day of the month as a starting point for the day number instead of its start.
 - In place of `DD`, `L` to match the last day of the month
 - `/1–..` is a repetition suffix, which matches specific element and also any multiples of the repeat value, starting with the specified element itself. This suffix is allowed with month, day (including `L`), hour, minute
+
+## Actions without terminal enabled
+
+|Action|Dependency|Format|
+|---|---|---|
+|`relay`|`RELAY_SUPPORT=1`|`relay <ID> <STATUS>`, where `ID` is n-th relay and `STATUS` is one of: `on`, `off` or `toggle`|
+|`channel`|`LIGHT_PROVIDER!=LIGHT_PROVIDER_NONE`|`channel <ID> <VALUE>`, where `ID` is n-th channel and `VALUE` is a value between 0 and 255|
+|`curtain`|`CURTAIN_SUPPORT`|`curtain <ID> <VALUE>`, where `ID` is n-th curtain and `VALUE` is a value between 0 and 100|

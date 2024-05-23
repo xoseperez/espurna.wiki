@@ -58,7 +58,7 @@ Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equ
 
 #### Date
 
-Expected format is `YYYY-MM-DD`, where
+Expected format is `YYYY-MM-DD` or `MM-DD`, where
 - `YYYY` is a year, a 4-digit number
 - `MM` is a month, 1–12
 - `DD` is a day, 1–31
@@ -104,12 +104,11 @@ When using restore feature, both are respected for previous dates
 ### Additional format info
 
 - At least one element **must** appear in the string
-- Extra zero in front is not required for numbers less than 10
-- `*` can be used to match any year, month, day, hour or minute
 - `YYYY-MM-DD` can be omitted from the string, `*-*-*` is used by default
-- `YYYY` can be omitted in the `YYYY-MM-DD` string, `MM-DD` format is allowed
 - Weekdays can be omitted from the string and defaults to `Mon..Sun`
-- `HH:MM` can be omitted and defaults to `00:00`.
+- `HH:MM` can be omitted from the string and defaults to `00:00`.
+- `*` can be used to match any year, month, day, hour or minute
+- Extra zero in front is not required for numbers less than 10
 - Multiple months, days of month, weekdays, hours and minutes can be specified when separated with a `,` (comma)
 - Range of months, days of month, weekdays, hours and minutes can be specified by separating two values with a `..` (double period)
 - Comma and double period can be combined within one element

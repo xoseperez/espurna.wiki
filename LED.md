@@ -31,9 +31,9 @@ LED will be managed manually and will be set to OFF by default
 - `LED_MODE_WIFI` (1)
 LED will blink according to the WIFI status
 - `LED_MODE_FOLLOW` (2)
-LED will follow state of linked LED#_RELAY relay ID
+LED will follow state of linked LED#\_RELAY relay ID
 - `LED_MODE_FOLLOW_INVERSE` (3)
-LED will follow the opposite state of linked LED#_RELAY relay ID
+LED will follow the opposite state of linked LED#\_RELAY relay ID
 - `LED_MODE_FINDME` (4)
 LED will be ON if all relays are OFF
 - `LED_MODE_FINDME_WIFI` (5)

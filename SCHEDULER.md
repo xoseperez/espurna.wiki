@@ -90,6 +90,8 @@ When `SUNRISE_SUN_SUPPORT=1`, additional keywords can be used in place of `HH:MM
 - `SUNRISE` to trigger schedule at the next sunrise.
 - `SUNSET` to trigger schedule at the next sunset.
 
+While the actual sunrise and sunset time includes seconds, it is rounded down to the nearest minute value.
+
 When using restore feature, both are respected for previous dates
 
 ### Additional format info

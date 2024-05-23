@@ -50,15 +50,22 @@ mqtt:
 
 |Key|Description|Possible values|Default value|
 | --- | --- | --- | --- |
-|haEnabled|MQTT Discovery|0 (no) or 1 (yes)|1 (yes)|
-|haPrefix|MQTT Prefix|A string|homeassistant
+|`haEnabled`|MQTT Discovery|0 (no) or 1 (yes)|1 (yes)|
+|`haPrefix`|MQTT Prefix|A string|homeassistant
+|`haRetain`|MQTT retain flag|0 (no) or 1 (yes)|1 (yes)|
+|`haBirthTopic`|MQTT birth topic|MQTT topic string|homeassistant/status|
+|`haBirthPayload`|MQTT birth topic payload|payload for the birth topic|`online`|
+
+
+To supplement retain option, device would subcribe to a special 'birth' topic which is used by the HA MQTT client. When HA instance connects to the broker and publishes the specified payload string, device would publush discovery message(s).
 
 ### Terminal commands
 
-|Command|Description|Arguments|
-| --- | --- | --- |
-|ha.send|Send message for MQTT Discovery in Home Assistant (if enabled)| - |
-|ha.clear|Clear retained message for MQTT Discovery in Home Assistant| - |
+|Command|Description|
+| --- | --- |
+|`ha`|Shows configuration options|
+|`ha.send`|Publish MQTT Discovery for Home Assistant (as if it is enabled)|
+|`ha.clear`|Clear messages(s), possibly retained by the broker, by publishing an empty string|
 
 ### Troubleshooting
 
@@ -74,15 +81,7 @@ Home Assistant will keep discovered devices that were configured with using an e
 
 ## Manual configuration 
 
-### WebUI
-
-HASS panel contains configuration generator. Tap **Show** at the **Configuration** section and then add it's output to the configuration.yaml
-
-### Terminal
-
-`ha.config` command will output Home Assistant configuration.yaml code for the device
-
-### Configuration for relays
+### Relays
 
 Home Assistant has a special type of device called "switch". You can configure this switch to use MQTT connection. Basically you will have to define the command (write) and status (read) topics and payloads.
 
@@ -103,13 +102,22 @@ switch:
 
 As you can see we are setting the "platform" to "mqtt" to use the connection be have previously configured. We can use the same topic for command and status. The topic you have to use is the "MQTT Root Topic" you configure in the MQTT page in your ESPurna device web interface ("test/switch/D1MINI" in the example), plus "/relay/" plus the number of the relay (if your board has only one relay that would be number 0). Also note the payloads for both of them, these are required by ESPurna (1 for on, 0 for off).
 
-### Configuration for lights
+### Lights
 
-> **Notice:** Make sure that `LIGHT_USE_CSS` / `useCSS` are off when using Lights, Home Assistant only supports comma separated values with RGB topic
+Since version **1.15.0** lights should be automatically configured using light.mqtt JSON schema and MQTT discovery. See https://www.home-assistant.io/integrations/light.mqtt/#json-schema and https://github.com/xoseperez/espurna/issues/2539 for more information.
+
+Base configuration should contain json MQTT topic. Feature set available for the device depends on the number of configured channels.
+```yaml
+light:
+  - platform: mqtt
+    schema: "json"
+    state_topic: "test/light/light_json"
+    command_topic: "test/light/light_json/set"
+```
 
 ESPurna supports color, brightness, temperature color and individual channels for light devices (dimmers, my9192-based light bulbs,...).
 
-Configuration sample:
+Configuration sample for older version, based on individual topics and relays
 
 ```yaml
 light:

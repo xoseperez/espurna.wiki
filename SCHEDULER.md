@@ -118,12 +118,12 @@ When using restore feature, both are respected for previous dates
 |`curtain`|`CURTAIN_SUPPORT`|`curtain <ID> <VALUE>`, where `ID` is n-th curtain and `VALUE` is a value between 0 and 100|
 
 ## Notes
-<sup name="note1">(1)</sup> https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp
-<sup name="note2">(2)</sup> https://github.com/xoseperez/espurna/issues/131
-<sup name="note3">(3)</sup> https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Calendar%20Events
-<sup name="note4">(4)</sup> https://github.com/xoseperez/espurna/wiki/Terminal
-<sup name="note5">(5)</sup> https://en.wikipedia.org/wiki/Sunrise_equation#Complete_calculation_on_Earth
-<sup name="note6">(6)</sup> https://github.com/nathan-osman/go-sunrise
-<sup name="note7">(7)</sup> https://github.com/nathan-osman/go-sunrise/pull/11
-<sup name="note8">(8)</sup> https://en.wikipedia.org/wiki/ISO_8601
-<sup name="note9">(9)</sup> https://en.wikipedia.org/wiki/Coordinated_Universal_Time
+- <sup name="note1">(1)</sup> https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp
+- <sup name="note2">(2)</sup> https://github.com/xoseperez/espurna/issues/131
+- <sup name="note3">(3)</sup> https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Calendar%20Events
+- <sup name="note4">(4)</sup> https://github.com/xoseperez/espurna/wiki/Terminal
+- <sup name="note5">(5)</sup> https://en.wikipedia.org/wiki/Sunrise_equation#Complete_calculation_on_Earth
+- <sup name="note6">(6)</sup> https://github.com/nathan-osman/go-sunrise
+- <sup name="note7">(7)</sup> https://github.com/nathan-osman/go-sunrise/pull/11
+- <sup name="note8">(8)</sup> https://en.wikipedia.org/wiki/ISO_8601
+- <sup name="note9">(9)</sup> https://en.wikipedia.org/wiki/Coordinated_Universal_Time

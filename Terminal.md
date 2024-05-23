@@ -41,7 +41,6 @@ Available commands as of 1.15.0-dev (the actual list of available commands will 
 |**help**|Lists available commands (alias for "commands")|
 |**info**|Shows info about the device, the firmware and the WiFi connection|
 |**keys**|Lists the setting keys stored in EEPROM.|
-|**relay** &lt;id&gt; [&lt;value&gt;]|Gets or sets the relay #id state|
 |**reload**|Applies committed changes|
 |**reset**|Resets board|
 |**reset.safe**|Resets board into safe mode (only WiFi AP, serial and OTA will be enabled)|
@@ -165,13 +164,6 @@ This is a list of current settings with description and default values. '#' mean
 |ntpRegion|NTP region to use for DST calculation|0 (Europe) or 1 (USA)|0 (Europe)|
 |ntpServer#|NTP server to use (up to 3 different servers)|A string||
 |ntpTimeout|NTP response timeout in milliseconds|Number|1000 (`NTP_TIMEOUT`)|
-|**RELAY**||||
-|relayBoot#|Relay boot mode, what state the relay should have upon boot|0 (off), 1 (on), 2 (same as before), 3 (opposite from before)|0 (off)|
-|relayPulse#|Relay pulse mode|0 (no pulse), 1 (normally OFF), 2 (normally ON)|0 (no pulse)|
-|relayTime#|Relay pulse time in seconds|Number|1|
-|relaySync|Relay synchronization mode|0 (no sync), 1 (at most one relay ON), 2 (one and only relay ON), 3 (all the same)|0 (no sync)|
-|relayDelayOn#|Relay ON delay time in milliseconds|Number|`0`|
-|relayDelayOff#|Relay OFF delay time in milliseconds|Number|`0`|
 |**RFBRIDGE**||||
 |rfbOFF#|Code to turn OFF the n-th device|A string||
 |rfbON#|Code to turn ON the n-th device|A string||

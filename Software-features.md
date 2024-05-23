@@ -49,6 +49,7 @@ Below is a list of all `*_SUPPORT` flags that ESPurna supports (sorted alphabeti
 | NetBIOS | `NETBIOS_SUPPORT` | [NetBIOS](https://en.wikipedia.org/wiki/NetBIOS) (default: `0` - off) |
 | Nofuss | `NOFUSS_SUPPORT` | Enable auto-updates using [NOFUSS server](https://github.com/mcspr/nofuss) (default: `0` - off) |
 | NTP | `NTP_SUPPORT` | Enable network time sync (default: `1` - on) |
+| RELAY | `RELAY_SUPPORT` | [Generic output switch support](Buttons-and-switches#Relays) (default: `1` - on) |
 | RF | `RFB_SUPPORT` | [433Mhz RF Bridge](RFBRIDGE) (default: `0` - off) |
 | Scheduler | `SCHEDULER_SUPPORT` | [Wall-clock based time scheduler](SCHEDULER) (default: `1` - on)|
 | SSDP | `SSDP_SUPPORT` | [Simple Service Discovery protocol](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) (default: `0` - off) |

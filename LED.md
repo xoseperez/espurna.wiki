@@ -12,6 +12,14 @@ ESPurna build-time configuration supports up to 8 connected LEDs to various GPIO
 |ledRelay#|Relay to use, when mode is set to either LED\_MODE\_FINDME\_WIFI, LED\_MODE\_RELAY\_WIFI, LED\_MODE\_FOLLOW, LED\_MODE\_FOLLOW\_INVERSE or LED\_MODE\_RELAY||LED\_MODE\_MANUAL|
 |ledPattern#|Pattern to use when LED is ON|See below|Not set|
 
+## Terminal
+
+| Command | Description |
+| --- | --- |
+|`led`|shows all configured led(s)|
+|`led <ID>`|shows n-th led configuration options|
+|`led <ID> <PATTERN>`|force n-th led into a manual mode and execute the specified pattern|
+
 ## Modes
 
 Each LED can be bound to a relay state (see below), or operate in one of the following modes, defined by `LED#_MODE`

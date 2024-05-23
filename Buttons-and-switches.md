@@ -137,7 +137,7 @@ Buttons 2 to 8 `BUTTONx_CLICK` event is set to ``BUTTON_ACTION_TOGGLE``, while e
 | `btnGpio#` | `0` ... `16` | GPIO for the specified provider |
 | `btnGpioType#` | `0` ... `2` | GPIO type, when btnProv# is set to GPIO provider |
 | `btnMode#` | `0` for Pushbutton or `1` for Switch (Pushbutton by default) | |
-| `btnDefVal#` | `0` for LOW, `1` for HIGH or `2` to set the value at boot from the current reading | |
+| `btnDefVal#` | `0` for LOW, `1` for HIGH or `2` to set the value at boot from the first status reading | |
 | `btnPinMode#` | `0` for INPUT, `1` for INPUT_PULLUP or `2` INPUT_PULLDOWN | |
 | `btnPress#` | Action ID, see [Actions](#Actions) | What happens after the 'Pressed' event |
 | `btnRlse#` |〃| 'Released' event |

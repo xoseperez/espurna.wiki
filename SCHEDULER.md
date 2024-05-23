@@ -20,6 +20,7 @@ Since version **1.16.0** uses a generic 'time string' specification string inste
 ## Schedule configuration
 
 | Configuration key | Build flag | Description |
+|---|---|---|
 |`schType#`||Type of the n-th schedule. One of: `unknown`, `disabled` or `calendar`. Note that `unknown` schedules cannot be saved in settings, and **will be removed**. Currently, only `calendar` type is used.|
 |`schTime#`||Time specification at which the n-th schedule action should take place. See below for more information.|
 |`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, limited to `relay`, `light` and `curtain` commands with a similar syntax.|

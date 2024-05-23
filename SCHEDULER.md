@@ -76,7 +76,7 @@ Expected format is `HH:MM`
 
 #### Keywords
 
-Can be specified only once per string, generally appear right at the end.
+Can be specified only once per string, generally appear right at the end. Case insensitive.
 
 - `UTC` to use [coordinated universal time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) instead of local time.
 

@@ -152,6 +152,8 @@ These are sensors like the DS18B20.
 | --- | --- |
 | `DALLAS_SUPPORT={0,1}` (boolean) | |
 | `DALLAS_PIN={0...15}` | GPIO where 1-Wire will be enabled | 
+| `DALLAS_PARASITE={0,1}` (boolean) | Use parasite power mode (default: `1` / on) |
+| `DALLAS_RESOLUTION=...` | Forcibly set sensor resolution in bits (default: `0` / sensor default). Valid bit values are - 9, 10, 11 or 12 |
 
 All sensors discovered on a 1-Wire bus will be reported.
 

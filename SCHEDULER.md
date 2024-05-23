@@ -89,7 +89,7 @@ Expected format is `HH:MM` (24-hour)
 
 #### Keywords
 
-Can be specified only once per string, generally appear right at the end. Case insensitive.
+Can be specified only once per string, generally right at the end. Case insensitive.
 
 - `UTC` to use <a href="#user-content-note9">coordinated universal time<sup>(9)</sup></a> instead of local time.
 
@@ -106,7 +106,7 @@ When using restore feature, both are respected for previous dates
 - At least one element **must** appear in the string
 - `YYYY-MM-DD` can be omitted from the string, `*-*-*` is used by default
 - Weekdays can be omitted from the string and defaults to `Mon..Sun`
-- `HH:MM` can be omitted from the string and defaults to `00:00`.
+- `HH:MM` can be omitted from the string and defaults to `*:*` (every minute).
 - `*` can be used to match any year, month, day, hour or minute
 - Extra zero in front is not required for numbers less than 10
 - Multiple months, days of month, weekdays, hours and minutes can be specified when separated with a `,` (comma)

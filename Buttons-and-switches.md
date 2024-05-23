@@ -215,7 +215,7 @@ Pulse mode and time can also be set at build time:
 | `relayResetGpio#` | `0` ... `16` | GPIO, when relayProv# is set to GPIO provider and relay type is `LATCHED` |
 | `relayGpioType#` | `0` ... `2` | GPIO type, when relayProv# is set to GPIO provider |
 | `relayPulse#` | `0`, `1` or `2` <br/> `none`, `off` or `on` | `0` / `none` disables pulse mode. Otherwise, set normal mode to either `off` or `on` |
-| `relayTime#` | Time (seconds) | Time after which the relay will switch back to the 'normal' mode |
+| `relayTime#` | Time (seconds, hours) | Time after which the relay will switch back to the 'normal' mode |
 | `relayName#` | String | Name that will be displayed in the WebUI and published to MQTT as under `<root>/desc/relay/#` topic |
 | `relayBoot#` | 0 (off), 1 (on), 2 (same as before), 3 (opposite from before). 0 (off) by default | Relay status at boot |
 | `relayDelayOn#`| time string, milliseconds precision | Delay for the specified time before actually turning the relay ON |
@@ -225,6 +225,13 @@ Pulse mode and time can also be set at build time:
 | `relayFloodTime` | Time (seconds) | Window for when relay may change it's status (default: `3.0`) |
 | `relayFloodChanges` | Number | Maximum amount of relay status changes that may happen during the 'flood window' (default: `5`) |
 
+Unlike build flag, pulse time string can be either be
+
+- floating-point number of seconds. For example, `0.5` for 500 milliseconds
+- number followed by `s` (seconds) for integer number of seconds. For example, `60s` for 60 seconds
+- number followed by `h` (hours) for integer number of hours. For example, `2h` for 2 hours
+- a combination of both `s` and `h`, for example `5h30s` for 5 hours and 30 seconds
+
 ## Terminal
 
 | Command | Description |
@@ -232,7 +239,7 @@ Pulse mode and time can also be set at build time:
 |`relay`|shows configuration options|
 |`relay <ID>`|shows n-th relay status and configuration options|
 |`relay <ID> <STATUS>`|change relay by `ID` (n-th relay) to the specified `STATUS`. Value of `STATUS` is one of: 1 / `on`, 0 / `off` or 2 / `toggle`|
-|`pulse <ID> <TIME> [<TOGGLE>]`|'pulse' relay by `ID` (n-th relay) to the opposite status after `TIME`. If `TOGGLE` is omitted, defaults to `1` and relay immediately switches status to an opposite one when command is entered. When `TOGGLE` is `0`, pulse status remains the same and instead will be changed after the timer for the specified `TIME` value expires. `TIME` can be either a floating-point number of seconds, or a string ending in `s` (seconds), `h` hours, or a combination of both (e.g. `5h30s` for 5 hours and 30 seconds)|
+|`pulse <ID> <TIME> [<TOGGLE>]`|'pulse' relay by `ID` (n-th relay) to the opposite status after `TIME`. If `TOGGLE` is omitted, defaults to `1` and relay immediately switches status to an opposite one when command is entered. When `TOGGLE` is `0`, pulse status remains the same and instead will be changed after the timer for the specified `TIME` value expires. |
 |`pulse.timers`|currently active 'pulse' timers|
 |`unlock <ID>`|remove active lock for the n-th relay|
 |`lock <ID>`|disallow any status changes for the n-th relay|

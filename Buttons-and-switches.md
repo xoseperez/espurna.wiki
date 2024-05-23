@@ -220,7 +220,7 @@ Pulse mode and time can also be set at build time:
 | `relayBoot#` | 0 (off), 1 (on), 2 (same as before), 3 (opposite from before). 0 (off) by default | Relay status at boot |
 | `relayDelayOn#`| time string, milliseconds precision | Delay for the specified time before actually turning the relay ON |
 | `relayDelayOff#`| time string, milliseconds precision | Delay for the specified time before actually turning the relay OFF|
-| `relayDummy` | `0` ... `32` | Number of virtual / dummy relays without any provider attached |
+| `relayDummy` | `0` ... `32` | **Consider using `relayProv#` instead, DEPRECATED** Number of virtual / dummy relays without any provider attached |
 | `relayDelayInterlock` | Time (ms) | When relay is in SYNC mode, wait for the specified time until the next relay changes status (default: `0`) |
 | `relayFloodTime` | Time (seconds) | Window for when relay may change it's status (default: `3.0`) |
 | `relayFloodChanges` | Number | Maximum amount of relay status changes that may happen during the 'flood window' (default: `5`) |

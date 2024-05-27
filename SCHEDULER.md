@@ -97,6 +97,11 @@ When `SUNRISE_SUN_SUPPORT=1`, additional keywords can be used in place of `HH:MM
 - `SUNRISE` to trigger schedule at the next sunrise.
 - `SUNSET` to trigger schedule at the next sunset.
 
+| Time string | When action would be triggered |
+| --- | --- |
+|`05-* SUNRISE`|at sunrise during May|
+|`Monday SUNSET`|at sunset, but only on Mondays|
+
 While the actual sunrise and sunset time includes seconds, it is rounded down to the nearest minute value.
 
 When using restore feature, both are respected for previous dates

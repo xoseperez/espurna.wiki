@@ -46,6 +46,7 @@ Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equ
 | --- | --- |
 |`12:00`|at tweelve o'clock|
 |`00:00 UTC`|at midnight UTC|
+|`UTC`|at midnight UTC|
 |`Sat,Sun 10:00`|at ten o'clock on Saturday and Sunday|
 |`13,15..17:00`|at thirteen, fifteen, sixteen and seventeen o'clock|
 |`01-01 06:00`|at six o'clock on January 1st|
@@ -111,7 +112,7 @@ When using restore feature, both are respected for previous dates
 - At least one element **must** appear in the string
 - `YYYY-MM-DD` can be omitted from the string, `*-*-*` is used by default
 - Weekdays can be omitted from the string and defaults to `Mon..Sun`
-- `HH:MM` can be omitted from the string and defaults to `*:*` (every minute).
+- `HH:MM` can be omitted from the string and defaults to `00:00` (midnight)
 - `*` can be used to match any year, month, day, hour or minute
 - Extra zero in front is not required for numbers less than 10
 - Multiple months, days of month, weekdays, hours and minutes can be specified when separated with a `,` (comma)

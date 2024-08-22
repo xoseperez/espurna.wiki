@@ -41,7 +41,7 @@ Starting with version **1.18.0** [relative](#relative-time) schedule type was ad
 |`schedule <ID>`|shows n-th schedule configuration options|
 |`event`|shows info about sunrise, sunset and named events|
 |`event <NAME>`|shows info about a specific event|
-|`event <NAME> <DATETIME>`|sets event timestamp|
+|`event <NAME> <DATETIME>`|sets event timestamp. Datetime is a timestamp in <a href="#user-content-note8">ISO 8601</a> format, either using an UTC time (`Z` or `+00:00` at the end) or without it to use device local time|
 
 ## Time string
 

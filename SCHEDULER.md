@@ -138,19 +138,7 @@ When using restore feature, both are respected for previous dates
 
 ## Relative time
 
-When schedule type is `relative`, instead of fixed wall clock time it would describe a time until or since a specific event.
-- `10m before EVENT`
-- `2h after EVENT`
-- etc.
-
-Event can be one of
-- `cal#N` or `calendar#N`, where `N` is Nth schedule (index starting from `0`)
-- `"NAME"` where NAME is a user-created event
-- `SUNRISE` for sunrise, same as calendar keyword
-- `SUNSET` for sunset
-
-Duration can be omitted, for example `before EVENT` would mean `1m before EVENT`.
-Duration without `s`, `m` or `h` suffix is interpretted as a number of seconds.
+### Examples
 
 | Time string | When action would be triggered |
 | --- | --- |
@@ -159,7 +147,28 @@ Duration without `s`, `m` or `h` suffix is interpretted as a number of seconds.
 |`30m BEFORE SUNSET`|30 minutes before sunset|
 |`1h AFTER "something"`|1 hour after custom event with the name `something`|
 
-Custom event currently can be created using terminal command `event` (see [Terminal](#Terminal) section above)
+### Base elements
+
+Expected format is `<TIME> <WHEN> <EVENT>`
+
+- `<TIME>` - number of minutes or hours between the specified event and the current time
+- `<WHEN>` - either `BEFORE` or `AFTER`
+- `<EVENT>`
+
+#### Time
+
+- Can be omitted. For example `before EVENT` would mean `1m before EVENT`
+- A number without `m` or `h` suffix is interpretted as `m` (minutes)
+- Same suffix cannot be specified multiple times (i.e. `1h2h` is invalid)
+
+#### Event
+
+Custom event currently can only be created using the terminal command `event` (see [Terminal](#Terminal) section above)
+
+- `cal#N` or `calendar#N`, where `N` is Nth schedule (index starting from `0`)
+- `"NAME"` where NAME is a user-created event
+- `SUNRISE` for sunrise, same as calendar keyword
+- `SUNSET` for sunset
 
 ## Notes
 - <sup name="note1">(1)</sup> https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp

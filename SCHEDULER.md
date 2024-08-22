@@ -6,9 +6,11 @@ Introduced in version **1.12.0**
 
 Original implementation by **[@faina09](https://github.com/faina09)**, ref. <a href="#user-content-note2">xoseperez/espurna#131<sup>(2)</sup></a>
 
-Starting with version **1.16.0** uses generic 'time string' specification string instead of separate weekdays, hour and minute strings. Format is based on <a href="#user-content-note3">systemd calendar events spec<sup>(3)</sup></a>. Also, instead of module-bound actions, generic <a href="#user-content-note4">terminal command support<sup>(4)</sup></a> was included.
+Starting with version **1.16.0** uses generic [time string](#time-string) specification string instead of separate weekdays, hour and minute strings. Format is based on <a href="#user-content-note3">systemd calendar events spec<sup>(3)</sup></a>. Also, instead of module-bound actions, generic <a href="#user-content-note4">terminal command support<sup>(4)</sup></a> was included.
 
 Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equation<sup>(5)</sup></a>. C++ code ported from Go implementation at <a href="#user-content-note6">nathan-osman/go-sunrise<sup>(6)</sup></a> by **[@nathan-osman](https://github.com/nathan-osman)**. Altitude calculation implementation based on <a href="#user-content-note7">nathan-osman/go-sunrise#11<sup>(7)</sup></a> by **[@jrabasco](https://github.com/jrabasco)**
+
+Starting with version **1.18.0** [relative](#relative-time) schedule type was added.
 
 ## Module configuration
 
@@ -26,7 +28,7 @@ Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equ
 
 | Configuration key | Build flag | Description |
 |---|---|---|
-|`schType#`||Type of the n-th schedule. One of: `unknown`, `disabled` or `calendar`. Note that `unknown` schedules cannot be saved in settings, and **will be removed**. Currently, only `calendar` type is used.|
+|`schType#`||Type of the n-th schedule. One of: `unknown`, `disabled`, `calendar` or `relative`. Note that `unknown` schedules cannot be saved in settings, and **will be removed**|
 |`schTime#`||Time specification at which the n-th schedule action should take place. [See below for more information.](#time-string)|
 |`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, [see below.](#actions-without-terminal-enabled)
 |`schRestore#`| `SCHEDULER_RESTORE` (applied to all schedules) |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
@@ -37,6 +39,9 @@ Sunrise / sunset calculations based on <a href="#user-content-note5">Sunrise equ
 | --- | --- |
 |`schedule`|shows scheduler status global configuration options|
 |`schedule <ID>`|shows n-th schedule configuration options|
+|`event`|shows info about sunrise, sunset and named events|
+|`event <NAME>`|shows info about a specific event|
+|`event <NAME> <DATETIME>`|sets event timestamp|
 
 ## Time string
 
@@ -130,6 +135,31 @@ When using restore feature, both are respected for previous dates
 |`relay`|`RELAY_SUPPORT=1`|`relay <ID> <STATUS>`, where `ID` is n-th relay and `STATUS` is one of: `on`, `off` or `toggle`|
 |`channel`|`LIGHT_PROVIDER!=LIGHT_PROVIDER_NONE`|`channel <ID> <VALUE>`, where `ID` is n-th channel and `VALUE` is a value between 0 and 255|
 |`curtain`|`CURTAIN_SUPPORT`|`curtain <ID> <VALUE>`, where `ID` is n-th curtain and `VALUE` is a value between 0 and 100|
+
+## Relative time
+
+When schedule type is `relative`, instead of fixed wall clock time it would describe a time until or since a specific event.
+- `10m before EVENT`
+- `2h after EVENT`
+- etc.
+
+Event can be one of
+- `cal#N` or `calendar#N`, where `N` is Nth schedule (index starting from `0`)
+- `"NAME"` where NAME is a user-created event
+- `SUNRISE` for sunrise, same as calendar keyword
+- `SUNSET` for sunset
+
+Duration can be omitted, for example `before EVENT` would mean `1m before EVENT`.
+Duration without `s`, `m` or `h` suffix is interpretted as a number of seconds.
+
+| Time string | When action would be triggered |
+| --- | --- |
+|`30 AFTER CAL#0`|30 minutes after 1st (index 0) schedule action was triggered|
+|`AFTER SUNRISE`|1 minute after sunrise|
+|`30m BEFORE SUNSET`|30 minutes before sunset|
+|`1h AFTER "something"`|1 hour after custom event with the name `something`|
+
+Custom event currently can be created using terminal command `event` (see [Terminal](#Terminal) section above)
 
 ## Notes
 - <sup name="note1">(1)</sup> https://github.com/xoseperez/espurna/blob/dev/code/espurna/scheduler.cpp

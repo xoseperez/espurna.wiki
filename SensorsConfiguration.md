@@ -39,9 +39,9 @@ Each individual magnitude can be configured by using special configuration keys.
 |xCorrection#|Static offset for the value|
 |xMinDelta#|After N readings (specified as snsReport), check if the value changed by at least this much and only then proceed with the report action|
 |xMaxDelta#|After each reading, check if the value had changed by at least this much and trigger the report action (even before the snsReport number of readings is reached)|
-|xZeroThreshold|After each reading, check if the sensor value is above a certain threshold. If not, reset the value to 0. Setting value is expected to be greater or equal to zero. Defaults to 'NaN', value is read as-is.|
-|xMinThreshold|After each reading, check if the sensor value is above a certain threshold. Proceed with the report action only when this condition is true. Defaults to 'NaN', value is always reported|
-|xMaxThreshold|After each reading, check if the sensor value is below a certain threshold. Proceed with the report action only when this condition is true. Defaults to 'NaN', value is always reported|
+|xZeroThreshold#|After each reading, check if the sensor value is above a certain threshold. If not, reset the value to 0. Setting value is expected to be greater or equal to zero. Defaults to 'NaN', value is read as-is.|
+|xMinThreshold#|After each reading, check if the sensor value is above a certain threshold. Proceed with the report action only when this condition is true. Defaults to 'NaN', value is always reported|
+|xMaxThreshold#|After each reading, check if the sensor value is below a certain threshold. Proceed with the report action only when this condition is true. Defaults to 'NaN', value is always reported|
 
 Where x is one of:
 

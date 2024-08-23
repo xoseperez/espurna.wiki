@@ -159,7 +159,10 @@ Expected format is `<TIME> <WHEN> <EVENT>`
 
 - Can be omitted. For example `before EVENT` would mean `1m before EVENT`
 - A number without `m` or `h` suffix is interpretted as `m` (minutes)
-- Same suffix cannot be specified multiple times (i.e. `1h2h` is invalid)
+- Same suffix *cannot* be specified multiple times (i.e. `1h2h` is invalid)
+- Value is expected to be less than `24h` (twenty four hours) for calendar, sunrise and sunset events
+- Named events are removed from memory after `1d` (one day)
+- Calendar events are removed from memory after `1d` (one day)
 
 #### Event
 

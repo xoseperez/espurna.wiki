@@ -9,11 +9,10 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 | --- | --- | --- |
 | `ntpServer` | `NTP_SERVER` | (default: `pool.ntp.org`) |
 | `ntpTZ` | `NTP_TIMEZONE`<br>(default: `TZ_Etc_UTC`, definition value from [`TZ.h`](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h)) | (default: `UTC0` / empty) |
-| `ntpDhcp` | `NTP_DHCP_SERVER` (seconds) | (default: `1`, enabled) Automatically replace the NTP server value with the one received with the DHCP packet |
+| `ntpDhcp` | `NTP_DHCP_SERVER` | (default: `1`, enabled) Automatically replace the NTP server value with the one received with the DHCP packet |
 | `ntpStartDelay` | `NTP_START_DELAY` (seconds) | (default: `3` seconds) NTP initial update delay after network connection |
-| `ntpUpdateIntvl` | `NTP_UPDATE_INTERVAL` |(default: `1800` seconds, `30` minutes) NTP update interval after an initial sync|
-| | `NTP_SUPPORT` | (default: `1`, enabled) Build with NTP support |
-| | `NTP_WAIT_FOR_SYNC` | (default: `1`, enabled)<Br> Normally, ESPurna will wait for NTP to sync over wifi before enabling the scheduler. This is so it ensures that the schedules will never run outside their specified times, even if that means they don't run at all. If, instead, you want them to always run, even if the time is not correct, you can set this build flag to `0`, which will cause ESPurna to act as if the time is correct when it boots up. That way, schedules will run even if NTP has not synced (but obviously at potentially the wrong times). If the network becomes available at some point, NTP will sync and resume running at the correct times. |
+| `ntpUpdateIntvl` | `NTP_UPDATE_INTERVAL` | (default: `1800` seconds / `30` minutes) NTP update interval after an initial sync |
+| | `NTP_SUPPORT`<br>(default: `1`, enabled) | Build with NTP support |
 
 ### TZ Variable
 

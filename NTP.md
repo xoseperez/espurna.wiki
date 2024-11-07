@@ -8,7 +8,7 @@ For more information, see https://github.com/esp8266/Arduino/issues/7690 and htt
 | Configuration key | Build flag | Description |
 | --- | --- | --- |
 | `ntpServer` | `NTP_SERVER` | (default: `pool.ntp.org`) |
-| `ntpTZ` | `NTP_TIMEZONE` | (default: `TZ_Etc_UTC`, definition value from [`TZ.h`](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h) that translates to `PSTR("UTC0")`) |
+| `ntpTZ` | `NTP_TIMEZONE`<br>(default: `TZ_Etc_UTC`, definition value from [`TZ.h`](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/TZ.h)) | (default: `UTC0` / empty) |
 | `ntpDhcp` | `NTP_DHCP_SERVER` (seconds) | (default: `1`, enabled) Automatically replace the NTP server value with the one received with the DHCP packet |
 | `ntpStartDelay` | `NTP_START_DELAY` (seconds) | (default: `3` seconds) NTP initial update delay after network connection |
 | `ntpUpdateIntvl` | `NTP_UPDATE_INTERVAL` |(default: `1800` seconds, `30` minutes) NTP update interval after an initial sync|

@@ -16,10 +16,10 @@ Starting with version **1.18.0** [relative](#relative-time) schedule type was ad
 
 | Configuration key | Build flag | Description |
 | --- | --- | --- |
-|| `SCHEDULER_SUPPORT` | Build scheduler module, `1` by default (`0` to disable) |
-|| `SCHEDULER_MAX_SCHEDULES` |Maximum amount of schedules that will be stored on the device|
+|| `SCHEDULER_SUPPORT`<br>(`1` by default, `0` to disable) | Build scheduler module |
+|| `SCHEDULER_MAX_SCHEDULES`<br>(`10` by default) | Maximum amount of schedules that will be stored on the device |
 |`schRstrDays`| `SCHEDULER_RESTORE_DAYS` (applied to all schedules) |`1` (today and yesterday, default). Number of days to look back for `schRestore#`. Set to `0` to only check 00:00..NOW. Disable `schRestore#` for individual schedules.|
-|| `SCHEDULER_SUN_SUPPORT` | Build sunrise & sunset module, `0` by default (`1` to disable). Use `sunrise` or `sunset` keywords in the time string |
+|| `SCHEDULER_SUN_SUPPORT`<br>(`0` by default, `1` to disable) | Build sunrise & sunset module. Use `sunrise` or `sunset` keywords in the time string |
 |`schLat`| `SCHEDULER_LATITUDE` | Current latitude (float) |
 |`schLong`| `SCHEDULER_LONGITUDE` | Current longitude (float) |
 |`schAlt`| `SCHEDULER_ALTITUDE` | Current altitude aka elevation (float). Default is `0.0`, adjust for more precise time calculation. |
@@ -31,7 +31,7 @@ Starting with version **1.18.0** [relative](#relative-time) schedule type was ad
 |`schType#`||Type of the n-th schedule. One of: `unknown`, `disabled`, `calendar` or `relative`. Note that `unknown` schedules cannot be saved in settings, and **will be removed**|
 |`schTime#`||Time specification at which the n-th schedule action should take place. [See below for more information.](#time-string)|
 |`schAction#`||Action to perform for n-th schedule. w/ `TERMINAL_SUPPORT=1`, uses terminal commands. When disabled, [see below.](#actions-without-terminal-enabled)
-|`schRestore#`| `SCHEDULER_RESTORE` (applied to all schedules) |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
+|`schRestore#`| `SCHEDULER_RESTORE` (applied to all schedules; `0` by default) |`0` (disabled, default) or `1` (enable) to attempt to trigger last missed schedule when device syncs time for the very first time.|
 
 ## Terminal
 

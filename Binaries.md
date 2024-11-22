@@ -8,7 +8,9 @@ Examples below are for Linux and assume USB2UART adapter dev path is `/dev/ttyUS
 
 Of course, you will also need a binary image of the ESPurna firmware. Pre-built binary images based on the latest tagged [`dev`](https://github.com/xoseperez/espurna/tree/dev) branch are available on the [releases](https://github.com/xoseperez/espurna/releases/) page. Pick the one for your device and save it locally.
 
-If you want to try out latest changes directly from [`dev`](https://github.com/xoseperez/espurna/tree/dev), clone the repo with [git](https://git-scm.com/) and then build it with [Platform IO](PlatformIO) (recommended) or [Arduino IDE](ArduinoIDE).
+If you want to try out latest changes directly from [`dev`](https://github.com/xoseperez/espurna/tree/dev), clone the repo with [git](https://git-scm.com/) and then build it with
+* [Platform IO](PlatformIO) **(recommended)**
+* [Arduino IDE](ArduinoIDE)
 
 ## Set up your device
 __If you haven't already, consider backing up your stock firmware!__

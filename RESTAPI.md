@@ -10,16 +10,18 @@ The REST API is disabled by default. You will have to enable it first from the w
 
 ## Enabling REST API via commandline
 
-If the above buttons are missing in your firmware version, you can still enable the http API from the commandline. 
-In the GUI, go to the menu, lower end, enter the DEBUG page, click inside the extra line for command input in the debug screen.
-Type or copy-paste the following, each followed by ENTER.
-`set apiEnabled 1`
-`set apiRestFul 0`
-`set apiKey C62ED7BE7593B658`  
-Important: change the key to a secret you can remember well, with 16 hex digits.
-For http GET (easier for browsers), set apiRestFul to 0.  For http PUT (see further below), set to 1.
+If the above buttons are missing in your firmware version, you can still enable the http API from the commandline:
 
-With GET enabled, you can toggle relay 0 from a browser using this notation `http://192.168.1.108/api/relay/0?apikey=C62ED7BE7593B658&value=2`
+In the GUI, go to the menu, lower end, enter the DEBUG page, click inside the empty line for command input.
+Type or copy-paste the following, each line followed by ENTER:
+```
+set apiEnabled 1
+set apiRestFul 0
+set apiKey C62ED7BE7593B658
+```
+Important: change the key to a secret you can remember well, with 16 hex digits.
+
+For http PUT (see further below), set apiRestFul to 1.  For http GET (easier for browsers), set apiRestFul to 0. With GET enabled, you can toggle relay 0 from a browser using this notation `http://192.168.1.108/api/relay/0?apikey=C62ED7BE7593B658&value=2`
 
 Be aware that the key is transmitted **unencrypted** over an **insecure** http connection, so do this only in confined networks you can trust.
 

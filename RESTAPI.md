@@ -8,6 +8,21 @@ The REST API is disabled by default. You will have to enable it first from the w
 
 ![restapi-config.jpeg](images/ui/514708407-restapi-config.jpeg)
 
+## Enabling REST API via commandline
+
+If the above buttons are missing in your firmware version, you can still enable the http API from the commandline. 
+In the GUI, go to the menu, lower end, enter the DEBUG page, click inside the extra line for command input in the debug screen.
+Type or copy-paste the following, each followed by ENTER.
+`set apiEnabled 1`
+`set apiRestFul 0`
+`set apiKey C62ED7BE7593B658`  
+Important: change the key to a secret you can remember well, with 16 hex digits.
+For http GET (easier for browsers), set apiRestFul to 0.  For http PUT (see further below), set to 1.
+
+With GET enabled, you can toggle relay 0 from a browser using this notation `http://192.168.1.108/api/relay/0?apikey=C62ED7BE7593B658&value=2`
+
+Be aware that the key is transmitted **unencrypted** over an **insecure** http connection, so do this only in confined networks you can trust.
+
 ## Testing the API
 
 To test the API you can use a normal browser (for GET requests), a GUI tool like [Postman for Google Chrome](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop) or cURL from the terminal in Linux and MacOS machines.

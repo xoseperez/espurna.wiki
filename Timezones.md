@@ -1,3 +1,9 @@
+> [!NOTE]
+> tzdata 2026.5
+> tzdata.IANA_VERSION='2026e'
+
+---
+
 # Africa
 
 |Name|Value|
@@ -688,6 +694,3 @@
 |Universal|`UTC0`|
 |Zulu|`UTC0`|
 
----
-
-*Generated with *tzdata.IANA_VERSION='2026e' tzdata.__version__='2026.5'*

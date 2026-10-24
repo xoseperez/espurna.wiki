@@ -1,5 +1,7 @@
 > [!NOTE]
 > Based on IANA database 2026e
+
+> [!TIP]
 > Re-run code/espurna/scripts/format_tzdata.py to update
 
 ---
